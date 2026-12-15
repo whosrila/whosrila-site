@@ -88,20 +88,21 @@
 /* Playlists */
 .lists-sec{padding-top:0}
 .join{padding-top:0}
-.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.list{display:flex;align-items:center;gap:22px;padding:18px;transition:border-color .2s,transform .2s}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.list{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:18px;transition:border-color .2s,transform .2s}
 .list:hover{color:inherit;border-color:var(--gold-lo);transform:translateY(-2px)}
-.l-art{flex:none;width:140px;height:140px;border-radius:var(--r-m);overflow:hidden}
-.l-art.fire{display:flex;align-items:flex-end;padding:14px;font-weight:700;font-size:20px;letter-spacing:-.03em;line-height:1;color:#fff;
-  background:radial-gradient(circle at 30% 20%,#F2C14E,rgba(242,193,78,0) 55%),linear-gradient(150deg,#E0582B,#7A1E12 70%,#2A0E08)}
+.l-art{flex:none;width:100%;height:auto;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden}
+.l-art.fire,.l-art.ice{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;font-size:clamp(18px,2.2vw,30px);letter-spacing:-.03em;line-height:1}
+.l-art.fire{color:#F0462F;background:radial-gradient(ellipse at 50% 120%,#F58A2A,rgba(245,138,42,0) 60%),linear-gradient(170deg,#2747F0,#1A33C9)}
+.l-art.ice{color:#9FE6EE;background:radial-gradient(circle at 15% 10%,#F7C23B,rgba(247,194,59,0) 35%),linear-gradient(160deg,#EC3B33,#D42A25)}
 .l-art.quad{display:grid;grid-template-columns:1fr 1fr}
 .l-art.quad img{width:100%;height:100%;object-fit:cover}
 .l-k{display:block;color:var(--muted);font-size:13px;font-weight:500}
 .l-t{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin:4px 0 14px}
 .spot{background:#1ED760;color:#06120A}
 .list:hover .spot{filter:brightness(1.06)}
-@media (max-width:820px){.lists{grid-template-columns:1fr}}
-@media (max-width:600px){.l-art{width:104px;height:104px}.l-t{font-size:20px}}
+@media (max-width:820px){.lists{grid-template-columns:1fr}.list{flex-direction:row;align-items:center}.l-art{width:112px;height:112px;aspect-ratio:auto}}
+@media (max-width:600px){.l-art{width:96px;height:96px}.l-t{font-size:20px}}
 
 /* Join the list */
 .join-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center;
