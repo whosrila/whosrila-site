@@ -111,7 +111,8 @@
         .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
         .then(function (j) {
           if (!accepted(j)) throw new Error('rejected');
-          form.hidden = true;
+          // the form's own display:flex beats the hidden attribute, so hide it outright
+          form.hidden = true; form.style.display = 'none';
           if (doneEl) doneEl.hidden = false;
           if (window.wrTrack) window.wrTrack('SignUp', { where: label, interests: prefs.join('|') });
           try { if (window.fbq) window.fbq('track', 'CompleteRegistration', { where: label }); } catch (e) {}
