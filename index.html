@@ -2,1195 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WHOSRILA — Kingston, Jamaica</title>
-<meta name="description" content="WHOSRILA — Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Lead single 'Made You' — out August 13, 2026.">
-<!-- Open Graph / Twitter share tags -->
+<meta name="description" content="WHOSRILA, Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Stream or buy Made You, Angels On A Sofa and twelve songs out now.">
+<link rel="canonical" href="https://whosrila.com/">
+<meta name="theme-color" content="#0A0907">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WHOSRILA">
 <meta property="og:title" content="WHOSRILA — Kingston, Jamaica">
-<meta property="og:description" content="WHOSRILA — Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Lead single &#39;Made You&#39; — out August 13, 2026.">
+<meta property="og:description" content="WHOSRILA, Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Stream or buy Made You, Angels On A Sofa and twelve songs out now.">
 <meta property="og:image" content="https://whosrila.com/images/art-madeyou.jpg">
 <meta property="og:url" content="https://whosrila.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WHOSRILA — Kingston, Jamaica">
-<meta name="twitter:description" content="WHOSRILA — Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Lead single &#39;Made You&#39; — out August 13, 2026.">
+<meta name="twitter:description" content="WHOSRILA, Kingston, Jamaica. Hip-hop and reggae cut from the same riddim. Stream or buy Made You, Angels On A Sofa and twelve songs out now.">
 <meta name="twitter:image" content="https://whosrila.com/images/art-madeyou.jpg">
-<link rel="preload" as="image" href="/images/press/press-01.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>
-@font-face {
-  font-family: 'Whosrila';
-  src: url('/fonts/whosrila.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-.playlist-row{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(10,10,10,0.12);padding:18px 24px;text-decoration:none;color:var(--ink);margin-bottom:0;transition:background .2s,border-color .2s;}
-.playlist-row:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.playlist-curator{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--paper-dim);margin-bottom:5px;}
-.playlist-row:hover .playlist-curator{color:rgba(244,244,242,0.6);}
-.playlist-title{font-size:16px;font-weight:600;}
-
-      /* Bio photo crossfade */
-      .bio-photo-wrap{position:relative;width:100%;aspect-ratio:3/4;display:block;border:1px solid var(--line);overflow:hidden;filter:grayscale(1) contrast(1.05);cursor:pointer;transition:filter .45s,border-color .3s}
-      .bio-photo-wrap:hover{filter:grayscale(0) contrast(1.02);border-color:var(--cyan)}
-      /* a slow drift on whichever portrait is showing, so the panel is never
-         completely static between crossfades */
-      .bio-slide.active{animation:bioDrift 14s ease-in-out infinite alternate}
-      @keyframes bioDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(0,-2%,0)}}
-      .bio-photo-cta{
-        position:absolute;left:0;right:0;bottom:0;z-index:2;
-        display:flex;align-items:center;justify-content:center;gap:7px;
-        padding:13px 10px;
-        font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-        color:var(--paper);background:linear-gradient(transparent,rgba(10,10,10,.86));
-        opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;
-      }
-      .bio-photo-wrap:hover .bio-photo-cta,
-      .bio-photo-wrap:focus-visible .bio-photo-cta{opacity:1;transform:none}
-      @media (hover:none){.bio-photo-cta{opacity:1;transform:none}}
-      @media (prefers-reduced-motion: reduce){.bio-slide.active{animation:none}}
-      .bio-slide{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1.1s ease-in-out;will-change:opacity}
-      .bio-slide.active{opacity:1}
-    
-/* ---------- Cookie consent ---------- */
-.cc{
-  position:fixed; left:16px; right:16px; bottom:16px; z-index:300;
-  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  max-width:760px; margin:0 auto; padding:16px 20px;
-  background:#141414; color:#F4F4F2; border:1px solid rgba(244,244,242,.18);
-  border-radius:6px; box-shadow:0 16px 48px rgba(0,0,0,.5);
-  opacity:0; transform:translateY(14px); transition:opacity .26s ease, transform .26s ease;
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-}
-.cc-open{ opacity:1; transform:none; }
-.cc-text{ margin:0; font-size:13.5px; line-height:1.5; flex:1 1 300px; color:rgba(244,244,242,.86); }
-.cc-text a{ color:#F4F4F2; border-bottom:1px solid #D71920; }
-.cc-actions{ display:flex; gap:10px; flex:0 0 auto; }
-.cc-btn{
-  font-family:inherit; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
-  padding:10px 20px; border-radius:3px; cursor:pointer; border:1px solid rgba(244,244,242,.35);
-  background:transparent; color:#F4F4F2; transition:background .16s, color .16s, border-color .16s;
-}
-.cc-btn:hover{ border-color:#F4F4F2; }
-.cc-yes{ background:#F4F4F2; color:#0A0A0A; border-color:#F4F4F2; }
-.cc-yes:hover{ background:#D71920; border-color:#D71920; color:#F4F4F2; }
-@media (prefers-reduced-motion: reduce){ .cc{ transition:none; } }
-
-/* ---------- Mobile menu, animated ---------- */
-.mobilenav{
-  display:flex !important; flex-direction:column; gap:0;
-  max-height:0; overflow:hidden; opacity:0;
-  border-top:0 solid var(--line);
-  transition:max-height .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, border-top-width .3s ease;
-}
-.mobilenav.open{ opacity:1; border-top-width:1px; }
-.mobilenav a{ transform:translateY(-10px); opacity:0;
-  transition:transform .38s cubic-bezier(.22,.61,.36,1), opacity .34s ease; }
-.mobilenav.open a{ transform:none; opacity:1; }
-/* closing runs in reverse: the links fade out first, then the panel folds,
-   so it collapses rather than snapping shut */
-.mobilenav:not(.open) a{ transition-duration:.18s; transition-delay:0s; }
-.mobilenav.open a:nth-child(1){ transition-delay:.05s; }
-.mobilenav.open a:nth-child(2){ transition-delay:.11s; }
-.mobilenav.open a:nth-child(3){ transition-delay:.17s; }
-.mobilenav.open a:nth-child(4){ transition-delay:.23s; }
-.burger{ transition:transform .35s cubic-bezier(.22,.61,.36,1); }
-.burger[aria-expanded="true"]{ transform:rotate(90deg); }
-@media (prefers-reduced-motion: reduce){
-  /* the panel still folds and the links still fade — only the small
-     upward slide on each link is dropped */
-  .mobilenav a{ transform:none; }
-  .burger{ transition:none; }
-}
-
-/* ---------- Back to top ---------- */
-.to-top{
-  position:fixed; right:20px; bottom:20px; z-index:120;
-  width:46px; height:46px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:rgba(10,10,10,.72); color:var(--paper);
-  border:1px solid rgba(244,244,242,.26);
-  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  cursor:pointer; opacity:0; transform:translateY(14px) scale(.9); pointer-events:none;
-  transition:opacity .3s ease, transform .35s cubic-bezier(.22,.61,.36,1), background .2s, border-color .2s;
-}
-.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
-.to-top:hover{ background:var(--red); border-color:var(--red); }
-.to-top svg{ display:block; }
-@media (max-width:560px){ .to-top{ right:14px; bottom:14px; width:42px; height:42px; } }
-@media (prefers-reduced-motion: reduce){ .to-top{ transition:opacity .2s ease; transform:none; } }
-  /* Read by screen readers and search engines, not shown on screen. */
-  .visually-hidden{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
-</style>
-<style>
-  :root{
-    --ink:        #0A0A0A;
-    --ink-2:      #161616;
-    --ink-3:      #1F1F1F;
-    --paper:      #F4F4F2;
-    --paper-dim:  #8C8C8C;
-    --red:        #D71920;
-  --cyan:       #35D6C4;
-    --line:       rgba(244,244,242,0.14);
-    --line-paper: rgba(10,10,10,0.18);
-
-    --f-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-mono: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-
-    --maxw: 1140px;
-  }
-
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    /* This used to be a blanket rule zeroing every animation and transition
-       on the page with !important. It also killed the photo cross-fades and
-       every subtle cue, which is why a phone with Reduce Motion switched on
-       saw the slideshows hard-cut. Motion sensitivity is about movement, not
-       about opacity, so movement is what gets stopped — the specific rules
-       further down each turn off their own transforms, and cross-fades are
-       left alone. */
-    *{ animation-name:none !important; }
-    /* the two slideshows and anything else fading stay exactly as they are */
-    .hg-slide, .bio-slide, .buy-opt, .cc, .lb{ animation-name:none !important; }
-    .hg-slide.on img{ transform:scale(1.04) !important; }
-  }
-
-  body{
-    margin:0;
-    background:var(--ink);
-    color:var(--paper);
-    font-family:var(--f-body);
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  a{ color:inherit; text-decoration:none; }
-  img,svg{ display:block; max-width:100%; }
-
-  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
-
-  ::selection{ background:var(--red); color:var(--ink); }
-
-  :focus-visible{
-    outline:2px solid var(--red);
-    outline-offset:3px;
-  }
-
-  /* ---------- Eyebrow / matrix stamp ---------- */
-  .stamp{
-    font-family:var(--f-mono);
-    font-size:12px;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    color:var(--red);
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-  }
-  .stamp::before,.stamp::after{ content:"▸"; opacity:0.6; font-size:10px; }
-  .stamp::after{ content:"◂"; }
-
-  h1,h2,h3{ font-family:var(--f-display); font-weight:400; margin:0; letter-spacing:0.01em; }
-  .h2{ font-size:clamp(20px,3vw,30px); line-height:1.02; text-transform:uppercase; }
-  .lede{ font-family:var(--f-body); font-weight:400; font-size:clamp(17px,2vw,20px); color:var(--paper-dim); max-width:560px; }
-
-  /* ---------- Nav ---------- */
-  header.site{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,10,10,0.86);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .navrow{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; }
-  .wordmark{ font-family:var(--f-display); font-size:20px; letter-spacing:0.04em; color:var(--paper); }
-  nav.links{ display:flex; gap:28px; font-family:var(--f-mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper); }
-  nav.links a{ color:var(--paper); opacity:0.78; transition:opacity .2s; border-bottom:1px solid transparent; padding-bottom:3px; }
-  nav.links a:hover{ opacity:1; border-color:var(--red); }
-  .navcta{
-    font-family:var(--f-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
-    background:var(--red); color:var(--ink); padding:9px 16px; border-radius:2px;
-    transition:transform .15s, background .2s;
-  }
-  .navcta:hover{ background:#f2b25a; transform:translateY(-1px); }
-  .burger{ display:none; background:none; border:0; color:var(--paper); font-size:22px; cursor:pointer; }
-
-  @media (max-width:760px){
-    nav.links{ display:none; }
-    .navcta{ display:none; }
-    .burger{ display:block; }
-  }
-  .mobilenav a{ color:var(--paper);
-    padding:16px 28px; font-family:var(--f-mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
-    border-bottom:1px solid var(--line);
-  }
-
-  /* ---------- Hero ---------- */
-  .hero{
-    position:relative; overflow:hidden;
-    padding:96px 0 64px;
-    background:var(--ink);
-  }
-  .hero-grid{
-    display:grid; grid-template-columns:0.85fr 1.15fr; gap:48px; align-items:center;
-  }
-  @media (max-width:860px){
-    .hero-grid{ grid-template-columns:1fr; gap:32px; }
-    .hero-photo-col{ order:-1; }
-  }
-  .hero-photo{
-    width:100%; height:auto; display:block; border:1px solid var(--line);
-    filter:grayscale(1) contrast(1.05);
-  }
-
-  .wordmark img.logo-nav{
-    height:34px; width:auto; display:block;
-  }
-  @media (min-width:760px){ .wordmark img.logo-nav{ height:38px; } }
-  .logo-hero{
-    width:clamp(240px,42vw,560px);
-    height:auto;
-    display:block;
-    margin:20px 0 18px;
-  }
-
-  .hero-cta-row{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
-  .btn{
-    font-family:var(--f-mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
-    padding:14px 22px; border-radius:2px; display:inline-flex; align-items:center; gap:10px;
-    transition:transform .15s, box-shadow .2s;
-    border:1px solid var(--line);
-  }
-  .btn:hover{ transform:translateY(-2px); }
-  .btn-primary{ background:var(--red); color:var(--paper); border-color:var(--red); }
-  .btn-primary:hover{ box-shadow:0 8px 24px rgba(215,25,32,0.35); }
-  .btn-ghost{ background:transparent; color:var(--paper); }
-  .btn-ghost:hover{ border-color:var(--red); color:var(--red); }
-
-  /* soundwave */
-  .wave{ display:flex; align-items:flex-end; gap:4px; height:42px; margin-top:30px; }
-  .wave span{
-    width:4px; background:var(--red); border-radius:2px;
-    animation:bounce 1.4s ease-in-out infinite;
-  }
-  @keyframes bounce{ 0%,100%{ transform:scaleY(0.3); } 50%{ transform:scaleY(1); } }
-
-  .scrolldown{
-    position:absolute; bottom:18px; left:28px; font-family:var(--f-mono); font-size:11px;
-    letter-spacing:0.18em; text-transform:uppercase; color:var(--paper-dim); opacity:0.7;
-    writing-mode:vertical-rl;
-  }
-
-  /* ---------- Pre-save band ---------- */
-  .presave{
-    background:var(--red); color:var(--ink); padding:64px 0;
-    position:relative;
-  }
-  .presave .stamp{ color:rgba(10,10,10,0.6); }
-  .presave .stamp::before,.presave .stamp::after{ opacity:0.5; }
-  .presave-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:end; }
-  @media (max-width:860px){ .presave-grid{ grid-template-columns:1fr; } }
-  .presave h2{ font-size:clamp(22px,3.5vw,34px); line-height:0.92; margin:14px 0; }
-  .presave p.lede{ color:rgba(10,10,10,0.78); max-width:480px; }
-
-  .countdown{ display:flex; gap:18px; margin:18px 0 22px; }
-  .countdown .cell{ text-align:center; }
-  .countdown .num{ font-family:var(--f-display); font-size:38px; line-height:1; }
-  .countdown .lab{ font-family:var(--f-mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.65; }
-
-  .presave .btn-primary{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .presave .btn-primary:hover{ box-shadow:0 8px 24px rgba(10,10,10,0.35); }
-
-  /* ---------- Section shell ---------- */
-  /* No seam treatment here. Every section sits on #0A0A0A, so the ones
-     that differ carry their own colour back to that at top and bottom —
-     the blend is in the backgrounds themselves rather than a shadow laid
-     over the join. */
-  section{ padding:88px 0; border-bottom:none; position:relative; }
-  section:last-of-type{ border-bottom:none; }
-  .section-head{ margin-bottom:40px; }
-  .section-head .stamp{ margin-bottom:14px; }
-
-  /* ---------- Bio ---------- */
-  .bio-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
-  @media (max-width:860px){ .bio-grid{ grid-template-columns:1fr; } }
-  .bio-grid p{ color:var(--paper-dim); max-width:540px; }
-  .bio-photo{
-    width:100%; height:auto; display:block; border:1px solid var(--line);
-    filter:grayscale(1) contrast(1.05);
-  }
-  .pull{
-    font-family:var(--f-body); font-style:italic; font-weight:500; font-size:clamp(22px,3vw,30px);
-    color:var(--red); border-left:2px solid var(--paper-dim); padding-left:20px; margin:28px 0;
-    max-width:480px; line-height:1.3;
-  }
-
-  /* ---------- Tracklist ---------- */
-  .track-item { display:flex; flex-direction:column; border-bottom:1px solid var(--line); }
-  .track-item .track-row { border-bottom:none; }
-  .track-actions { display:flex; align-items:center; gap:12px; padding:4px 0 12px 52px; }
-  .play-btn {
-    display:flex; align-items:center; justify-content:center;
-    width:30px; height:30px; border-radius:50%;
-    border:1.5px solid var(--ink); background:transparent;
-    color:var(--ink); cursor:pointer; flex-shrink:0;
-    transition:background .15s,color .15s;
-  }
-  .play-btn:hover { background:var(--ink); color:var(--paper); }
-  .play-btn.playing { background:var(--red); border-color:var(--red); color:#fff; }
-  .preview-label { font-size:11px; color:var(--paper-dim); letter-spacing:.05em; text-transform:uppercase; }
-  /* ON RECORD – dark overlay so artwork and text both read cleanly */
-  #music{ color:var(--paper); }
-  #music .lede{ color:rgba(244,244,242,0.64); }
-  #music .track-row .idx{ color:rgba(244,244,242,0.45); }
-  #music .track-row .dur{ color:rgba(244,244,242,0.55); opacity:1; }
-  #music .track-row .credit{ color:rgba(244,244,242,0.5); opacity:1; }
-  #music .preview-label{ color:var(--cyan); opacity:.85; }
-  #music .track-row:hover{ background:rgba(244,244,242,0.07); }
-  #music .track-row:hover .idx,
-  #music .track-row:hover .dur{ color:rgba(244,244,242,0.7); opacity:1; }
-  #music .track-row .cover{ border-color:rgba(244,244,242,0.18); }
-  #music .up-title{ color:var(--paper); }
-  #music .up-feat, #music .up-date{ color:rgba(244,244,242,0.6); }
-  #music .up-cover{ border-color:rgba(244,244,242,0.16); }
-  #music .play-btn{ border-color:var(--cyan); color:var(--cyan); }
-  #music .play-btn:hover,
-  #music .play-btn.playing{ background:var(--cyan); color:#0A0A0A; border-color:var(--cyan); }
-  #music .btn-soon{ color:rgba(244,244,242,0.6); border-color:rgba(244,244,242,0.25); }
-  #music .track-item{ border-bottom-color:rgba(244,244,242,0.12); }
-  #music .upcoming{ border-bottom-color:rgba(244,244,242,0.14); }
-  .track-row{
-    display:grid; grid-template-columns:28px 48px 1fr auto 22px; gap:18px; align-items:center;
-    padding:13px 0; border-bottom:1px solid var(--line);
-    cursor:pointer; transition:background .15s;
-  }
-  .track-row:hover{ background:var(--ink-2); }
-  .track-row:hover .title-line{ color:var(--red); }
-  .track-row .idx{ font-family:var(--f-mono); font-size:13px; color:var(--paper-dim); }
-  .track-row .cover{ width:48px; height:48px; border-radius:3px; object-fit:cover; border:1px solid var(--line); }
-  .track-row .title-block{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-  .track-row .title-line{
-    font-family:var(--f-body); font-weight:600; font-size:16px; display:flex; align-items:center; gap:8px;
-  }
-  .track-row .credit{ font-family:var(--f-mono); font-size:11px; color:var(--paper-dim); opacity:0.65; }
-  .track-row .dur{ font-family:var(--f-mono); font-size:13px; color:var(--paper-dim); opacity:0.8; justify-self:end; }
-  .exptag{
-    font-family:var(--f-mono); font-size:8.5px; line-height:1;
-    padding:3px 5px 2px; border:1px solid currentColor;
-    color:var(--paper-dim); opacity:.75; border-radius:2px;
-    display:inline-block; margin-left:8px; vertical-align:middle;
-    letter-spacing:.06em; white-space:nowrap;
-  }
-  /* inside a card the badge sits on its own line, so no left margin */
-  .track-row .exptag{ margin-left:0; align-self:center; }
-  /* a column with a gap, so two buttons in one row (See All Videos + YouTube
-     Channel) stack with space between them instead of touching */
-  .listen-cta-row{ display:flex; flex-direction:column; gap:12px; margin-top:36px; }
-  /* the stream button carries the preview colour, not the buy red — it
-     sends people to listen, which is what the teal means everywhere else */
-  .listen-cta-row .btn{
-    /* spans the full grid so it lines up with the three columns above it */
-    width:100%; padding:18px 34px; font-size:12px; letter-spacing:.14em;
-    display:flex; align-items:center; justify-content:center;
-    background:var(--cyan); color:#07110F; border-color:var(--cyan);
-    position:relative;
-  }
-  .listen-cta-row .btn:hover{
-    background:#4FE6D5; border-color:#4FE6D5; color:#07110F;
-    box-shadow:0 10px 28px rgba(53,214,196,.32);
-  }
-  .listen-cta-row .btn::after{
-    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-    box-shadow:0 0 0 0 rgba(53,214,196,.55);
-    animation:streamPulse 2.6s cubic-bezier(.4,0,.6,1) 1.2s infinite;
-  }
-  @keyframes streamPulse{
-    0%   { box-shadow:0 0 0 0 rgba(53,214,196,.5); }
-    70%  { box-shadow:0 0 0 16px rgba(53,214,196,0); }
-    100% { box-shadow:0 0 0 0 rgba(53,214,196,0); }
-  }
-  .listen-cta-row .btn:hover::after{ animation:none; }
-  @media (max-width:560px){ .listen-cta-row .btn{ padding:15px 20px; } }
-  /* the second button in a row is the lesser action: outlined, and no pulse */
-  .listen-cta-row .btn-ghost{ background:transparent; color:var(--cyan); border-color:rgba(53,214,196,.55); }
-  .listen-cta-row .btn-ghost:hover{ background:rgba(53,214,196,.1); color:#4FE6D5; border-color:#4FE6D5; box-shadow:none; }
-  .listen-cta-row .btn-ghost::after{ animation:none; }
-  /* ---------- Scroll hint ---------- */
-  .scroll-hint{
-    position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
-    z-index:3; display:flex; flex-direction:column; align-items:center; gap:7px;
-    color:var(--paper-dim); text-decoration:none;
-    font-family:var(--f-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase;
-    opacity:0; pointer-events:none;
-    transition:opacity .5s ease, color .2s ease;
-  }
-  /* only once the hero has finished arriving, and only while you are at the
-     top — it is a nudge, not a permanent fixture */
-  html.intro-ready .scroll-hint{ opacity:.75; pointer-events:auto; animation:hintIn .8s ease 1.8s both; }
-  html.scrolled .scroll-hint{ opacity:0 !important; pointer-events:none; }
-  .scroll-hint:hover{ color:var(--paper); }
-  .scroll-hint svg{ animation:hintBob 1.9s ease-in-out infinite; }
-  @keyframes hintIn{ from{ opacity:0; transform:translate(-50%,10px); } to{ opacity:.75; transform:translateX(-50%); } }
-  @keyframes hintBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
-  @media (prefers-reduced-motion: reduce){
-    .scroll-hint svg{ animation:none; }
-    html.intro-ready .scroll-hint{ animation:none; opacity:.75; }
-  }
-
-  /* ---------- Featured CTA ---------- */
-  .featured-cta{ display:flex; gap:9px; align-items:stretch; justify-content:center; flex-wrap:wrap; }
-  /* All three controls share a floor width so the row reads as one set rather
-     than three buttons that happen to sit together. Two classes deep on
-     purpose: .tc-btn sets min-width:0 for the card grid and is declared later
-     in this sheet, so a single-class selector here would lose to it. */
-  .featured-cta > .btn,
-  .featured-cta > .tc-btn,
-  .featured-cta > .tc-btn2{ min-width:124px; }
-  /* .btn is an inline-flex with no justification of its own, so once the
-     min-width above makes the box wider than "LISTEN", the label sat against
-     the left edge instead of in the middle. */
-  .featured-cta > .btn{ justify-content:center; }
-  .featured-buy{ padding:12px 16px; font-size:11px; }
-  html.intro-ready .featured-buy{ animation:buyGlow 4.2s ease-in-out 2.6s infinite; }
-  @keyframes buyGlow{
-    0%,88%,100%{ border-color:rgba(244,244,242,0.24); }
-    94%        { border-color:rgba(244,244,242,0.62); }
-  }
-  .featured-buy:hover{ animation:none; }
-  .featured-panel{
-    width:100%; max-width:340px; margin:0 auto; text-align:left;
-    border:1px solid transparent; border-radius:5px; background:transparent;
-    transition:border-color .3s, background .3s, margin .3s;
-  }
-  /* only draw the frame once it is actually open — collapsed, the border
-     was showing through as a thin bar under the buttons */
-  .featured-panel.open{
-    margin-top:10px;
-    border-color:rgba(244,244,242,0.16); background:rgba(20,20,20,.75);
-  }
-  .featured-panel .buy-opt:first-child{ border-top:none; }
-
-  /* a slow breath on the primary action — enough to catch the eye,
-     not enough to be a distraction while reading */
-  .pulse{ position:relative; }
-  .pulse::after{
-    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-    box-shadow:0 0 0 0 rgba(215,25,32,.55);
-    /* held until the entrance has finished, so it reads as an invitation
-       rather than something already happening as the page draws */
-    animation:none;
-  }
-  @keyframes ctaPulse{
-    0%   { box-shadow:0 0 0 0 rgba(215,25,32,.5); }
-    70%  { box-shadow:0 0 0 14px rgba(215,25,32,0); }
-    100% { box-shadow:0 0 0 0 rgba(215,25,32,0); }
-  }
-  html.intro-ready .pulse::after{ animation:ctaPulse 2.6s cubic-bezier(.4,0,.6,1) 2.3s infinite; }
-  .pulse:hover::after{ animation:none !important; }
-
-  /* ---------- Bio, centred ---------- */
-  .bio-grid{ align-items:center; }
-  .bio-copy, .bio-grid > div:last-child{ text-align:center; }
-  .bio-copy .stamp, .bio-grid .stamp{ display:inline-block; }
-  @media (max-width:860px){ .bio-grid{ text-align:center; } }
-
-  @media (prefers-reduced-motion: reduce){
-    .pulse::after,.featured-buy,.listen-cta-row .btn::after{ animation:none; }
-    /* The cover sits at opacity:0 and is brought in by coverIn. Turning the
-       animation off without restoring opacity left the artwork invisible for
-       anyone with Reduce Motion switched on. Needs html in front of it: this
-       block sits above the .featured-cover base rule, and a media query adds
-       no specificity, so an unqualified selector loses on source order. */
-    html .featured-cover{ animation:none !important; opacity:1 !important; }
-  }
-
-  /* ---------- Music video behind the artwork while previewing ---------- */
-  .track-row .cover{ transition:opacity .5s ease; }
-  .track-item.previewing .cover{ opacity:.12; }
-  .pv-video{
-    position:absolute; top:0; left:0; width:100%; aspect-ratio:1/1;
-    z-index:1; overflow:hidden; pointer-events:none;
-    opacity:0; transition:opacity .6s ease; background:#000;
-  }
-  .track-item.previewing .pv-video{ opacity:1; }
-  /* the clip is 16:9 inside a square cover, so blow it up and centre-crop */
-  .pv-video iframe{
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:178%; height:100%; border:0; pointer-events:none;
-  }
-  .track-item.previewing .idx,
-  .track-item.previewing .go{ z-index:3; }
-  @media (prefers-reduced-motion: reduce){
-    .track-row .cover,.pv-video{ transition:none; }
-  }
-
-  /* ---------- Track cards ---------- */
-  .tl-group{ margin-bottom:38px; }
-  /* the collection offer sits between the two groups */
-  .bundle-cta + .tl-group{ margin-top:48px; }
-  .tl-group-label{
-    display:block; margin:0 0 16px;
-    font-family:var(--f-mono); font-size:11px; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--paper-dim);
-  }
-  #music .tl-group-label{ color:rgba(244,244,242,0.55); }
-
-  .tracklist{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
-    /* start, not stretch: a grid row sizes to its tallest cell, so stretching
-       made every sibling grow when one card's buy panel opened */
-    align-items:start; overflow:visible;
-  }
-  @media (max-width:900px){  .tracklist{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:560px){  .tracklist{ grid-template-columns:repeat(2,1fr); gap:12px; } }
-
-  .track-item{
-    display:flex; flex-direction:column;
-    border:1px solid rgba(244,244,242,0.12); border-radius:6px;
-    background:rgba(244,244,242,0.03); overflow:hidden;
-    transition:border-color .2s, transform .2s cubic-bezier(.22,.61,.36,1);
-  }
-  .track-item:hover{ border-color:rgba(244,244,242,0.28); transform:translateY(-2px); }
-  #music .track-item{ border-color:rgba(244,244,242,0.14); }
-
-  .track-row{
-    display:flex; flex-direction:column; position:relative;
-    align-items:stretch; text-align:center;
-    padding:0; border:none; cursor:pointer; flex:1 1 auto;
-  }
-  .track-row .cover{
-    width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
-    border:none; border-radius:0;
-  }
-  .track-row .idx{
-    position:absolute; top:8px; left:8px; z-index:2;
-    font-family:var(--f-mono); font-size:10px; letter-spacing:.08em;
-    padding:2px 6px; border-radius:2px;
-    background:rgba(10,10,10,0.72); color:rgba(244,244,242,0.85);
-  }
-  .track-row .go{
-    position:absolute; top:9px; right:9px; z-index:2; margin:0;
-    width:34px; height:34px; flex:0 0 34px;
-    display:inline-flex; align-items:center; justify-content:center;
-    border-radius:50%; color:#fff;
-    background:rgba(10,10,10,0.72); border:1px solid rgba(244,244,242,0.34);
-    transition:transform .2s cubic-bezier(.22,.61,.36,1), color .2s, border-color .2s, background .2s;
-    animation:goNudge 3.4s ease-in-out infinite;
-  }
-  /* a small periodic nudge so the arrow reads as something to press,
-     rather than sitting there as decoration */
-  @keyframes goNudge{
-    0%,72%,100%{ transform:none; box-shadow:0 0 0 0 rgba(215,25,32,0); }
-    80%        { transform:translate(2px,-2px); box-shadow:0 0 0 7px rgba(215,25,32,0); }
-    86%        { box-shadow:0 0 0 0 rgba(215,25,32,.45); }
-  }
-  .track-item:hover .go{ animation:none; }
-  @keyframes goFlash{
-    0%,74%,100%{ background:rgba(10,10,10,0.72); border-color:rgba(244,244,242,0.34); }
-    84%        { background:var(--red); border-color:var(--red); }
-  }
-  .track-item:hover .go{
-    background:var(--red); border-color:var(--red); color:#fff;
-    animation:goSpin .55s cubic-bezier(.34,1.4,.5,1) both;
-  }
-  @keyframes goSpin{
-    from{ transform:rotate(0) scale(1); }
-    to  { transform:rotate(360deg) scale(1.1); }
-  }
-  .track-row .title-block{
-    display:flex; flex-direction:column; align-items:center; gap:3px;
-    padding:11px 12px 0; min-width:0;
-    /* the badge and credit lines are optional, so reserve their space —
-       otherwise cards without them sit ~20px shorter than the rest */
-    min-height:52px; justify-content:flex-start;
-  }
-  /* upcoming cards usually carry a badge AND a credit line, so they need
-     more reserved space than the out-now ones */
-  .tracklist-up .track-row .title-block{ min-height:66px; }
-  .track-row .title-line{
-    font-size:14.5px; font-weight:600; line-height:1.25;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-    text-decoration:none;
-  }
-  .track-item:hover .title-line{ color:var(--red); }
-  .track-row .credit{
-    font-family:var(--f-mono); font-size:10px; line-height:1.35; opacity:.7;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-  }
-  .track-row .dur{ padding:5px 12px 10px; font-family:var(--f-mono); font-size:10.5px; opacity:.6; }
-
-  .tc-presave{
-    margin:0 12px 10px; text-align:center; font-size:10px; padding:9px 8px; letter-spacing:.08em;
-  }
-  .track-actions{
-    display:flex; align-items:center; gap:8px; padding:10px 12px 12px;
-    border-top:1px solid rgba(53,214,196,0.22);
-    background:rgba(53,214,196,0.06);
-    transition:background .2s;
-  }
-  .track-item:hover .track-actions{ background:rgba(53,214,196,0.11); }
-  .track-actions .play-btn{
-    border-color:var(--cyan); color:var(--cyan);
-    transition:background .18s, color .18s, transform .18s;
-  }
-  .track-actions .play-btn:hover,
-  .track-actions .play-btn.playing{ background:var(--cyan); color:#0A0A0A; transform:scale(1.08); }
-  .track-actions .preview-label{ color:var(--cyan); opacity:.85; }
-  /* Buy sits on its own line under the title and time, not crowded
-     next to the preview control */
-  .tc-buy-row{ padding:0 12px 10px; }
-  .tc-buy-row .btn-buy{ width:100%; justify-content:center; margin-left:0; padding:8px 10px; }
-
-  /* Buy buttons on a track card. Same pair as the shop, sized down for these
-     cards: nothing hidden behind a control, both prices visible at a glance.
-     flex:1 1 0 with min-width:0 so the longer label can't claim more width
-     than the other and leave the two mismatched. */
-  .tc-actions{ display:flex; gap:8px; align-items:stretch; }
-  .tc-btn, .tc-btn2{
-    flex:1 1 0; min-width:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; border-radius:4px; padding:10px 8px;
-    font-family:var(--f-body); font-size:12px; font-weight:700; line-height:1.2;
-    /* Caps throughout, with a little tracking — uppercase set solid closes up
-       and stops reading at this size. */
-    text-transform:uppercase; letter-spacing:.04em;
-    /* Stretch matches their heights side by side, but not once they stack on
-       a phone — one carries a two-line label and the other a chevron. */
-    min-height:49px;
-    transition:background .2s, border-color .2s, color .2s, transform .15s;
-  }
-  .tc-btn{ background:var(--red); color:var(--paper); border:1px solid var(--red); }
-  .tc-btn:hover{ background:#E52A2A; border-color:#E52A2A; transform:translateY(-2px); }
-  .tc-btn:active{ background:#A8121A; border-color:#A8121A; transform:translateY(0); }
-  .tc-btn2{ background:transparent; color:var(--paper); border:1px solid rgba(244,244,242,0.28); }
-  .tc-btn2:hover{ background:var(--red); border-color:var(--red); transform:translateY(-2px); }
-  .tc-btn2:active{ background:#A8121A; border-color:#A8121A; transform:translateY(0); }
-  .tc-btn small, .tc-btn2 small{
-    display:block; margin-top:2px; font-family:var(--f-mono); font-size:9px;
-    font-weight:400; letter-spacing:.05em; transition:color .2s;
-  }
-  .tc-btn small{ color:rgba(244,244,242,0.82); }
-  .tc-btn2 small{ color:var(--paper-dim); }
-  .tc-btn2:hover small, .tc-btn2:active small{ color:rgba(244,244,242,0.82); }
-
-  /* iTunes is a button in its own right, not a footnote — on Outta' Line and
-     Wine and Bubble it is the only way to buy at all, and as a small grey line
-     it read as a caption rather than something to press. */
-  .tc-btn2[aria-disabled="true"]{ opacity:.45; pointer-events:none; }
-
-  /* The Buy toggle. A <button>, so it needs the inherited type reset that the
-     anchors get for free. */
-  .tc-toggle{ cursor:pointer; font-family:var(--f-body); }
-  .tc-chev{ margin-top:3px; transition:transform .3s cubic-bezier(.4,0,.2,1); }
-  .tc-toggle[aria-expanded="true"] .tc-chev{ transform:rotate(180deg); }
-
-  /* Same measured max-height collapse as the shop: .track-item is a column
-     flexbox with overflow:hidden, so neither a grid-fr animation nor an
-     absolutely positioned menu survives here. */
-  .tc-drop{ overflow:hidden; max-height:0;
-    transition:max-height .34s cubic-bezier(.4,0,.2,1); }
-  .tc-row{
-    display:flex; flex-direction:column; gap:1px; padding:9px 10px; margin-top:6px;
-    border:1px solid rgba(244,244,242,0.16); border-radius:4px;
-    transition:background .16s, border-color .16s;
-  }
-  .tc-row:hover{ background:rgba(215,25,32,0.14); border-color:var(--red); }
-  .tc-row:active{ background:rgba(168,23,41,0.5); border-color:#A8121A; }
-  .tc-row-t{ font-size:11.5px; font-weight:700; color:var(--paper); line-height:1.25;
-    text-transform:uppercase; letter-spacing:.04em; }
-  .tc-row-s{ font-family:var(--f-mono); font-size:9px; letter-spacing:.05em;
-    text-transform:uppercase; color:var(--paper-dim); }
-
-  /* The hero's old panel now hosts the Buy drawer; its buttons moved up into
-     .featured-cta beside Listen. Kept narrow and centred so the two rows sit
-     under the controls rather than spanning the whole hero. */
-  .buy-panel.tc-plain{
-    display:block; width:100%; max-width:340px; margin:0 auto;
-    border:none; background:none; text-align:left;
-  }
-  /* The tracklist goes two-up on phones, which leaves each card about 154px —
-     side by side that is a 58px button with "Buy direct" wrapped onto three
-     lines. Stack them instead: taller cards, but each control is readable and
-     comfortably tappable. */
-  @media (max-width:720px){
-    .tc-actions{ flex-direction:column; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .tc-btn, .tc-btn2{ transition:none; }
-    .tc-btn:hover, .tc-btn2:hover{ transform:none; }
-  }
-  .track-actions .play-btn{ width:30px; height:30px; flex:0 0 30px; }
-  .preview-label{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; }
-
-  /* Buy control + inline panel. Inline rather than a floating pop-out —
-     the card and the collapsing list both clip overflow, so an absolutely
-     positioned menu was getting cut off. */
-  .btn-buy{
-    display:flex; align-items:center; gap:5px; margin-left:auto;
-    padding:6px 10px; cursor:pointer; background:transparent; color:var(--paper);
-    border:1px solid rgba(244,244,242,0.24); border-radius:3px;
-    font-family:var(--f-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
-    transition:border-color .18s, color .18s, background .18s;
-  }
-  .btn-buy:hover,.btn-buy[aria-expanded="true"]{ border-color:var(--red); color:var(--red); background:rgba(215,25,32,0.08); }
-  .bb-chev{ transition:transform .3s cubic-bezier(.4,0,.2,1); }
-  .btn-buy[aria-expanded="true"] .bb-chev{ transform:rotate(180deg); }
-
-  .buy-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1); }
-  .buy-panel.open{ grid-template-rows:1fr; }
-  .buy-panel-inner{ overflow:hidden; }
-  .buy-opt{
-    display:flex; flex-direction:column; gap:1px; padding:10px 12px;
-    border-top:1px solid rgba(244,244,242,0.08); transition:background .16s;
-  }
-  .buy-opt:hover{ background:rgba(244,244,242,0.06); }
-  .buy-opt-t{ font-size:12px; font-weight:600; color:var(--paper); line-height:1.25; }
-  .buy-opt-s{ font-family:var(--f-mono); font-size:9.5px; letter-spacing:.05em; color:var(--paper-dim); }
-  .buy-opt[aria-disabled="true"]{ opacity:.42; pointer-events:none; }
-
-  /* Bundle offer. The one commercial ask on a page otherwise about listening,
-     so it is allowed to interrupt: a lit red field, and the only block set in
-     plain sentence-case Helvetica rather than the tracked uppercase used for
-     track titles and section stamps. That difference is what makes it read as
-     a shop rather than another row in the discography. */
-  .bundle-cta{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:26px; flex-wrap:wrap; margin:38px 0 0; padding:26px 28px;
-    font-family:var(--f-body);
-    border:1px solid rgba(215,25,32,0.45); border-radius:6px;
-    background:linear-gradient(135deg, rgba(215,25,32,0.17), rgba(10,10,10,0.72));
-    animation:bundleGlow 3.6s ease-in-out infinite;
-  }
-  /* Breathes rather than blinks — box-shadow and border only, no transform,
-     so it never fights the .reveal slide-in this block also carries. */
-  @keyframes bundleGlow{
-    0%,100%{ box-shadow:0 0 0 rgba(215,25,32,0);       border-color:rgba(215,25,32,0.40); }
-    50%    { box-shadow:0 0 38px rgba(215,25,32,0.28); border-color:rgba(215,25,32,0.85); }
-  }
-  .bundle-tag{
-    font-family:var(--f-body); font-size:12.5px; font-weight:700;
-    letter-spacing:0; text-transform:none; color:var(--red);
-  }
-  .bundle-cta h3{
-    font-family:var(--f-body); font-weight:700; letter-spacing:-.015em;
-    font-size:clamp(21px,2.9vw,29px); text-transform:none;
-    margin:7px 0 9px; color:var(--paper); line-height:1.14;
-  }
-  .bundle-cta p{
-    font-family:var(--f-body); margin:0; font-size:14.5px; line-height:1.62;
-    color:rgba(244,244,242,.78); max-width:48ch;
-  }
-  .bundle-btn{
-    flex:0 0 auto; font-family:var(--f-body); font-size:14.5px; font-weight:700;
-    letter-spacing:.04em; text-transform:uppercase; white-space:nowrap;
-    padding:16px 30px; border-radius:4px;
-    background:var(--red); color:var(--paper); border:1px solid var(--red);
-    animation:bundlePulse 3.6s ease-in-out infinite;
-  }
-  @keyframes bundlePulse{
-    0%,100%{ transform:scale(1);    box-shadow:0 0 0 rgba(215,25,32,0); }
-    50%    { transform:scale(1.04); box-shadow:0 0 26px rgba(215,25,32,0.55); }
-  }
-  /* animation:none rather than a hover transform — a running animation wins
-     over a plain declaration, so the scale would otherwise never apply */
-  .bundle-btn:hover{
-    animation:none; background:#E52A2A; border-color:#E52A2A;
-    transform:scale(1.06); box-shadow:0 0 30px rgba(215,25,32,0.6);
-  }
-  /* Pressed sits darker than resting and drops the scale, so a click reads as
-     the button going down rather than just staying lit. */
-  .bundle-btn:active{
-    animation:none; background:#A8121A; border-color:#A8121A;
-    transform:scale(1); box-shadow:none;
-  }
-  /* Holds both buy buttons in one flex item, so the CTA stays a two-column
-     row rather than becoming a three-item scramble. */
-  .bundle-actions{
-    flex:0 0 auto; display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;
-  }
-  /* Content alone left these 7px apart. Two classes deep so it beats the
-     per-button rules declared above. */
-  .bundle-actions > .bundle-btn,
-  .bundle-actions > .bundle-btn2{ min-width:238px; }
-  /* The second way to pay, matching the shop: outlined at rest, filling solid
-     red on hover so it reads as live rather than merely tinted. */
-  .bundle-btn2{
-    flex:0 0 auto; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center;
-    font-family:var(--f-body); font-size:14.5px; font-weight:700;
-    letter-spacing:.04em; text-transform:uppercase;
-    padding:16px 30px; border-radius:4px;
-    background:transparent; color:var(--paper);
-    border:1px solid rgba(244,244,242,0.28);
-    transition:background .2s, border-color .2s, transform .15s;
-  }
-  .bundle-btn2:hover{
-    background:var(--red); border-color:var(--red); transform:scale(1.04);
-  }
-  .bundle-btn2:active{
-    background:#A8121A; border-color:#A8121A; transform:scale(1);
-  }
-  .bundle-btn2 small{
-    display:block; margin-top:2px; font-family:var(--f-mono); font-size:9.5px;
-    font-weight:400; letter-spacing:.05em; color:var(--paper-dim);
-    transition:color .2s;
-  }
-  .bundle-btn2:hover small, .bundle-btn2:active small{ color:rgba(244,244,242,0.82); }
-  @media (max-width:620px){
-    .bundle-cta{ padding:22px; }
-    .bundle-btn{ width:100%; text-align:center; }
-    .bundle-actions{ width:100%; }
-    /* Side by side would leave two cramped columns on a phone, so let them
-       take the full width and stack. */
-    .bundle-actions > *{ flex:1 1 100%; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    /* keep the emphasis, drop the movement */
-    .bundle-cta, .bundle-btn{ animation:none; }
-    .bundle-cta{ border-color:rgba(215,25,32,0.75); box-shadow:0 0 24px rgba(215,25,32,0.18); }
-    .bundle-btn:hover{ transform:none; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .track-item,.bb-chev,.buy-panel{ transition:none; }
-    /* keep a cue on the arrow, just not a moving one */
-    .track-row .go{ transition:none; animation:goFlash 3.4s ease-in-out infinite !important; }
-    .track-item:hover .go{ animation:none !important; }
-  }
-
-  /* ---------- Collapsible track list ---------- */
-
-
-  @media (max-width:560px){
-    .track-row{ grid-template-columns:22px 40px 1fr auto; gap:12px; }  /* .go goes absolute here */
-    .track-row .dur{ font-size:12px; }
-  }
-
-  /* ---------- Mobile: discography as two columns ---------- */
-  @media (prefers-reduced-motion: reduce){
-    }
-
-  /* ---------- Press / EPK ---------- */
-  .press-card{
-    background:var(--paper); color:var(--ink); border-radius:6px; padding:44px;
-    display:grid; grid-template-columns:1fr 1fr; gap:36px;
-  }
-  @media (max-width:760px){ .press-card{ grid-template-columns:1fr; padding:30px; } }
-  .press-card .stamp{ color:var(--red); }
-  .press-card .stamp::before,.press-card .stamp::after{ opacity:0.6; }
-  .facts{ border-top:1px solid var(--line-paper); margin-top:18px; }
-  .facts dl{ display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin:18px 0 0; font-family:var(--f-mono); font-size:13px; }
-  .facts dt{ color:var(--red); text-transform:uppercase; letter-spacing:0.06em; font-size:11px; padding-top:2px; }
-  .facts dd{ margin:0; }
-  .press-card p{ color:#3a3530; }
-  .press-card .btn-primary{ background:var(--ink); color:var(--paper); border-color:var(--ink); margin-top:8px; }
-
-  /* ---------- Tour ---------- */
-  .empty-state{
-    border:1px dashed var(--line); border-radius:6px; padding:48px; text-align:center;
-  }
-  .empty-state p{ color:var(--paper-dim); max-width:420px; margin:10px auto 24px; }
-
-  /* ---------- Footer / Connect ---------- */
-  footer.site{ background:var(--ink-2); padding:80px 0 36px; }
-  .connect-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-  @media (max-width:860px){ .connect-grid{ grid-template-columns:1fr; } }
-
-  form.signup{ display:flex; flex-direction:column; gap:14px; max-width:420px; margin-top:22px; }
-  form.signup label{ font-family:var(--f-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--paper-dim); }
-  form.signup input{
-    background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--paper);
-    font-family:var(--f-body); font-size:16px; padding:10px 2px; outline:none;
-  }
-  form.signup input:focus{ border-color:var(--red); }
-  /* honeypot — must stay hidden from people, visible to bots */
-  .hp{ position:absolute !important; left:-9999px !important; width:1px; height:1px;
-       overflow:hidden; opacity:0; pointer-events:none; }
-  form.signup .note{ font-family:var(--f-mono); font-size:11px; color:var(--paper-dim); opacity:0.6; margin-top:-4px; }
-
-  .social-row{ display:flex; gap:18px; margin-top:22px; flex-wrap:wrap; justify-content:center; }
-  .social-row a{
-    width:42px; height:42px; border:1px solid var(--line); border-radius:50%;
-    display:flex; align-items:center; justify-content:center; transition:border-color .2s, transform .2s;
-  }
-  .social-row a:hover{ border-color:var(--red); transform:translateY(-2px); }
-  .social-row svg{ width:18px; height:18px; fill:var(--paper); }
-
-  .footer-fine{
-    margin-top:64px; padding-top:24px; border-top:1px solid var(--line);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-    font-family:var(--f-mono); font-size:11px; letter-spacing:0.04em; color:var(--paper-dim); opacity:0.7;
-  }
-
-  .reveal{
-    opacity:0; transform:translateY(34px);
-    transition:opacity .62s cubic-bezier(.22,.61,.36,1), transform .62s cubic-bezier(.22,.61,.36,1);
-    transition-delay:var(--rd,0s); will-change:opacity, transform;
-  }
-  .reveal.in{ opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce){
-    /* fade in, but arrive without travelling */
-    .reveal{ transform:none; transition:opacity .45s ease; }
-    .reveal:not(.in){ opacity:0; }
-  }
-.h2 { font-size: clamp(24px,3.5vw,38px); }
-
-  /* ── Mini footer ── */
-  footer.mini{ background:var(--ink); color:var(--paper); padding:18px 28px; font-family:var(--f-mono); font-size:11px; }
-  footer.mini a{ color:var(--paper); text-decoration:none; opacity:0.7; }
-  footer.mini a:hover{ opacity:1; }
-
-/* Compact ON RECORD section */
-#music{ padding:40px 0 32px; }
-#music .section-head{ margin-bottom:12px; }
-#music .lede{ font-size:13px; margin-top:4px; }
-#music .track-row{ padding:6px 0; }
-
-
-
-  /* ---------- Featured Release Hero (Made You) ---------- */
-  .featured-hero{
-    position:relative; overflow:hidden; border-bottom:none;
-    background:var(--ink);
-    /* fills the viewport under the sticky header so it is the whole first
-       screen rather than a band across the top */
-    min-height:calc(100svh - 62px); padding:72px 0;
-    display:flex; align-items:center;
-  }
-  .featured-hero > .wrap{ width:100%; }
-  @media (max-width:760px){ .featured-hero{ min-height:calc(100svh - 58px); padding:48px 0; } }
-
-  /* ---------- Hero photo gallery ---------- */
-  .hero-gallery{ position:absolute; inset:0; z-index:0; }
-  .hg-slide{
-    position:absolute; inset:0; opacity:0;
-    transition:opacity 1.35s ease-in-out;
-  }
-  .hg-slide img{
-    width:100%; height:100%; object-fit:cover;
-    display:block; transform:scale(1.04);
-  }
-  .hg-slide.on{ opacity:1; }
-  /* Ken Burns only on the slide that's showing, so idle slides cost nothing */
-  /* Scrim: the photos sit under this so the type stays readable */
-  .featured-hero::after{
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 80% at 50% 50%, rgba(10,10,10,0.90) 0%, rgba(10,10,10,0.62) 55%, rgba(10,10,10,0.30) 100%),
-      linear-gradient(to bottom, rgba(10,10,10,0.28) 0%, rgba(10,10,10,0.52) 62%, #0A0A0A 100%);
-  }
-  .featured-hero-inner{ position:relative; z-index:2; }
-
-  /* ---------- Staggered entrance ---------- */
-  /* Starts when the inline script adds intro-ready. Anything hidden this way
-     must have a guaranteed route back to visible — see the reduced-motion
-     and no-JS rules below. */
-  .rise{ opacity:0; transform:translateY(18px); }
-  html.intro-ready .rise{ animation:rise 1.05s cubic-bezier(.22,.61,.36,1) forwards; animation-delay:var(--d,0s); }
-  @keyframes rise{ to{ opacity:1; transform:none; } }
-
-  @media (prefers-reduced-motion: reduce){
-    /* drop the Ken Burns movement but keep the crossfade — the fade is
-       what stops the slideshow looking like it is hard-cutting */
-    .rise{ animation:none; opacity:1; transform:none; }
-  }
-  .featured-hero-inner{
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap:30px;
-  }
-  .featured-cover{
-    display:block; width:100%; max-width:420px;
-    opacity:0;
-    border:1px solid rgba(244,244,242,0.15); overflow:hidden;
-    box-shadow:0 24px 64px rgba(0,0,0,0.6);
-  }
-  .featured-cover img{ width:100%; height:auto; display:block; aspect-ratio:1/1; object-fit:cover; transition:transform .4s; }
-  html.intro-ready .featured-cover{ animation:coverIn 1.3s cubic-bezier(.22,.61,.36,1) both; }
-  .featured-cover:hover img{ transform:scale(1.03); }
-  @keyframes fadeInArt{ from{ opacity:0; } to{ opacity:1; } }
-  @keyframes coverIn{ from{ opacity:0; transform:translateY(22px) scale(.97); } to{ opacity:1; transform:none; } }
-  /* Artwork and video side by side. The columns are 3fr/4fr so a 1:1 cover
-     and a 4:3 video come out exactly the same height — 3u tall each — and the
-     row lines up instead of one hanging below the other. */
-  .featured-media{
-    display:grid; grid-template-columns:3fr 4fr; gap:26px; align-items:center;
-    width:100%; max-width:900px;
-  }
-  .featured-media .featured-cover{ max-width:none; }
-  .featured-video{ position:relative; width:100%; }
-  .featured-video .vid-thumb{
-    aspect-ratio:4/3; width:100%; display:block;
-    border:1px solid rgba(244,244,242,0.15);
-    box-shadow:0 24px 64px rgba(0,0,0,0.6);
-  }
-  /* the big title already says it; kept for the pop-out caption */
-  .featured-video .vid-title{ position:absolute; width:1px; height:1px; padding:0;
-    margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  /* Stacks on phones, artwork first and the video under it — asked for
-     directly, and it gives the cover the full width rather than half.
-     Trade-off to know about: side by side used to hold art, video and the
-     buttons on one screen, so the buttons now sit below the fold on a phone.
-     Source order is cover then video, so one column needs no reordering. */
-  @media (max-width:760px){
-    .featured-media{ grid-template-columns:1fr; gap:14px; max-width:100%; }
-  }
-  .featured-copy{ display:flex; flex-direction:column; align-items:center; }
-  .featured-copy .featured-title{ font-family:var(--f-display); color:var(--paper); font-weight:800; font-size:clamp(36px,5.4vw,64px); line-height:1.02; margin:14px 0 6px; }
-  .featured-copy .featured-date{ font-family:var(--f-mono); text-transform:uppercase; letter-spacing:0.12em; font-size:14px; color:var(--paper-dim); margin:0 0 24px; }
-  .featured-btn{ background:var(--red); color:var(--paper); border-color:var(--red); }
-  .featured-btn:hover{ box-shadow:0 8px 24px rgba(215,25,32,0.4); }
-  @media (max-width:760px){
-    .featured-hero-inner{ gap:22px; }
-    .featured-media .featured-cover{ max-width:none; }
-  }
-  /* ---------- Upcoming Releases ---------- */
-  .upcoming{ margin-bottom:52px; padding-bottom:40px; border-bottom:1px solid var(--line); }
-  .upcoming .stamp{ margin-bottom:22px; }
-  .upcoming-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
-  /* Two-up on phones — one card per screen was a lot of scrolling.
-     Declared after the base rule above so it wins on source order. */
-  @media (max-width:860px){ .upcoming-grid{ grid-template-columns:repeat(2,1fr); gap:18px; } }
-  @media (max-width:560px){
-    .upcoming-grid{ grid-template-columns:1fr 1fr; gap:12px; }
-    .up-card{ gap:7px; }
-    .up-title{ font-size:14px; line-height:1.2; }
-    .up-feat{ font-size:10px; line-height:1.3; }
-    .up-date{ font-size:10px; letter-spacing:.06em; }
-    .up-card .btn{ font-size:9.5px; padding:9px 8px; letter-spacing:.06em; text-align:center; }
-  }
-  .up-card{ display:flex; flex-direction:column; gap:12px; }
-  .up-cover{ position:relative; width:100%; aspect-ratio:1/1; border:1px solid var(--line); overflow:hidden; background:#141414; }
-  .up-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .up-cover.placeholder{ display:flex; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg,#141414,#141414 10px,#1b1b1b 10px,#1b1b1b 20px); }
-  .up-cover.placeholder img{ width:52%; height:auto; opacity:0.35; object-fit:contain; }
-  .up-title{ font-family:var(--f-display); font-weight:700; font-size:19px; color:var(--ink); line-height:1.15; }
-  .up-feat{ font-size:13px; color:var(--paper-dim); margin-top:-4px; }
-  .up-date{ font-family:var(--f-mono); text-transform:uppercase; letter-spacing:0.1em; font-size:11px; color:var(--paper-dim); }
-  .up-card .btn{ margin-top:auto; justify-content:center; font-size:11px; padding:11px 14px; }
-  .btn-soon{ background:transparent; color:var(--paper-dim); border:1px solid var(--line); cursor:not-allowed; opacity:0.75; }
-  .btn-soon:hover{ transform:none; box-shadow:none; }
-
-  /* ---------- Video lightbox ----------
-     Clicking a thumbnail flies the player from the card to the centre
-     of the screen (FLIP: measure the card, invert, animate to identity)
-     rather than embedding it inline in the grid. */
-  .lb{
-    position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
-    background:rgba(6,6,6,0.94); opacity:0; transition:opacity .3s ease;
-    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  }
-  .lb.open{ opacity:1; }
-  .lb-panel{
-    position:relative; background:#000; overflow:hidden; border-radius:4px;
-    border:1px solid rgba(244,244,242,0.16); box-shadow:0 30px 90px rgba(0,0,0,0.7);
-    transform-origin:top left; will-change:transform;
-  }
-  .lb-panel iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .lb-close{
-    position:fixed; top:20px; right:24px; width:44px; height:44px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center; cursor:pointer;
-    background:rgba(20,20,20,0.8); color:#F4F4F2; border:1px solid rgba(244,244,242,0.3);
-    transition:background .2s, border-color .2s, transform .2s; z-index:2;
-  }
-  .lb-close:hover{ background:var(--red); border-color:var(--red); transform:rotate(90deg); }
-  .lb-cap{
-    position:fixed; left:0; right:0; bottom:22px; text-align:center;
-    font-family:var(--f-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-    color:rgba(244,244,242,0.65); pointer-events:none; padding:0 24px;
-  }
-  @media (prefers-reduced-motion: reduce){
-    .lb, .lb-panel{ transition:none !important; }
-  }
-
-
-
-  /* ---------- Notify capture ---------- */
-  #notify{ padding:64px 0 72px; border-bottom:none; }
-  .notify-box{
-    display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center;
-    background:var(--ink-2); border:1px solid var(--line); border-radius:8px; padding:34px 36px;
-  }
-  .notify-copy .lede{ font-size:15px; margin-top:6px; }
-  .notify-form{ display:flex; flex-direction:column; gap:12px; }
-  .notify-input{
-    background:transparent; border:1px solid var(--line); border-radius:4px; color:var(--paper);
-    font-family:var(--f-body); font-size:15px; padding:13px 15px; outline:none; width:100%;
-  }
-  .notify-input:focus{ border-color:var(--red); }
-  .notify-input::placeholder{ color:rgba(244,244,242,.38); }
-  .notify-form .btn{ justify-content:center; }
-  .notify-note{ font-family:var(--f-mono); font-size:11px; color:var(--paper-dim); opacity:.8; }
-  @media (max-width:760px){ .notify-box{ grid-template-columns:1fr; gap:24px; padding:26px 22px; } }
-
-
-  .prefs{ border:0; margin:2px 0 4px; padding:0; display:flex; flex-direction:column; gap:7px; }
-  .prefs-legend{
-    font-family:var(--f-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--paper-dim); padding:0; margin:0 0 3px;
-  }
-  .pref{ display:flex; align-items:flex-start; gap:9px; cursor:pointer; font-size:13.5px;
-         color:rgba(244,244,242,.82); line-height:1.35; }
-  .pref input{ appearance:none; -webkit-appearance:none; width:15px; height:15px; flex:0 0 15px;
-    margin-top:1px; border:1px solid rgba(244,244,242,.4); border-radius:3px; background:transparent;
-    cursor:pointer; position:relative; transition:background .15s, border-color .15s; }
-  .pref input:checked{ background:var(--red); border-color:var(--red); }
-  .pref input:checked::after{
-    content:''; position:absolute; left:4px; top:1px; width:4px; height:8px;
-    border:solid #fff; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
-  }
-  .pref input:focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
-
-  /* ---------- Watch / video grid ----------
-     Default cards are 16:9 (music videos, visualisers, sessions).
-     Add .video-grid--vertical for Shorts-format clips: YouTube serves
-     those thumbnails padded into a 4:3 frame with blurred side-fill,
-     so 9:16 + object-fit:cover crops the padding back off and leaves
-     just the real vertical footage. */
-  .video-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:8px; }
-  /* the newest video spans the row, so the four below stay an even 2x2 */
-  .video-grid .vid-card--lead{ grid-column:1 / -1; }
-  .video-grid--vertical{ grid-template-columns:repeat(2,1fr); max-width:760px; }
-  .video-subhead{ margin:52px 0 22px; }
-  .vid-card{ display:flex; flex-direction:column; gap:10px; }
-  .vid-thumb{
-    position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0;
-    border:1px solid var(--line); background:var(--ink-2); overflow:hidden;
-    cursor:pointer; border-radius:3px;
-  }
-  .video-grid--vertical .vid-thumb{ aspect-ratio:9/16; }
-  .vid-thumb img{
-    width:100%; height:100%; object-fit:cover; display:block;
-    filter:grayscale(1) contrast(1.05); transition:filter .3s, transform .4s;
-  }
-  .vid-thumb:hover img{ filter:grayscale(0) contrast(1); transform:scale(1.04); }
-  .vid-play{
-    position:absolute; inset:0; margin:auto; width:56px; height:56px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    background:rgba(10,10,10,0.6); color:var(--paper); backdrop-filter:blur(2px);
-    border:1px solid rgba(244,244,242,0.5);
-    transition:background .2s, border-color .2s, transform .2s;
-  }
-  .vid-thumb:hover .vid-play{ background:var(--red); border-color:var(--red); transform:scale(1.08); }
-  .vid-thumb iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .vid-num{ font-family:var(--f-mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--red); }
-  .vid-title{ font-family:var(--f-body); font-weight:600; font-size:15px; color:var(--paper); line-height:1.3; margin-top:-4px; }
-  @media (max-width:560px){
-    .video-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
-    .video-grid--vertical{ grid-template-columns:repeat(2,1fr); gap:16px; }
-    .vid-play{ width:44px; height:44px; }
-    .vid-title{ font-size:14px; }
-  }
-
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="/images/art-madeyou.jpg" fetchpriority="high">
+<link rel="stylesheet" href="/css/v2.css">
+<link rel="stylesheet" href="/css/home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1201,7 +38,7 @@
   "url": "https://whosrila.com/",
   "image": "https://whosrila.com/images/portrait-1.jpg",
   "logo": "https://whosrila.com/images/logo.png?v=e252c828",
-  "description": "WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director, and self-producing force from Kingston, Jamaica, whose sound moves freely between hip-hop, R&B, and reggae.",
+  "description": "WHOSRILA is a Jamaican artist, songwriter and self-producer from Kingston, Jamaica, whose sound moves freely between hip-hop, R&B, and reggae.",
   "disambiguatingDescription": "WHOSRILA — one word, no space — is a Jamaican recording artist, songwriter and producer active in Kingston since 2020, releasing reggae, dancehall and hip-hop crossover singles.",
   "genre": [
     "Reggae",
@@ -1360,1312 +197,262 @@
   ]
 }
 </script>
-<noscript><style>html .rise{ opacity:1 !important; transform:none !important; } html .featured-cover{ opacity:1 !important; }</style></noscript>
 </head>
 <body>
 
-<script>
-/* No intro screen — the hero entrance starts as soon as the page runs. */
-document.documentElement.classList.add('intro-ready');
-</script>
-
-<!-- =========================================================
-  EDIT ME — quick links & dates
-  Replace the href="#" placeholders below (search for them)
-  with your real streaming, social, and contact links.
-========================================================== -->
-
-<header class="site">
-  <div class="navrow" id="navrow">
-    <a href="/" class="wordmark"><img src="/images/logo.png?v=e252c828" alt="WHOSRILA" class="logo-nav"></a>
-    <nav class="links">
-      <a href="/shop">Shop</a>
-      <a href="/listen">Listen</a>
-      <a href="/watch">Watch</a>
-      <a href="/press">Press</a>
-      </nav>
-    <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/music">Music</a><a href="/watch">Watch</a><a href="/whofasound">Playlists</a><a href="/press">Press</a><a href="/shop">Shop</a>
+    </nav>
+    <a class="btn btn-sm btn-line" href="#join">Join the list</a>
   </div>
-  <div class="mobilenav" id="mobileNav">
-    <a href="/shop">Shop</a>
-    <a href="/listen">Listen</a>
-    <a href="/watch">Watch</a>
-      <a href="/press">Press</a>
-    </div>
 </header>
 
-<!-- ============================================================
-  FEATURED RELEASE HERO — "Made You" (lead single)
-  Cover art: /images/art-madeyou.jpg  |  Pre-save: too.fm/whosrila-madeyou
-============================================================ -->
-<section class="featured-hero">
-  <!-- The page's main heading, for search engines and screen readers. Hidden on screen: the design leads with the release. -->
-  <h1 class="visually-hidden">WHOSRILA — Kingston, Jamaica</h1>
-  <!-- Press film photos, crossfading behind the release. Decorative only —
-       hidden from screen readers, and it holds still if the visitor has
-       asked for reduced motion. -->
-  <div class="hero-gallery" id="heroGallery" aria-hidden="true">
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-01.webp" type="image/webp">
-        <img src="/images/press/press-01.jpg" alt="" style="object-position:center 35%"
-             fetchpriority="high">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-02.webp" type="image/webp">
-        <img src="/images/press/press-02.jpg" alt="" style="object-position:center 42%">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-05.webp" type="image/webp">
-        <img src="/images/press/press-05.jpg" alt="" style="object-position:center 38%"
-             loading="lazy">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-07.webp" type="image/webp">
-        <img src="/images/press/press-07.jpg" alt="" style="object-position:center 34%"
-             loading="lazy">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-08.webp" type="image/webp">
-        <img src="/images/press/press-08.jpg" alt="" style="object-position:center 50%"
-             loading="lazy">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-09.webp" type="image/webp">
-        <img src="/images/press/press-09.jpg" alt="" style="object-position:center 48%"
-             loading="lazy">
-      </picture>
-      <picture class="hg-slide">
-        <source srcset="/images/press/press-10.webp" type="image/webp">
-        <img src="/images/press/press-10.jpg" alt="" style="object-position:center 33%"
-             loading="lazy">
-      </picture>
-  </div>
-  <div class="wrap featured-hero-inner">
-    <div class="featured-media">
-      <a href="/madeyou" class="featured-cover" aria-label="Made You — go to release page">
-        <img src="/images/art-madeyou.jpg" alt="Made You — cover art">
-      </a>
-      <!-- data-yt + .vid-thumb is all js/lightbox.js needs; it pops the player
-           out of the card the same way the watch grid does. -->
-      <div class="featured-video vid-card rise" data-yt="8wExZPatf78" data-ratio="4:3" style="--d:.85s">
-        <button class="vid-thumb" aria-label="Play the Made You music video">
-          <img src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt="" fetchpriority="high">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">Made You</span>
-      </div>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-art" src="/images/art-madeyou.jpg" alt="Made You cover art: WHOSRILA under a golden halo" width="800" height="800" fetchpriority="high">
+  <div class="wrap hero-in">
+    <h1 class="sr">WHOSRILA, Kingston, Jamaica</h1>
+    <p class="eyebrow">New single · out now</p>
+    <h2 id="hero-title" class="h-xl">Made You</h2>
+    <p class="lede">WHOSRILA. Kingston, Jamaica. Hip-hop and reggae cut from the same riddim.</p>
+    <div class="hero-btns track-item">
+      <span class="title-line sr">Made You</span>
+      <button class="btn btn-gold play-btn" type="button" data-icon="keep" data-src="/audio/madeyou.m4a" data-title="Made You" data-cover="/images/art-madeyou.jpg" data-buy="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg>Play Made You</button>
+      <a class="btn btn-line" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it · $2.99</a>
+      <a class="btn btn-text" href="/madeyou">Watch the video →</a>
     </div>
-    <div class="featured-copy">
-      <span class="stamp rise" style="color:var(--red);border-color:var(--red);--d:.55s">Featured Release</span>
-      <h2 class="featured-title rise" style="--d:.75s">Made You</h2>
-      <p class="featured-date rise" style="--d:.95s">Out now</p>
-      <div class="featured-cta rise" style="--d:1.2s">
-        <a class="btn btn-primary featured-btn pulse" href="/madeyou" id="featuredCta">Listen</a>
-        <button class="btn-buy featured-buy" type="button" aria-expanded="false">Own it
-          <svg class="bb-chev" width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="buy-panel featured-panel" data-release="madeyou">
-        <div class="buy-panel-inner">
-          <span class="buy-opt buy-preorder" aria-disabled="true">
-            <span class="buy-opt-t">Pre-order on iTunes</span>
-            <span class="buy-opt-s">Not open yet</span>
-          </span>
-          <span class="buy-opt buy-direct" aria-disabled="true">
-            <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-            <span class="buy-opt-s">Coming soon</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <a class="scroll-hint" href="#bio" aria-label="Scroll down for more">
-    <span>Scroll</span>
-    <svg width="15" height="9" viewBox="0 0 16 10" aria-hidden="true">
-      <path d="M1 1.5 L8 8 L15 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </a>
-</section>
-
-<section id="bio" style="background: linear-gradient(to bottom, #0A0A0A 0%, rgba(18,18,18,0.80) 14%, rgba(20,20,20,0.72) 34%, rgba(20,20,20,0.72) 66%, rgba(18,18,18,0.80) 86%, #0A0A0A 100%), url('/images/bg-bio-new.jpg') center/cover no-repeat;">
-  <div class="wrap bio-grid">
-    <div class="reveal in">
-      <a href="/press" class="bio-photo-wrap" aria-label="WHOSRILA press kit">
-        <img class="bio-slide active" src="/images/portrait-1.jpg" alt="WHOSRILA portrait" fetchpriority="high">
-        <img class="bio-slide" src="/images/portrait-2.jpg" alt="WHOSRILA portrait" loading="lazy">
-        <img class="bio-slide" src="/images/portrait-3.jpg" alt="WHOSRILA portrait" loading="lazy">
-        <span class="bio-photo-cta" aria-hidden="true">
-          <span>Press Kit</span>
-          <svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
-    </div>
-    <div class="reveal">
-      <span class="stamp" style="color:var(--paper);border-color:var(--paper);">THE SIGNAL</span>
-      <h2 class="h2" style="margin:14px 0 22px;color:var(--paper);font-size:clamp(26px,3.5vw,40px);">Bio</h2>
-      <p style="color:var(--paper);">WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director, and self-producing force whose sound moves freely between hip-hop, R&amp;B, reggae, and beyond &mdash; rooted in culture, driven by instinct. With a background in video directing, WHOSRILA brings a full creative vision to every record, from concept to completion. Featured on playlists by <a href="https://open.spotify.com/playlist/0azXBFWMtLzJnyhkh8OQWC" target="_blank" rel="noopener" style="color:var(--paper);border-bottom:1px solid rgba(244,244,242,0.6);padding-bottom:1px;">New Reggae 2026: Fresh Export</a>, the music speaks for itself. Independent. Intentional. Undeniable.</p>
-    </div>
-  </div>
-  <div class="wrap" style="padding-top:32px;">
-    
   </div>
 </section>
 
-
-
-<section id="music" style="background: linear-gradient(to bottom, #0A0A0A 0%, rgba(10,10,10,0.90) 12%, rgba(10,10,10,0.94) 88%, #0A0A0A 100%), url('/images/bg-discography-new.jpg') center/cover no-repeat;">
+<section id="music" aria-labelledby="music-title">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="stamp">DISCOGRAPHY</span>
-      <h2 class="h2" style="margin-top:14px;">On Record</h2>
-      <p class="lede" style="margin-top:14px;">Twelve songs out now &mdash; stream them, or own them outright.</p>
+    <div class="head">
+      <div><h2 id="music-title" class="h-l">Twelve songs out now</h2><p>Tap a cover to hear a preview. Buy direct and keep the MP3.</p></div>
+      <a class="more" href="/music">All music →</a>
     </div>
+    <ul class="grid">
+<li class="track-item">
+  <div class="cover"><a href="/angelsonsofa" tabindex="-1" aria-hidden="true"><img src="/images/art-angels.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Angels On A Sofa" data-src="/audio/angelsonsofa.m4a" data-title="Angels On A Sofa" data-cover="/images/art-angels.jpg" data-buy="https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/angelsonsofa">Angels On A Sofa</a><div class="t-sub">with Pascal Pressure &amp; Justice Case · 4:28</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k" target="_blank" rel="noopener" aria-label="Buy Angels On A Sofa for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/energy" tabindex="-1" aria-hidden="true"><img src="/images/art-energy.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Energy" data-src="/audio/energy.m4a" data-title="Energy" data-cover="/images/art-energy.jpg" data-buy="https://music.apple.com/us/album/energy/6795595429?i=6795595434&amp;app=itunes"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/energy">Energy</a><div class="t-sub">KUM3RA &amp; WHOSRILA · 3:23</div></div>
+  <a class="t-buy" href="https://music.apple.com/us/album/energy/6795595429?i=6795595434&amp;app=itunes" target="_blank" rel="noopener" aria-label="Buy Energy on iTunes">iTunes</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/madeyou" tabindex="-1" aria-hidden="true"><img src="/images/art-madeyou.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Made You" data-src="/audio/madeyou.m4a" data-title="Made You" data-cover="/images/art-madeyou.jpg" data-buy="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/madeyou">Made You</a><div class="t-sub">Single · 2:45</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener" aria-label="Buy Made You for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/wineandbubble" tabindex="-1" aria-hidden="true"><img src="/images/art-winenbubble.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Wine and Bubble" data-src="/audio/wineandbubble.mp3" data-title="Wine and Bubble" data-cover="/images/art-winenbubble.jpg" data-buy="https://music.apple.com/us/album/wine-and-bubble-feat-cres-kxng-izem-whosrila/6778977735?i=6778977749&amp;app=itunes"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/wineandbubble">Wine and Bubble</a><div class="t-sub">Jon Dela feat. Cres, Kxng Izem &amp; WHOSRILA · 3:50</div></div>
+  <a class="t-buy" href="https://music.apple.com/us/album/wine-and-bubble-feat-cres-kxng-izem-whosrila/6778977735?i=6778977749&amp;app=itunes" target="_blank" rel="noopener" aria-label="Buy Wine and Bubble on iTunes">iTunes</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/topform" tabindex="-1" aria-hidden="true"><img src="/images/art-topform.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Top Form" data-src="/audio/topform.mp3" data-title="Top Form" data-cover="/images/art-topform.jpg" data-buy="https://buy.stripe.com/9B63cwgG23e2dgU2uq6Zy07"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/topform">Top Form</a><div class="t-sub">Single · 2:48</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/9B63cwgG23e2dgU2uq6Zy07" target="_blank" rel="noopener" aria-label="Buy Top Form for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/outtaline" tabindex="-1" aria-hidden="true"><img src="/images/art-outtaline.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Outta&#x27; Line" data-src="/audio/outtaline.mp3" data-title="Outta&#x27; Line" data-cover="/images/art-outtaline.jpg" data-buy="https://buy.stripe.com/6oU3cw0H4bKya4I1qm6Zy0j"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/outtaline">Outta&#x27; Line</a><div class="t-sub">Single · 2:05</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/6oU3cw0H4bKya4I1qm6Zy0j" target="_blank" rel="noopener" aria-label="Buy Outta&#x27; Line for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/fullymeech" tabindex="-1" aria-hidden="true"><img src="/images/art-fullymeech.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Fully Meech" data-src="/audio/fullymeech.mp3" data-title="Fully Meech" data-cover="/images/art-fullymeech.jpg" data-buy="https://buy.stripe.com/7sY8wQ0H415U5Os1qm6Zy02"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/fullymeech">Fully Meech</a><div class="t-sub">Acoustic · 3:01</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/7sY8wQ0H415U5Os1qm6Zy02" target="_blank" rel="noopener" aria-label="Buy Fully Meech for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/gratitude" tabindex="-1" aria-hidden="true"><img src="/images/art-gratitude.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Gratitude" data-src="/audio/gratitude.mp3" data-title="Gratitude" data-cover="/images/art-gratitude.jpg" data-buy="https://buy.stripe.com/cNi4gA0H4g0Oa4I5GC6Zy06"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/gratitude">Gratitude</a><div class="t-sub">Single · 3:12</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/cNi4gA0H4g0Oa4I5GC6Zy06" target="_blank" rel="noopener" aria-label="Buy Gratitude for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/protection" tabindex="-1" aria-hidden="true"><img src="/images/art-protection.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Protection" data-src="/audio/protection.mp3" data-title="Protection" data-cover="/images/art-protection.jpg" data-buy="https://buy.stripe.com/00weVe3Tg8ym4Ko7OK6Zy05"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/protection">Protection</a><div class="t-sub">Single · 3:18</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/00weVe3Tg8ym4Ko7OK6Zy05" target="_blank" rel="noopener" aria-label="Buy Protection for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/kingston" tabindex="-1" aria-hidden="true"><img src="/images/art-kng.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Kingston" data-src="/audio/kingston.mp3" data-title="Kingston" data-cover="/images/art-kng.jpg" data-buy="https://buy.stripe.com/eVqbJ23Tg5magt62uq6Zy03"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/kingston">Kingston</a><div class="t-sub">Single · 1:26</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/eVqbJ23Tg5magt62uq6Zy03" target="_blank" rel="noopener" aria-label="Buy Kingston for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/bluenotes" tabindex="-1" aria-hidden="true"><img src="/images/art-bluenotes.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of Blue Notes" data-src="/audio/bluenotes.mp3" data-title="Blue Notes" data-cover="/images/art-bluenotes.jpg" data-buy="https://buy.stripe.com/28EaEY9dAaGua4I6KG6Zy04"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/bluenotes">Blue Notes</a><div class="t-sub">Single · 2:11</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/28EaEY9dAaGua4I6KG6Zy04" target="_blank" rel="noopener" aria-label="Buy Blue Notes for $2.99">$2.99</a></div>
+</li>
+<li class="track-item">
+  <div class="cover"><a href="/forme" tabindex="-1" aria-hidden="true"><img src="/images/art-forme.jpg" alt="" loading="lazy" width="400" height="400"></a>
+  <button class="play-btn" type="button" aria-label="Play a preview of For Me" data-src="/audio/forme.mp3" data-title="For Me" data-cover="/images/art-forme.jpg" data-buy="https://buy.stripe.com/6oU8wQ9dAdSGccQ0mi6Zy01"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button></div>
+  <div class="t-row"><div><a class="title-line" href="/forme">For Me</a><div class="t-sub">Single · 2:30</div></div>
+  <a class="t-buy" href="https://buy.stripe.com/6oU8wQ9dAdSGccQ0mi6Zy01" target="_blank" rel="noopener" aria-label="Buy For Me for $2.99">$2.99</a></div>
+</li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Two groups: songs sold direct through Stripe first, then records that
-         can only be streamed or bought on iTunes (other artists' releases, so
-         not ours to sell). A song moves up when it gets a `direct` link in
-         WR_RELEASE_LINKS. -->
-    <div class="tl-group">
-      <span class="tl-group-label">Buy direct &middot; own it from us</span>
-      <div class="tracklist tracklist-out" id="trackList">
-        <div class="track-item" data-release="angelsonsofa">
-          <a class="track-row" href="/angelsonsofa">
-            <span class="idx">01</span>
-            <img class="cover" src="/images/art-angels.jpg" alt="Angels On A Sofa cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Angels On A Sofa</span>
-              <span class="credit">A collab with Pascal Pressure &amp; Justice Case</span>
-            </span>
-            <span class="dur">4:28</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/angelsonsofa.m4a" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Pre-order on iTunes</span>
-                <span class="buy-opt-s">Not open yet</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="madeyou">
-          <a class="track-row" href="/madeyou">
-            <span class="idx">02</span>
-            <img class="cover" src="/images/art-madeyou.jpg" alt="Made You cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Made You</span>
-            </span>
-            <span class="dur">2:45</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/madeyou.m4a" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="topform">
-          <a class="track-row" href="/topform">
-            <span class="idx">03</span>
-            <img class="cover" src="/images/cover-topform.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Top Form</span>
-            <span class="exptag" title="Explicit">Explicit</span>
-            </span>
-            <span class="dur">2:48</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/topform.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="gratitude">
-          <a class="track-row" href="/gratitude">
-            <span class="idx">04</span>
-            <img class="cover" src="/images/cover-gratitude.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Gratitude</span>
-            </span>
-            <span class="dur">3:13</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/gratitude.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="fullymeech">
-          <a class="track-row" href="/fullymeech">
-            <span class="idx">05</span>
-            <img class="cover" src="/images/cover-fullymeech.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Fully Meech — Acoustic</span>
-            </span>
-            <span class="dur">3:01</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/fullymeech.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="outtaline">
-          <a class="track-row" href="/outtaline">
-            <span class="idx">06</span>
-            <img class="cover" src="/images/cover-outtaline.jpg" alt="Outta' Line cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Outta' Line</span>
-            <span class="exptag" title="Explicit">Explicit</span>
-            </span>
-            <span class="dur">2:05</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/outtaline.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="kingston">
-          <a class="track-row" href="/kingston">
-            <span class="idx">07</span>
-            <img class="cover" src="/images/cover-kingston.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Kingston</span>
-            <span class="exptag" title="Explicit">Explicit</span>
-            </span>
-            <span class="dur">1:27</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/kingston.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="protection">
-          <a class="track-row" href="/protection">
-            <span class="idx">08</span>
-            <img class="cover" src="/images/cover-protection.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Protection</span>
-            <span class="exptag" title="Explicit">Explicit</span>
-            </span>
-            <span class="dur">3:18</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/protection.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="bluenotes">
-          <a class="track-row" href="/bluenotes">
-            <span class="idx">09</span>
-            <img class="cover" src="/images/cover-bluenotes.jpg" alt="" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Blue Notes</span>
-            <span class="exptag" title="Explicit">Explicit</span>
-            </span>
-            <span class="dur">2:11</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/bluenotes.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="forme">
-          <a class="track-row" href="/forme">
-            <span class="idx">10</span>
-            <img class="cover" src="/images/cover-forme.jpg" alt="For Me cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">For Me</span>
-            </span>
-            <span class="dur">2:31</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/forme.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
+<section class="bundle-sec" aria-labelledby="bundle-title">
+  <div class="wrap">
+    <div class="bundle card">
+      <div class="b-covers"><img src="/images/art-madeyou.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-forme.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-fullymeech.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-kng.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-bluenotes.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-protection.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-gratitude.jpg" alt="" loading="lazy" width="64" height="64"><img src="/images/art-topform.jpg" alt="" loading="lazy" width="64" height="64"></div>
+      <div class="b-copy"><h2 id="bundle-title" class="h-m">Eight singles, one download</h2>
+      <p>320 kbps MP3s with artwork, yours to keep. About nine dollars less than buying them one by one.</p></div>
+      <div class="b-btns">
+        <a class="btn btn-gold" href="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" target="_blank" rel="noopener">Get all eight · $14.99</a>
+        <a class="btn btn-line" href="https://buy.stripe.com/4gMbJ2exUeWK2Cged86Zy0h" target="_blank" rel="noopener">Pay what you want</a>
       </div>
-    </div>
-
-    <!-- Sits straight after the songs you can buy direct, so the offer to own
-         them all lands while you are looking at them, before the stream-only
-         records below.
-         Removed outright by the script if WR_BUNDLE_LINK is ever cleared, so
-         taking the offer down never leaves a dead button behind. -->
-    <div class="bundle-cta reveal" id="bundleCta">
-      <div>
-        <span class="bundle-tag">The whole thing</span>
-        <h3>Eight singles, one download</h3>
-        <p>Eight singles as 320&thinsp;kbps MP3s with artwork, yours to keep.
-           $14.99 &mdash; about nine dollars less than buying them one by one,
-           and far more of it reaches the people who actually made them.</p>
-      </div>
-      <a class="bundle-btn" id="bundleBtn" href="#" target="_blank" rel="noopener">Buy the collection</a>
-    </div>
-
-    <div class="tl-group">
-      <span class="tl-group-label">Stream or buy on iTunes</span>
-      <div class="tracklist tracklist-out">
-        <div class="track-item" data-release="energy">
-          <a class="track-row" href="/energy">
-            <span class="idx">11</span>
-            <img class="cover" src="/images/art-energy.jpg?v=0ddbff95" alt="Energy cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Energy</span>
-          <span class="credit">KUM3RA &amp; WHOSRILA</span>
-            </span>
-            <span class="dur">3:23</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/energy.m4a" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Pre-order on iTunes</span>
-                <span class="buy-opt-s">Not open yet</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="track-item" data-release="wineandbubble">
-          <a class="track-row" href="/wineandbubble">
-            <span class="idx">12</span>
-            <img class="cover" src="/images/cover-winenbubble.jpg" alt="Wine and Bubble cover art" loading="lazy">
-            <span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="title-block">
-              <span class="title-line">Wine and Bubble</span>
-          <span class="credit">Jon Dela ft. Cres, Kxng Izem &amp; WHOSRILA</span>
-            </span>
-            <span class="dur">3:50</span>
-          </a>
-          <div class="tc-buy-row">
-            <button class="btn-buy" type="button" aria-expanded="false">Buy
-              <svg class="bb-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <div class="track-actions">
-            <audio class="preview-audio" src="/audio/wineandbubble.mp3" preload="none"></audio>
-            <button class="play-btn" onclick="togglePreview(this)" aria-label="Play preview">
-              <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-            </button>
-            <span class="preview-label">Preview</span>
-          </div>
-          <div class="buy-panel">
-            <div class="buy-panel-inner">
-              <span class="buy-opt buy-preorder" aria-disabled="true">
-                <span class="buy-opt-t">Own it on iTunes</span>
-                <span class="buy-opt-s">Checking&hellip;</span>
-              </span>
-              <span class="buy-opt buy-direct" aria-disabled="true">
-                <span class="buy-opt-t">Buy direct from WHOSRILA</span>
-                <span class="buy-opt-s">Coming soon</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="listen-cta-row reveal">
-      <a href="/listen" class="btn btn-primary">Stream WHOSRILA</a>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-  NOTIFY — sits right after the release grid, where two of the
-  upcoming songs have no pre-save link yet. Instead of that being a
-  dead end, it captures the fan.
-  Swapping to a real mail provider: change the form's action to the
-  provider's endpoint and the input's name to whatever they expect
-  (Kit uses email_address, Mailchimp uses EMAIL). Nothing else here
-  needs to change.
-============================================================ -->
-<section id="notify">
+<section class="bio" aria-labelledby="bio-title">
+  <div class="wrap bio-in">
+    <img src="/images/portrait-2.jpg" alt="WHOSRILA, black and white portrait" width="877" height="900" loading="lazy">
+    <div>
+      <h2 id="bio-title" class="h-l">Independent. Intentional. Undeniable.</h2>
+      <p>WHOSRILA is a Jamaican artist, songwriter and self-producer whose sound moves freely between hip-hop, R&amp;B and reggae: rooted in culture, driven by instinct.</p>
+      <p class="soft">A background in video directing means every record arrives with its own world, from concept to final grade.</p>
+      <dl class="facts">
+        <div><dt>Based</dt><dd>Kingston, Jamaica</dd></div>
+        <div><dt>Sound</dt><dd>Hip-hop / Reggae</dd></div>
+        <div><dt>Publishing</dt><dd>Who Fa Sound (BMI)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="watch" aria-labelledby="watch-title">
   <div class="wrap">
-    <div class="notify-box reveal">
-      <div class="notify-copy">
-        <span class="stamp">Don&rsquo;t miss a drop</span>
-        <h2 class="h2" style="margin:12px 0 8px;">Get it first. Have a say.</h2>
-        <p class="lede">Unreleased music and videos before anyone else &mdash; and you get a say in
-        what comes next. Hit reply on anything I send and it comes straight to me.</p>
-        <p class="lede" style="margin-top:10px;font-size:14px;">Angels On A Sofa and Energy are
-        out now. Subscribers get the next one the moment it lands.</p>
+    <div class="head"><h2 id="watch-title" class="h-l">Watch</h2><a class="more" href="/watch">All videos →</a></div>
+    <div class="watch">
+      <div class="vid-card lead" data-yt="8wExZPatf78" data-ratio="4:3">
+        <button class="vid-thumb" type="button" aria-label="Play video: Made You"><img src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="big-play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></span></button>
+        <span class="vid-title">Made You</span><span class="v-sub">Official video</span>
       </div>
-      <form class="notify-form" id="notifyForm" action="https://api.web3forms.com/submit" method="POST">
+      <ul class="vids">
+<li class="vid-card" data-yt="pj-5xh_bvqA"><button class="vid-thumb" type="button" aria-label="Play video: Gratitude"><img src="https://i.ytimg.com/vi/pj-5xh_bvqA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></button>
+<div><span class="vid-title">Gratitude</span><span class="v-sub">Music video</span></div></li>
+<li class="vid-card" data-yt="7KixQD8viTs"><button class="vid-thumb" type="button" aria-label="Play video: For Me"><img src="https://i.ytimg.com/vi/7KixQD8viTs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></button>
+<div><span class="vid-title">For Me</span><span class="v-sub">Music video</span></div></li>
+<li class="vid-card" data-yt="MTvKrmO2Qe8"><button class="vid-thumb" type="button" aria-label="Play video: LOTTA 0’z"><img src="https://i.ytimg.com/vi/MTvKrmO2Qe8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></button>
+<div><span class="vid-title">LOTTA 0’z</span><span class="v-sub">Music video</span></div></li>
+<li class="vid-card" data-yt="oOgH1dByUnU"><button class="vid-thumb" type="button" aria-label="Play video: Blue Notes"><img src="https://i.ytimg.com/vi/oOgH1dByUnU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></button>
+<div><span class="vid-title">Blue Notes</span><span class="v-sub">Music video</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="lists-sec" aria-labelledby="lists-title">
+  <div class="wrap">
+    <div class="head"><div><h2 id="lists-title" class="h-l">Who Fa Sound playlists</h2><p>Three playlists I keep on Spotify.</p></div><a class="more" href="/whofasound">Listen here →</a></div>
+    <div class="lists">
+      <a class="list card" href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">
+        <span class="l-art ice">Sun on Ice</span>
+        <span><span class="l-k">Hip-hop, R&amp;B, alternative</span><span class="l-t">Sun on Ice</span><span class="btn btn-sm spot">Follow on Spotify</span></span>
+      </a>
+      <a class="list card" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener">
+        <span class="l-art fire">Yaad of Fire</span>
+        <span><span class="l-k">Reggae and dancehall</span><span class="l-t">Yaad of Fire</span><span class="btn btn-sm spot">Follow on Spotify</span></span>
+      </a>
+      <a class="list card" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener">
+        <span class="l-art quad"><img src="/images/art-madeyou.jpg" alt="" loading="lazy"><img src="/images/art-angels.jpg" alt="" loading="lazy"><img src="/images/art-kng.jpg" alt="" loading="lazy"><img src="/images/art-topform.jpg" alt="" loading="lazy"></span>
+        <span><span class="l-k">My discography</span><span class="l-t">WHOSRILA</span><span class="btn btn-sm spot">Follow on Spotify</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="wrap join-in">
+    <div>
+      <h2 id="join-title" class="h-l">Get it first. Have a say.</h2>
+      <p class="lede">Unreleased music and videos before anyone else. Hit reply on anything I send and it comes straight to me.</p>
+    </div>
+    <div>
+      <form class="j-form" id="notifyForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="71705d41-553f-47fe-a068-61822ae89277">
         <input type="hidden" name="subject" value="New fan signup — WHOSRILA (notify)">
-        <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
-        <input class="notify-input" type="email" name="email" placeholder="you@email.com" aria-label="Email address" required>
-        <button class="btn btn-primary" type="submit">Notify Me</button>
+        <p class="sr"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr" for="notifyEmail">Email address</label>
+        <input id="notifyEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-gold" type="submit">Notify me</button>
         <span class="notify-note">No spam. Unsubscribe any time.</span>
       </form>
-
-      <!-- Step two. The email is already saved by the time this appears, so
-           abandoning here costs nothing — these just refine what gets sent. -->
-      <div class="notify-done" id="notifyDone" hidden>
-        <span class="stamp">You&rsquo;re in</span>
-        <p class="lede" style="margin-top:10px;margin-bottom:16px;">Saved. Now tell me what you actually want &mdash; everything is on by default.</p>
+      <div class="j-done" id="notifyDone" hidden>
+        <p class="eyebrow">You’re in</p>
+        <p>Saved. Now tell me what you actually want. Everything is on by default.</p>
         <fieldset class="prefs" id="notifyPrefs">
-          <legend class="prefs-legend">Send me</legend>
-          <label class="pref"><input type="checkbox" name="pref" value="music" checked><span>Music &mdash; early listens before release</span></label>
-          <label class="pref"><input type="checkbox" name="pref" value="video" checked><span>Video &mdash; behind the scenes</span></label>
-          <label class="pref"><input type="checkbox" name="pref" value="shows" checked><span>Shows &mdash; when I&rsquo;m playing near you</span></label>
+          <legend class="sr">Send me</legend>
+          <label class="pref"><input type="checkbox" name="pref" value="music" checked><span>Music: early listens before release</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="video" checked><span>Video: behind the scenes</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="shows" checked><span>Shows: when I’m playing near you</span></label>
         </fieldset>
-        <span class="notify-note" id="prefsNote">All three on. Untick anything you&rsquo;d rather not get.</span>
+        <span class="notify-note" id="prefsNote">All three on. Untick anything you’d rather not get.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-  WATCH — homepage strip. Made You leads full width (newest video),
-  then four of the most-watched; the full library lives at /watch.
-  Thumbnails are plain images — YouTube's player is fetched only
-  when someone presses play (see the .vid-thumb handler below).
-  To swap a video: change data-yt="VIDEO_ID", the <img> src, and
-  the title/label text.
-============================================================ -->
-<section id="watch">
+<section class="press-sec" aria-labelledby="press-title">
+  <div class="wrap press-in">
+    <div><h2 id="press-title" class="h-m">Booking and press</h2><p class="muted">Bio, photos, song sheets with tempo and key, and contacts in one place.</p></div>
+    <div class="b-btns"><a class="btn btn-line" href="/press">Open the press kit</a><a class="btn btn-gold" href="mailto:press@whosrila.com?subject=Booking%20enquiry">Email for booking</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="stamp">Watch</span>
-      <h2 class="h2" style="margin-top:14px;">Videos</h2>
-      <p class="lede" style="margin-top:14px;">Visualisers, sessions, and freestyles.</p>
-    </div>
-
-    <div class="video-grid">
-      <div class="vid-card vid-card--lead reveal" data-yt="8wExZPatf78" data-ratio="4:3">
-        <button class="vid-thumb" aria-label="Play: Made You">
-          <img src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">Made You</span>
-      </div>
-
-      <div class="vid-card reveal" data-yt="pj-5xh_bvqA">
-        <button class="vid-thumb" aria-label="Play: Gratitude">
-          <img src="https://i.ytimg.com/vi/pj-5xh_bvqA/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">Gratitude</span>
-      </div>
-
-      <div class="vid-card reveal" data-yt="7KixQD8viTs">
-        <button class="vid-thumb" aria-label="Play: For Me">
-          <img src="https://i.ytimg.com/vi/7KixQD8viTs/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">For Me</span>
-      </div>
-
-      <div class="vid-card reveal" data-yt="MTvKrmO2Qe8">
-        <button class="vid-thumb" aria-label="Play: LOTTA 0’z">
-          <img src="https://i.ytimg.com/vi/MTvKrmO2Qe8/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">LOTTA 0’z</span>
-      </div>
-
-      <div class="vid-card reveal" data-yt="oOgH1dByUnU">
-        <button class="vid-thumb" aria-label="Play: Blue Notes">
-          <img src="https://i.ytimg.com/vi/oOgH1dByUnU/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">Blue Notes</span>
-      </div>
-    </div>
-
-    <div class="listen-cta-row reveal">
-      <a href="/watch" class="btn btn-primary">See All Videos</a>
-      <a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener" class="btn btn-ghost">YouTube Channel</a>
-    </div>
-  </div>
-</section>
-
-<section id="press">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="stamp">FOR BOOKING &amp; PRESS</span>
-      <h2 class="h2" style="margin-top:14px;">Press Kit</h2>
-    </div>
-    <div class="press-card reveal">
-      <div>
-        <p style="margin-top:18px;">WHOSRILA is an independent hip-hop/reggae crossover artist based in Kingston, Jamaica, fusing dancehall rhythm with conscious, hip-hop-rooted songwriting. His latest single, Made You, is out now.</p>
-        <a href="/press" class="btn btn-primary" id="pressLink">View Press Kit</a>
-      </div>
-      <div class="facts">
-        <dl>
-          <dt>Artist</dt><dd>WHOSRILA</dd>
-          <dt>Based</dt><dd>Kingston, Jamaica</dd>
-          <dt>Genre</dt><dd>Hip-Hop / Reggae Fusion</dd>
-          <dt>Label</dt><dd>WHOSRILA</dd>
-          <dt>Publishing</dt><dd>WHO FA SOUND PUBLISHING (BMI)</dd>
-          <dt>Catalog</dt><dd>WRL-001</dd>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="joinlist" style="background:linear-gradient(to bottom, #0A0A0A 0%, #161616 26%, #161616 100%); padding:56px 0 36px;">
-  <div class="wrap" style="text-align:center;">
-    <div>
-      <span class="stamp">CONNECT</span>
-      <div class="social-row" id="socialRow">
-        <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" style="fill:none;stroke:var(--paper);"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="var(--paper)" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="var(--paper)"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
-          <svg viewBox="0 0 24 24"><path d="M14 3v9.5a3.2 3.2 0 1 1-2.4-3.1V6.3A6 6 0 0 0 18 11" fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="var(--paper)" stroke-width="1.6"/><path d="M11 9.5l4 2.5-4 2.5z" fill="var(--paper)"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<script>
-  // ===========================================================
-  // EDIT ME — replace the placeholder links below with the real ones.
-  // Everything on the page that says href="#" for an outbound link
-  // pulls from here, so you only have to update it in one place.
-  // ===========================================================
-  const CONFIG = {
-    releaseDateISO: '2026-08-13T00:00:00',
-    links: {
-      instagram:   'https://www.instagram.com/whosrila/',
-      tiktok:      'https://www.tiktok.com/@whosrila',
-      youtube:     'https://www.youtube.com/@WHOSRILA',
-      spotify:     'https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt?si=5bcb231a079045b1',
-      pressEmail:  'mailto:press@whosrila.com?subject=Press%20Kit%20Request'
-    }
-  };
-
-  const social = document.querySelectorAll('#socialRow a');
-  if(social[0]) social[0].href = CONFIG.links.instagram;
-  if(social[1]) social[1].href = CONFIG.links.tiktok;
-  if(social[2]) social[2].href = CONFIG.links.youtube;
-  if(social[3]) social[3].href = CONFIG.links.spotify;
-  const spotifyListenLink = document.getElementById('spotifyListenLink');
-  if(spotifyListenLink) spotifyListenLink.href = CONFIG.links.spotify;
-
-  // ---- Countdown ----
-  function tick(){
-    const target = new Date(CONFIG.releaseDateISO).getTime();
-    const now = Date.now();
-    const diff = Math.max(0, target - now);
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const d = document.getElementById('cd-days');
-    const h = document.getElementById('cd-hours');
-    const m = document.getElementById('cd-mins');
-    if(d) d.textContent = days;
-    if(h) h.textContent = String(hours).padStart(2,'0');
-    if(m) m.textContent = String(mins).padStart(2,'0');
-  }
-  tick();
-  setInterval(tick, 30000);
-
-
-
-
-  // ---- Track preview ----
-  // Songs with a music video. Nothing is loaded until a preview actually
-  // starts, and it comes down again when the preview stops — no iframes
-  // sitting on the page doing nothing.
-  var SONG_VIDEOS = {
-    gratitude: 'pj-5xh_bvqA',
-    forme: '7KixQD8viTs',
-    bluenotes: 'oOgH1dByUnU',
-    protection: 'wxYcDcR-nlk',
-    kingston: '9D-Z2B5eQfQ',
-    fullymeech: 'p8UN2GUxA54',
-    outtaline: 'GEI27YDfmQE'
-  };
-
-  // PARKED — waiting on 1:1 video previews. The YouTube embeds were 16:9
-  // blown up and centre-cropped inside a square cover, which lost the sides
-  // of every shot. Set WR_PREVIEW_VIDEO to true once square clips exist and
-  // point SONG_VIDEOS at them.
-  var WR_PREVIEW_VIDEO = false;
-
-  function pvVideoStart(item){
-    if(!WR_PREVIEW_VIDEO) return;
-    var id = SONG_VIDEOS[item.getAttribute('data-release')];
-    if(!id || item.querySelector('.pv-video')) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'pv-video';
-    var f = document.createElement('iframe');
-    // nocookie host, muted, no controls, looping on itself
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-            '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + id +
-            '&modestbranding=1&playsinline=1&rel=0&disablekb=1' +
-            // no auto-captions or annotations over the artwork
-            '&cc_load_policy=0&iv_load_policy=3&fs=0';
-    f.setAttribute('allow', 'autoplay; encrypted-media');
-    f.setAttribute('tabindex', '-1');
-    f.setAttribute('aria-hidden', 'true');
-    f.title = '';
-    wrap.appendChild(f);
-    item.querySelector('.track-row').appendChild(wrap);
-    requestAnimationFrame(function(){ item.classList.add('previewing'); });
-  }
-
-  function pvVideoStop(item){
-    item.classList.remove('previewing');
-    var v = item.querySelector('.pv-video');
-    if(!v) return;
-    setTimeout(function(){ if(v && v.parentNode) v.parentNode.removeChild(v); }, 600);
-  }
-
-  function togglePreview(btn){
-    var item=btn.closest('.track-item');
-    var audio=item.querySelector('.preview-audio');
-    var label=item.querySelector('.preview-label');
-    var PLAY='<svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>';
-    var PAUSE='<svg width="12" height="14" viewBox="0 0 12 14"><rect x="0" y="0" width="4" height="14" fill="currentColor"/><rect x="8" y="0" width="4" height="14" fill="currentColor"/></svg>';
-    // stop any video still running on another card
-    document.querySelectorAll('.track-item.previewing').forEach(function(other){
-      if(other !== item) pvVideoStop(other);
-    });
-    document.querySelectorAll('.preview-audio').forEach(function(a){
-      if(a!==audio&&!a.paused){a.pause();a.currentTime=0;
-        pvVideoStop(a.closest('.track-item'));
-        var b=a.closest('.track-item').querySelector('.play-btn');
-        var l=a.closest('.track-item').querySelector('.preview-label');
-        if(b){b.classList.remove('playing');b.innerHTML=PLAY;}
-        if(l){l.textContent='Preview';}
-      }
-    });
-    if(audio.paused){
-      var _p=audio.play(); if(_p&&_p.catch)_p.catch(function(){});btn.classList.add('playing');btn.innerHTML=PAUSE;label.textContent='Playing…';
-      pvVideoStart(item);
-      audio.onended=function(){btn.classList.remove('playing');btn.innerHTML=PLAY;label.textContent='Preview';pvVideoStop(item);};
-    }else{
-      audio.pause();audio.currentTime=0;btn.classList.remove('playing');btn.innerHTML=PLAY;label.textContent='Preview';
-      pvVideoStop(item);
-    }
-  }
-
-
-  // ---- Scroll hint: gone the moment they start moving ----
-  (function(){
-    var root = document.documentElement;
-    function check(){ root.classList.toggle('scrolled', window.scrollY > 40); }
-    check();
-    window.addEventListener('scroll', check, { passive:true });
-  })();
-
-
-  // Safety net: .reveal starts at opacity 0 and only the observer brings it
-  // back. If that never fires — unsupported, throttled, an odd browser — the
-  // page would sit blank. Anything already on screen is revealed immediately,
-  // and a timer releases the rest regardless.
-  function wrRevealAll(list){ [].forEach.call(list, function(el){ el.classList.add('in'); }); }
-  (function(){
-    var all = document.querySelectorAll('.reveal');
-    if(!all.length) return;
-    [].forEach.call(all, function(el){
-      var r = el.getBoundingClientRect();
-      if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
-    });
-    setTimeout(function(){
-      var stuck = document.querySelectorAll('.reveal:not(.in)');
-      if(stuck.length) wrRevealAll(stuck);
-    }, 2500);
-  })();
-
-  // ---- Scroll reveal ----
-  const reveals = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    // kept observing rather than unobserved, so sections settle back down
-    // on the way past and lift again coming back — both directions
-    const obs = new IntersectionObserver((entries) => {
-      const shown = entries.filter(e => e.isIntersecting);
-      shown.forEach((e, i) => {
-        e.target.style.setProperty('--rd', Math.min(i, 6) * 0.06 + 's');
-        e.target.classList.add('in');
-      });
-      // arrived is arrived — nothing gets taken away again
-      shown.forEach(e => obs.unobserve(e.target));
-    }, { threshold: 0.12, rootMargin: '-4% 0px -4% 0px' });
-    reveals.forEach(el => obs.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('in'));
-  }
-
-  // ---------- Buy / pre-order pop-out ----------
-  /* Purchase links per release. Every option ships disabled and says why,
-     rather than pointing at a URL that doesn't exist. Paste a link in here
-     and that option goes live on the card by itself — no markup to touch.
-
-       preorder  Apple pre-order page. This has to be set up through the
-                 distributor before release; Apple then gives a normal
-                 music.apple.com URL. Append ?app=itunes or it opens Apple
-                 Music instead of the store.
-       itunes    the purchase link once the song is actually out. Swap
-                 preorder for this on release day.
-
-       direct    Stripe payment link for buying the MP3 straight from
-                 WHOSRILA. $2.99, nets about $2.60 against roughly $0.70 from
-                 iTunes. Paying redirects to /download/, where a Cloudflare
-                 Worker checks the payment with Stripe before releasing the
-                 file — see worker/README.md.
-       pwyw      a second link on the same product, priced "customer
-                 chooses" with the minimum set to $2.99, so a buyer can pay
-                 above the fixed price but never below it. It resolves to the
-                 same files: the Worker matches on the Stripe product name,
-                 not the price, so both links release the same download.
-                 Optional — without it the song just shows the one way to buy.
-
-     A song only gets `direct` once it is released AND its split is agreed,
-     because a sale has to be divisible. That is why Outta' Line is absent
-     despite being out, and why Wine and Bubble never gets one — it is Jon
-     Dela's record, not ours to sell. */
-  var WR_RELEASE_LINKS = {
-    madeyou:       { preorder: '', itunes: 'https://music.apple.com/us/album/made-you/6780529398?i=6780529401&app=itunes', direct: 'https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08', pwyw: 'https://buy.stripe.com/cNi28s89w15U4Ko3yu6Zy09' },
-    energy:        { preorder: '', itunes: 'https://music.apple.com/us/album/energy/6795595429?i=6795595434&app=itunes', direct: '', pwyw: '' },
-    angelsonsofa:  { preorder: '', itunes: 'https://music.apple.com/us/album/angels-on-a-sofa/6803331662?i=6803331665&app=itunes', direct: 'https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k', pwyw: 'https://buy.stripe.com/aFaaEY4Xk7ui7WAfhc6Zy0l' },
-    gratitude:     { preorder: '', itunes: 'https://music.apple.com/us/album/gratitude/1896081645?i=6765803659&app=itunes', direct: 'https://buy.stripe.com/cNi4gA0H4g0Oa4I5GC6Zy06', pwyw: 'https://buy.stripe.com/9B67sM61o15Ufp25GC6Zy0b' },
-    topform:       { preorder: '', itunes: 'https://music.apple.com/us/album/top-form/1896081568?i=6765803334&app=itunes', direct: 'https://buy.stripe.com/9B63cwgG23e2dgU2uq6Zy07', pwyw: 'https://buy.stripe.com/00w14ofBY4i6ccQ1qm6Zy0a' },
-    wineandbubble: { preorder: '', itunes: 'https://music.apple.com/us/album/wine-and-bubble-feat-cres-kxng-izem-whosrila/6778977735?i=6778977749&app=itunes', direct: '', pwyw: '' },
-    outtaline:     { preorder: '', itunes: 'https://music.apple.com/us/album/outta-line/6764900796?i=6764900797&app=itunes', direct: 'https://buy.stripe.com/6oU3cw0H4bKya4I1qm6Zy0j', pwyw: 'https://buy.stripe.com/cNi3cwgG201Q3Gked86Zy0i' },
-    fullymeech:    { preorder: '', itunes: 'https://music.apple.com/us/album/fully-meech-acoustic/1896129316?i=6765927069&app=itunes', direct: 'https://buy.stripe.com/7sY8wQ0H415U5Os1qm6Zy02', pwyw: 'https://buy.stripe.com/cNicN69dA3e2dgU8SO6Zy0f' },
-    kingston:      { preorder: '', itunes: 'https://music.apple.com/us/album/kingston/1895390939?i=6763591791&app=itunes', direct: 'https://buy.stripe.com/eVqbJ23Tg5magt62uq6Zy03', pwyw: 'https://buy.stripe.com/14AdRacpMaGu0u8b0W6Zy0e' },
-    protection:    { preorder: '', itunes: 'https://music.apple.com/us/album/protection/1895478930?i=6763765299&app=itunes', direct: 'https://buy.stripe.com/00weVe3Tg8ym4Ko7OK6Zy05', pwyw: 'https://buy.stripe.com/eVqbJ2fBY3e2a4Ic506Zy0c' },
-    bluenotes:     { preorder: '', itunes: 'https://music.apple.com/us/album/blue-notes/1895341536?i=6763494871&app=itunes', direct: 'https://buy.stripe.com/28EaEY9dAaGua4I6KG6Zy04', pwyw: 'https://buy.stripe.com/cNifZi2Pc9Cq90E8SO6Zy0d' },
-    forme:         { preorder: '', itunes: 'https://music.apple.com/us/album/for-me/1895471320?i=6763745598&app=itunes', direct: 'https://buy.stripe.com/6oU8wQ9dAdSGccQ0mi6Zy01', pwyw: 'https://buy.stripe.com/eVq28s1L801Q6Swglg6Zy0g' },
-    manifesting:   { preorder: '', itunes: '', direct: '', pwyw: '' },
-    bombsaway:     { preorder: '', itunes: '', direct: '', pwyw: '' }
-  };
-
-  /* The whole catalogue in one checkout — seven songs for $14.99 rather than
-     $20.93 bought singly. Not tied to a card; it powers the collection CTA. */
-  var WR_BUNDLE_LINK = 'https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00';
-
-  /* Same collection, "customer chooses" price with a $14.99 floor. Suggests
-     $25 at checkout. Empty string hides the second option entirely. */
-  var WR_BUNDLE_PWYW_LINK = 'https://buy.stripe.com/4gMbJ2exUeWK2Cged86Zy0h';
-
-  (function(){
-    var cta = document.getElementById('bundleCta');
-    if(!cta) return;
-    var btn = document.getElementById('bundleBtn');
-    // No link means no offer — pull the whole block rather than leave a
-    // button that goes nowhere.
-    if(!WR_BUNDLE_LINK || !btn){ cta.remove(); return; }
-    btn.href = WR_BUNDLE_LINK;
-    // No click handler here on purpose: track.js already catches every
-    // outbound buy.stripe.com link, so adding one would count twice.
-
-    // The pay-what-you-want button is built here rather than sitting in the
-    // markup so that clearing WR_BUNDLE_PWYW_LINK removes it completely — no
-    // orphaned element to hide, and the CTA falls back to exactly its old shape.
-    if(!WR_BUNDLE_PWYW_LINK) return;
-    var actions = document.createElement('div');
-    actions.className = 'bundle-actions';
-    btn.parentNode.insertBefore(actions, btn);
-    actions.appendChild(btn);
-    var alt = document.createElement('a');
-    alt.className = 'bundle-btn2';
-    alt.href = WR_BUNDLE_PWYW_LINK;
-    alt.target = '_blank'; alt.rel = 'noopener';
-    alt.innerHTML = 'Pay what you want<small>$14.99 minimum</small>';
-    actions.appendChild(alt);
-  })();
-
-  (function(){
-    var cards = [].slice.call(document.querySelectorAll('.track-item[data-release], .featured-panel[data-release]'));
-    if(!cards.length) return;
-
-    /* Every single is the same price, and the fixed link's price is also the
-       pay-what-you-want minimum, so one constant covers both labels. */
-    var TRACK_PRICE = '$2.99';
-
-    var CHEV = '<svg class="tc-chev" width="9" height="6" viewBox="0 0 12 8" aria-hidden="true">' +
-               '<path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" ' +
-               'stroke-width="2" stroke-linecap="round"/></svg>';
-
-    function ext(el, href){
-      el.href = href; el.target = '_blank'; el.rel = 'noopener';
-      return el;
-    }
-
-    /* A row inside the Buy drawer. Both say plainly what they are — "direct"
-       is the whole point of the choice, and without the word the two options
-       look like the same purchase at two prices. */
-    function dropRow(href, title, sub){
-      var a = ext(document.createElement('a'), href);
-      a.className = 'tc-row';
-      a.innerHTML = '<span class="tc-row-t">' + title + '</span>' +
-                    '<span class="tc-row-s">' + sub + '</span>';
-      return a;
-    }
-
-    /* iTunes gets a real button, equal in size to the Buy control beside it.
-       On the songs that cannot be bought direct it is the only way to own the
-       track, so it can't read as a caption. Kept visible but disabled when
-       there's no link — "not open yet" and "we forgot" look identical if the
-       control simply vanishes. */
-    function itunesBtn(cfg, presave, style){
-      var a = document.createElement('a');
-      a.className = 'tc-btn2';
-      if(cfg.itunes || cfg.preorder){
-        ext(a, cfg.itunes || cfg.preorder);
-        a.innerHTML = cfg.itunes
-          ? 'Purchase<small>on iTunes</small>'
-          : 'Pre-order<small>on iTunes</small>';
-      } else {
-        a.setAttribute('aria-disabled', 'true');
-        a.innerHTML = 'iTunes<small>' + (presave ? 'not open yet' : 'link coming') + '</small>';
-      }
-      if(style) a.setAttribute('style', style);
-      return a;
-    }
-
-    /* Every drawer on the page, so opening one can close the rest. Several
-       open at once shunts the grid around under the cursor. */
-    var drops = [];
-
-    function setOpen(drop, open){
-      drop.classList.toggle('open', open);
-      // Measured on each open — the labels rewrap at narrow widths, and a
-      // cached height would either clip a row or leave a gap under it.
-      drop.style.maxHeight = open ? drop.scrollHeight + 'px' : '0px';
-      var t = drop.previousElementSibling &&
-              drop.previousElementSibling.querySelector('.tc-toggle');
-      if(t) t.setAttribute('aria-expanded', String(open));
-    }
-
-    function closeAll(except){
-      drops.forEach(function(d){ if(d !== except) setOpen(d, false); });
-    }
-
-    cards.forEach(function(card){
-      var cfg     = WR_RELEASE_LINKS[card.getAttribute('data-release')] || {};
-      var isHero  = card.classList.contains('featured-panel');
-      var presave = !isHero && !!card.querySelector('.tc-presave');
-      /* No min-width here — .featured-cta sets one for all three controls, and
-         an inline value would beat it and leave the row uneven again. */
-      var wide    = isHero ? 'flex:0 0 auto;padding:12px 20px;' : '';
-
-      /* The Buy control. A drawer only when there are genuinely two ways to
-         pay — with one, a button you must open to reveal a single option is
-         just an extra click. */
-      var buy = null, drop = null;
-      if(cfg.direct && cfg.pwyw){
-        buy = document.createElement('button');
-        buy.type = 'button';
-        buy.className = 'tc-btn tc-toggle';
-        buy.setAttribute('aria-expanded', 'false');
-        buy.innerHTML = 'Buy direct' + CHEV;
-        drop = document.createElement('div');
-        drop.className = 'tc-drop';
-        drop.appendChild(dropRow(cfg.direct, TRACK_PRICE, 'Instant download'));
-        drop.appendChild(dropRow(cfg.pwyw, 'Pay what you want', TRACK_PRICE + ' minimum'));
-        drops.push(drop);
-        buy.addEventListener('click', function(){
-          var open = drop.classList.contains('open');
-          closeAll(drop);
-          setOpen(drop, !open);
-        });
-      } else if(cfg.direct){
-        buy = ext(document.createElement('a'), cfg.direct);
-        buy.className = 'tc-btn';
-        buy.innerHTML = 'Buy direct<small>' + TRACK_PRICE + '</small>';
-      }
-      if(buy && wide) buy.setAttribute('style', wide);
-
-      var itunes = itunesBtn(cfg, presave, wide);
-
-      if(isHero){
-        // The hero's controls join Listen in the CTA row; its old panel below
-        // becomes the drawer they open.
-        var heroBtn = document.querySelector('.featured-buy');
-        if(heroBtn) heroBtn.parentNode.removeChild(heroBtn);
-        var cta = document.querySelector('.featured-cta');
-        if(cta){ if(buy) cta.appendChild(buy); cta.appendChild(itunes); }
-        card.className = 'buy-panel featured-panel tc-plain';
-        card.innerHTML = '';
-        if(drop) card.appendChild(drop);
-        return;
-      }
-
-      // .tc-buy-row already sits above the preview strip, so reusing it keeps
-      // the controls where the old Buy button was.
-      var row   = card.querySelector('.tc-buy-row');
-      var panel = card.querySelector('.buy-panel');
-      if(panel) panel.parentNode.removeChild(panel);
-      if(!row) return;
-
-      row.innerHTML = '';
-      var wrap = document.createElement('div');
-      wrap.className = 'tc-actions';
-      if(buy) wrap.appendChild(buy);
-      wrap.appendChild(itunes);
-      row.appendChild(wrap);
-      if(drop) row.appendChild(drop);
-    });
-
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape') closeAll(null);
-    });
-
-    window.addEventListener('resize', function(){
-      drops.forEach(function(d){
-        if(d.classList.contains('open')) d.style.maxHeight = d.scrollHeight + 'px';
-      });
-    });
-  })();
-
-  // ---------- Featured-hero photo gallery ----------
-  (function(){
-    var g = document.getElementById('heroGallery');
-    if(!g) return;
-    var slides = g.querySelectorAll('.hg-slide');
-    if(slides.length < 2){ if(slides[0]) slides[0].classList.add('on'); return; }
-
-    var i = 0;
-    slides[0].classList.add('on');
-
-    // Ken Burns restarts per slide, so the animation has to be re-triggered
-    function show(n){
-      var prev = slides[i], next = slides[n];
-      prev.classList.remove('on');
-      // a pure cross-fade: no transform to restart, which is what made it
-      // jump before settling into the next photo
-      next.classList.add('on');
-      i = n;
-    }
-
-    var timer = setInterval(function(){ show((i + 1) % slides.length); }, 4200);
-
-    // don't burn cycles animating a tab nobody is looking at
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden){ clearInterval(timer); timer = null; }
-      else if(!timer){ timer = setInterval(function(){ show((i + 1) % slides.length); }, 4200); }
-    });
-  })();
-
-    // Bio photo crossfade
-    (function(){
-      var slides = document.querySelectorAll('.bio-slide');
-      if(!slides.length) return;
-      var cur = 0;
-      slides[0].classList.add('active');
-      setInterval(function(){
-        slides[cur].classList.remove('active');
-        cur = (cur + 1) % slides.length;
-        slides[cur].classList.add('active');
-      }, 4000);
-    })();
-  </script>
-
-<footer class="mini">
-  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-    <span>&copy; 2026 WHOSRILA LLC</span>
-    <a href="/whofasound">WHO FA SOUND</a>
-    <a href="/whosprojects">WHOS PROJECTS</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/">whosrila.com</a>
+    <span>© 2026 WHOSRILA LLC · Who Fa Sound Publishing (BMI)</span>
+    <nav aria-label="Social and legal">
+      <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a>
+      <a href="/epk">Press kits</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
   </div>
 </footer>
 
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script><!-- End Cloudflare Web Analytics -->
+<div class="player" id="player" aria-label="Preview player">
+  <div class="player-in">
+    <img src="/images/art-madeyou.jpg" alt="">
+    <div class="p-meta"><div class="p-title">Made You</div><div class="p-sub">Preview · WHOSRILA</div></div>
+    <button class="p-btn" type="button" aria-label="Play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0l13 8-13 8z" fill="currentColor"/></svg></button>
+    <div class="p-bar"><i></i></div>
+    <a class="btn btn-sm btn-gold p-own" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it</a>
+    <button class="p-x" type="button" aria-label="Close player"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="App"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Music</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a></nav>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
 <script defer src="/js/lightbox.js?v=e8ec8eea"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
 <script defer src="/js/mailinglist.js?v=b7031979"></script>
-
-<script>
-(function(){
-  var b = document.getElementById('burgerBtn'), n = document.getElementById('mobileNav');
-  if(!b || !n) return;
-  function measure(){
-    // scrollHeight reads low while the element is clamped, so lift the cap,
-    // measure, put it back, then animate to the number
-    var prev = n.style.maxHeight;
-    n.style.transition = 'none';
-    n.style.maxHeight = 'none';
-    var px = n.scrollHeight;
-    n.style.maxHeight = prev || '0px';
-    void n.offsetHeight;
-    n.style.transition = '';
-    return px;
-  }
-  function setOpen(open){
-    var px = open ? measure() : 0;
-    // measure() suppresses the transition while it works. Restoring it and
-    // setting the new height in the same frame lets the browser coalesce
-    // them and skip straight to the end, so force a reflow between.
-    void n.offsetHeight;
-    n.classList.toggle('open', open);
-    n.style.maxHeight = px + 'px';
-    b.setAttribute('aria-expanded', String(open));
-  }
-  b.addEventListener('click', function(e){ e.preventDefault(); setOpen(!n.classList.contains('open')); });
-  // a tap on a link should close it on the way out
-  n.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
-  window.addEventListener('resize', function(){ if(n.classList.contains('open')) n.style.maxHeight = measure() + 'px'; });
-})();
-</script>
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">
-  <svg width="15" height="9" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 8.5 L8 2 L15 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-
-<script>
-(function(){
-  var b = document.getElementById('toTop');
-  if(!b) return;
-  var reduce = false;
-  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-  // A flat 600px never fired on the shorter pages — /listen tops out at
-  // 585px of scroll. Tied to the viewport instead, and only on pages with
-  // enough length for it to be worth offering.
-  function check(){
-    var worthIt = document.documentElement.scrollHeight > innerHeight * 1.35;
-    b.classList.toggle('show', worthIt && window.scrollY > innerHeight * 0.55);
-  }
-  check();
-  window.addEventListener('scroll', check, { passive:true });
-  b.addEventListener('click', function(){
-    window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
-  });
-})();
-</script>
+<script defer src="/js/v2.js"></script>
 </body>
 </html>
- 

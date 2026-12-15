@@ -113,22 +113,11 @@
     .mobilenav a{ transform:none; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
-<header class="site">
-  <div class="navrow">
-    <a href="/" class="wordmark"><img src="/images/logo.png?v=e252c828" alt="WHOSRILA"></a>
-    <nav class="links"><a href="/shop">Shop</a><a href="/listen">Listen</a><a href="/watch">Watch</a><a href="/press">Press</a></nav>
-    <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-  </div>
-  <div class="mobilenav" id="mobileNav">
-    <a href="/shop">Shop</a>
-    <a href="/listen">Listen</a>
-    <a href="/watch">Watch</a>
-    <a href="/press">Press</a>
-  </div>
-</header>
+<header class="top"><div class="v2w"><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"></a><nav class="nav" aria-label="Main"><a href="/music">Music</a><a href="/watch">Watch</a><a href="/whofasound">Playlists</a><a href="/press">Press</a><a href="/shop" aria-current="page">Shop</a></nav><a class="join" href="/#join">Join the list</a><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
 
 <main>
   <div class="wrap prose">
@@ -250,5 +239,6 @@
   window.addEventListener('resize', function(){ if(n.classList.contains('open')) n.style.maxHeight = measure() + 'px'; });
 })();
 </script>
+<nav class="tabs" aria-label="App"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Music</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a><a href="/shop" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a></nav>
 </body>
 </html>
