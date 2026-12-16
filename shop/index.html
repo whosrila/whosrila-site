@@ -248,6 +248,17 @@
 .feat-actions .buy-alt{margin-left:28px}
 @media (max-width:1000px){.shop-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:720px){.shop-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.card-name{font-size:15px!important}.buy-main{min-height:42px;font-size:14px}.feat-actions{align-items:stretch;width:100%}.feat-actions .buy-main{min-width:0}.feat-actions .buy-alt{margin-left:0}}
+/* r9: bundle is a compact row at the bottom */
+.bundle-sec .feat{grid-template-columns:180px minmax(0,1fr);border-radius:22px;overflow:hidden}
+.bundle-sec .feat-img{min-height:0;aspect-ratio:1}
+.bundle-sec .feat-body{padding:22px 26px}
+.bundle-sec .feat h2{font-size:20px!important;line-height:1.2;margin:4px 0 6px;letter-spacing:-.02em}
+.bundle-sec .feat p{font-size:14px;margin:0 0 12px;max-width:60ch}
+.bundle-sec .feat-price{font-size:18px;margin-bottom:10px}
+.bundle-sec .feat-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.bundle-sec .feat-actions .buy-main{min-width:0;min-height:44px;font-size:14px;padding:0 20px}
+.bundle-sec .feat-actions .buy-alt{margin-left:0}
+@media (max-width:700px){.bundle-sec .feat{grid-template-columns:96px minmax(0,1fr)}.bundle-sec .feat-img{aspect-ratio:auto}.bundle-sec .feat-body{padding:16px}.bundle-sec .feat p{display:none}.bundle-sec .feat-actions{flex-direction:column;align-items:stretch}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=a9e0adc5"><link rel="manifest" href="/site.webmanifest">
 </head>
@@ -402,6 +413,7 @@ var WR_SECTIONS = [
   var featured = WR_SHOP.filter(function(i){ return i.featured; })[0];
   var rest = WR_SHOP.filter(function(i){ return !i.featured; });
 
+  var featEl = null;
   if(featured){
     var f = document.createElement('div');
     f.className = 'feat reveal';
@@ -421,7 +433,10 @@ var WR_SECTIONS = [
             (featured.pwyw ? '<a class="buy-alt" href="' + esc(featured.pwyw) + '" target="_blank" rel="noopener">or pay what you want (' + money(featured.price) + ' minimum)</a>' : '') +
             '</div>') +
       '</div>';
-    root.appendChild(f);
+    var featEl = document.createElement('section');
+    featEl.className = 'shop-sec reveal bundle-sec';
+    featEl.innerHTML = '<div class="sec-head"><h2>Bundle</h2><span class="sec-note">Best value</span></div>';
+    featEl.appendChild(f);
   }
 
   WR_SECTIONS.forEach(function(sec){
@@ -461,6 +476,8 @@ var WR_SECTIONS = [
 
     root.appendChild(wrapEl);
   });
+
+  if(featEl) root.appendChild(featEl);
 
   if(!root.children.length){
     root.innerHTML = '<div class="empty">Nothing in the shop right now. ' +
@@ -535,6 +552,6 @@ var WR_SECTIONS = [
 
 <footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/shop" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/reveal.js?v=a259c527"></script>
+<script defer src="/js/reveal.js?v=b87ccae2"></script>
 </body>
 </html>

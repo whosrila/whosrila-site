@@ -29,9 +29,9 @@
       if(!iframe.isConnected || typeof YT === 'undefined' || !YT.Player) return;
       try{
         new YT.Player(iframe, { events:{
-          onReady: function(e){ killCaptions(e.target); },
+          onReady: function(e){ killCaptions(e.target); try{ e.target.playVideo(); e.target.unMute(); e.target.setVolume(100); }catch(x){} },
           // the caption track can attach just after ready, so clear it again
-          onStateChange: function(e){ if(e.data === YT.PlayerState.PLAYING) killCaptions(e.target); }
+          onStateChange: function(e){ if(e.data === YT.PlayerState.PLAYING){ killCaptions(e.target); try{ e.target.unMute(); }catch(x){} } }
         }});
       }catch(e){}
     }
@@ -39,6 +39,10 @@
   }
 
   var lb, panel, lastTrigger, scrollLock = 0;
+  /* Phones block autoplay with sound inside an embed, so the video used to
+     sit paused. There it starts muted (always allowed) and is unmuted as
+     soon as the player answers; YouTube's own unmute button is the fallback. */
+  var touch = window.matchMedia('(pointer:coarse)').matches;
 
   /* ratio is width/height. The panel matches the video's own shape so the
      frame is filled edge to edge — a 4:3 video in a 16:9 panel sits between
@@ -101,7 +105,7 @@
     // no-op, and viewers with captions enabled on their account get them on
     // every embed unless the module is actually unloaded.
     f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' +
+      '?autoplay=1&mute=' + (touch ? 1 : 0) + '&rel=0&playsinline=1&enablejsapi=1&origin=' +
       encodeURIComponent(location.origin);
     f.title = label || 'WHOSRILA video';
     f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';

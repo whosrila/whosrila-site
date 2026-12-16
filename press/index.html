@@ -116,6 +116,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
   .pk-facts{grid-template-columns:1fr 1fr}.pk-credits{grid-template-columns:1fr}
   .pk-actions .pk-btn{flex:1 1 100%;justify-content:center}
 }
+.pl-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl-form input{min-height:50px;padding:0 20px;border-radius:999px;border:1px solid #3A322B;background:#0F0C0A;color:var(--ink);font:inherit;box-sizing:border-box;width:100%}
+.pl-form input:focus{outline:none;border-color:var(--g)}
+.pl-form #plEmail,.pl-form button,.pl-form .notify-note{grid-column:1/-1}
+.pl-form button{min-height:50px;padding:0 24px;border:0;border-radius:999px!important;background:linear-gradient(180deg,var(--gh),var(--g));color:#0A0907;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+@media (max-width:560px){.pl-form{grid-template-columns:1fr}}
 .pk-join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding:clamp(28px,4vw,48px)}
 .pk-join h2{font-size:clamp(28px,3.2vw,40px)}
 .pk-join p{color:var(--ink2);margin:12px 0 0}
@@ -215,29 +221,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
     </div>
   </section>
 
-  <section class="pk-sec" id="join">
+  <section class="pk-sec" id="presslist">
     <div class="pk-card pk-join">
-      <div><span class="pk-eyebrow">Mailing list</span><h2>Get it first. Have a say.</h2><p>Unreleased music and videos before anyone else. Hit reply on anything I send and it comes straight to me.</p></div>
-      <div><form class="j-form" id="notifyForm" action="https://api.web3forms.com/submit" method="POST">
+      <div><span class="pk-eyebrow">Press list</span><h2>Writers, curators and bookers.</h2><p>Get new releases, press photos and show dates before they go public. One email per release, nothing else.</p></div>
+      <div><form class="pl-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="71705d41-553f-47fe-a068-61822ae89277">
-        <input type="hidden" name="subject" value="New fan signup — WHOSRILA (notify)">
-        <p class="sr"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label class="sr" for="notifyEmail">Email address</label>
-        <input id="notifyEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
-        <button class="btn btn-gold" type="submit">Notify me</button>
-        <span class="notify-note">No spam. Unsubscribe any time.</span>
+        <input type="hidden" name="subject" value="New press list signup — WHOSRILA">
+        <p class="sr"><label>Don't fill this out: <input name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr" for="plName">Your name</label><input id="plName" name="name" placeholder="Your name" autocomplete="name" required>
+        <label class="sr" for="plOutlet">Outlet or company</label><input id="plOutlet" name="outlet" placeholder="Outlet, playlist or venue">
+        <label class="sr" for="plEmail">Email address</label><input id="plEmail" type="email" name="email" placeholder="you@outlet.com" autocomplete="email" required>
+        <button type="submit">Join the press list</button>
+        <span class="notify-note" id="plNote">Goes straight to WHOSRILA. No spam.</span>
       </form>
-      <div class="j-done" id="notifyDone" hidden>
-        <p class="eyebrow">You’re in</p>
-        <p>Saved. Now tell me what you actually want. Everything is on by default.</p>
-        <fieldset class="prefs" id="notifyPrefs">
-          <legend class="sr">Send me</legend>
-          <label class="pref"><input type="checkbox" name="pref" value="music" checked><span>Music: early listens before release</span></label>
-          <label class="pref"><input type="checkbox" name="pref" value="video" checked><span>Video: behind the scenes</span></label>
-          <label class="pref"><input type="checkbox" name="pref" value="shows" checked><span>Shows: when I’m playing near you</span></label>
-        </fieldset>
-        <span class="notify-note" id="prefsNote">All three on. Untick anything you’d rather not get.</span>
-      </div></div>
+      <div class="pl-done" id="pressDone" hidden><p class="pk-eyebrow">You’re on the list</p><p>Thanks. New music and assets will land in your inbox first.</p></div></div>
     </div>
   </section>
 
@@ -248,8 +245,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
       <p>Interviews, features, sync licensing and every other media request goes to one inbox.</p>
       <div class="pk-actions">
         <a class="pk-btn gold" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">whosrila@gmail.com</a>
-        <a class="pk-btn line" href="https://www.instagram.com/whosrila" target="_blank" rel="noopener">Instagram @whosrila</a>
-        <a class="pk-btn line" href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok @whosrila</a>
       </div>
     </div>
   </section>
@@ -329,7 +324,14 @@ document.querySelectorAll('.bio-tab').forEach(function(tab){
 <script defer src="/js/consent.js?v=0e636252"></script>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/mailinglist.js?v=b7031979"></script>
-<script defer src="/js/reveal.js?v=a259c527"></script>
+<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script>
+(function(){var f=document.getElementById('pressForm');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();if(f.botcheck&&f.botcheck.value)return;
+var b=f.querySelector('button'),n=document.getElementById('plNote');b.disabled=true;b.textContent='Sending…';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(j){
+if(!j||!j.success)throw 0;f.hidden=true;document.getElementById('pressDone').hidden=false;
+if(window.wrTrack)try{wrTrack('press_signup',{})}catch(e){}}).catch(function(){b.disabled=false;b.textContent='Join the press list';n.textContent='That didn’t go through. Try again, or email whosrila@gmail.com.';});});})();
+</script>
 </body>
 </html>

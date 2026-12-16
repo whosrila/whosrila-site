@@ -10,17 +10,18 @@
   var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var phone = function(){ return window.matchMedia('(max-width:820px)').matches; };
   var hint = box.querySelector('.hm-hint');
+  var touch = window.matchMedia('(pointer:coarse)').matches;
   function cmd(func, args){
     if(!frame || !frame.contentWindow) return;
     try{ frame.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args||[]}), '*'); }catch(e){}
   }
   function noCaptions(){
-    [400, 1200, 2500, 5000].forEach(function(t){
+    [300, 800, 1500, 2500, 4000, 6000].forEach(function(t){
       setTimeout(function(){
         if(!frame) return;
         try{ frame.contentWindow.postMessage(JSON.stringify({event:'listening', id:1}), '*'); }catch(e){}
         cmd('unloadModule', ['captions']); cmd('unloadModule', ['cc']);
-        if(!muted){ cmd('unMute'); cmd('setVolume', [100]); }
+        if(!muted){ cmd('playVideo'); cmd('unMute'); cmd('setVolume', [100]); }
       }, t);
     });
   }
@@ -30,7 +31,7 @@
     muted = !withSound;
     frame = document.createElement('iframe');
     frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&mute=' + (muted ? 1 : 0) + '&controls=0&loop=1&playlist=' + id +
+      '?autoplay=1&mute=' + ((muted || touch) ? 1 : 0) + '&controls=' + (phone() ? 1 : 0) + '&loop=1&playlist=' + id +
       '&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
     frame.title = 'Made You music video';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';

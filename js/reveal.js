@@ -26,3 +26,18 @@
   },{rootMargin:'0px 0px -8% 0px',threshold:0.01});
   picked.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
 })();
+
+/* Logo turns as the page scrolls (header logo and the phone Home tab).
+   Uses the separate `rotate` property so the hover spin (transform) still works. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var logos = document.querySelectorAll('header.top .logo img, .tabs .tab-home img');
+  if(!logos.length) return;
+  var ticking = false;
+  function turn(){
+    ticking = false;
+    var deg = (window.scrollY * 0.35) % 360;
+    for(var i = 0; i < logos.length; i++) logos[i].style.rotate = deg.toFixed(1) + 'deg';
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(turn); } }, {passive:true});
+})();

@@ -210,3 +210,8 @@
 .hero-media.fs::after{content:"\00d7";position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;border-radius:50%;background:rgba(27,23,19,.9);color:#F3EEE6;font:400 26px/38px Inter,system-ui,sans-serif;text-align:center;z-index:5}
 .hero-media.fs .hm-hint{display:none}
 .hero-media.playing.muted .hm-hint{opacity:1!important;top:auto;bottom:16px;z-index:4}
+
+/* r9: no light edges on video stills (film-scan borders in YouTube thumbnails) */
+.vid-thumb img{transform:scale(1.06)}
+.vid-thumb:hover img{transform:scale(1.09)}
+.vid-thumb{isolation:isolate}

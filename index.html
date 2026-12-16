@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="preload" as="image" href="/images/art-madeyou.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/css/v2.css?v=f1c3c7f6">
-<link rel="stylesheet" href="/css/home.css?v=a93662b0">
+<link rel="stylesheet" href="/css/home.css?v=c2a8016b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -363,6 +363,37 @@
     </div>
   </div>
 </section>
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="wrap join-in">
+    <div>
+      <span class="eyebrow">Mailing list</span>
+      <h2 id="join-title" class="h-l">Get it first. Have a say.</h2>
+      <p class="lede">Unreleased music and videos before anyone else. Hit reply on anything I send and it comes straight to me.</p>
+    </div>
+    <div>
+      <form class="j-form" id="notifyForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="71705d41-553f-47fe-a068-61822ae89277">
+        <input type="hidden" name="subject" value="New fan signup — WHOSRILA (notify)">
+        <p class="sr"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr" for="notifyEmail">Email address</label>
+        <input id="notifyEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-gold" type="submit">Notify me</button>
+        <span class="notify-note">No spam. Unsubscribe any time.</span>
+      </form>
+      <div class="j-done" id="notifyDone" hidden>
+        <p class="eyebrow">You’re in</p>
+        <p>Saved. Now tell me what you actually want. Everything is on by default.</p>
+        <fieldset class="prefs" id="notifyPrefs">
+          <legend class="sr">Send me</legend>
+          <label class="pref"><input type="checkbox" name="pref" value="music" checked><span>Music: early listens before release</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="video" checked><span>Video: behind the scenes</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="shows" checked><span>Shows: when I’m playing near you</span></label>
+        </fieldset>
+        <span class="notify-note" id="prefsNote">All three on. Untick anything you’d rather not get.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 </main>
@@ -397,10 +428,11 @@
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
-<script defer src="/js/lightbox.js?v=e8ec8eea"></script>
+<script defer src="/js/lightbox.js?v=a48ea828"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
 <script defer src="/js/v2.js?v=bae5e9ee"></script>
-<script defer src="/js/hero.js?v=9667de49"></script>
-<script defer src="/js/reveal.js?v=a259c527"></script>
+<script defer src="/js/hero.js?v=b1a4d85c"></script>
+<script defer src="/js/mailinglist.js?v=b7031979"></script>
+<script defer src="/js/reveal.js?v=b87ccae2"></script>
 </body>
 </html>
