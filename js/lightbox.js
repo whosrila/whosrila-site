@@ -62,7 +62,7 @@
     panel.style.height = size.h + 'px';
 
     // shared player: poster until it plays, starts muted on phones, captions off
-    var ctl = window.WRYT ? WRYT.mount(panel, id, { poster: poster, controls: true }) : null;
+    var ctl = window.WRYT ? WRYT.mount(panel, id, { poster: poster, custom: true }) : null;
     lb._ctl = ctl;
 
     var btn = document.createElement('button');
