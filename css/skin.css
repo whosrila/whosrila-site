@@ -268,3 +268,10 @@ body .wy-bar button:focus-visible{outline:2px solid #C9A24A}
 .wy-idle{opacity:0!important;pointer-events:none!important}
 .lb.lb-keep:not(.open){pointer-events:none;visibility:hidden}
 .wy-custom .wy-sound{bottom:auto;top:14px}
+/* r13: never reveal YouTube; blocked autoplay shows our own play button */
+.wy-blocked .wy-cover{opacity:1!important;pointer-events:none}
+.wy-blocked.wy-shield::after{display:block!important}
+.hero-media .wy-blocked iframe{pointer-events:none!important}
+.wy-blocked .wy-spin{display:none}
+.wy-blocked .wy-cover::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#C9A24A url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 5l12 7-12 7z' fill='%230A0907'/></svg>") 54% 50%/26px no-repeat;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.wy-custom.wy-blocked .wy-big{display:none}
