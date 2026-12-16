@@ -164,97 +164,70 @@ footer.mini a:hover{opacity:1}
   .platform-link:not(.in){ opacity:0; }
   .platform-link.in.nudge{ animation:none; }
 }
+
+/* Playlists v2: three columns, everything on one screen */
+.pl-page{max-width:1240px;margin:0 auto;padding:28px max(20px,4vw) 40px;min-height:calc(100vh - 69px - 90px);display:flex;flex-direction:column}
+.pl-head{text-align:center;margin-bottom:22px}
+.pl-head .page-title{font-size:clamp(32px,4vw,48px)!important;margin:6px 0 6px}
+.pl-head .tag{margin:0;color:var(--v2-ink2,#CFC6BA)!important;font-weight:500}
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;flex:1}
+.pl{display:flex;flex-direction:column;background:linear-gradient(160deg,#1B1713,#141110);border:1px solid #2A241F;border-radius:24px;padding:12px;min-width:0}
+.pl-embed{border-radius:16px;overflow:hidden;background:#141110;height:clamp(300px,calc(100vh - 430px),420px)}
+.pl-embed iframe{display:block;border:0;width:100%;height:100%}
+.pl-info{padding:14px 8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pl-kind{font-size:13px;font-weight:600;color:#DDB862}
+.pl-name{font-size:24px!important;margin:0!important}
+.pl-desc{margin:2px 0 10px;color:#A89F94;font-size:14px;line-height:1.45}
+.pl-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pl-follow,.pl-submit{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.pl-follow{background:#1ED760;color:#06120A}
+.pl-follow:hover{filter:brightness(1.06);color:#06120A}
+.pl-submit{box-shadow:inset 0 0 0 1px #3A322B;color:#F3EEE6}
+.pl-submit:hover{box-shadow:inset 0 0 0 1px #C9A24A;color:#DDB862}
+@media (max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-embed{height:380px}.pl-page{min-height:0}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=32721a70"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <header class="top"><div class="v2w"><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"></a><nav class="nav" aria-label="Main"><a href="/watch">Watch</a><a href="/whofasound" aria-current="page">Playlists</a><a href="/press">Press</a><a href="/shop">Shop</a></nav><a class="join" href="/#join">Join the list</a><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
 
-<div class="hero">
-  <span class="stamp">Who Fa Sound</span>
-  <h1 class="page-title">Playlists</h1>
-  <p class="tag">Three playlists I keep on Spotify, updated as the year runs.</p>
-</div>
-
-<div class="wrap">
-
-  <!-- ---------- WHOSRILA discography ---------- -->
-  <div class="reveal">
-    <p class="sec-label">WHOSRILA &middot; every song I&rsquo;ve put out</p>
-    <div class="embed-wrap"><iframe title="WHOSRILA discography on Spotify" src="https://open.spotify.com/embed/playlist/29qMAb0mUXC61wnlcbrGrt?utm_source=whosrila.com" width="100%" height="420" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+<div class="pl-page">
+  <div class="pl-head">
+    <span class="stamp">Who Fa Sound</span>
+    <h1 class="page-title">Playlists</h1>
+    <p class="tag">Three playlists I keep on Spotify, updated as the year runs.</p>
   </div>
-
-  <!-- ---------- Sun on Ice ---------- -->
-  <div class="reveal">
-    <p class="sec-label">Sun on Ice &middot; hip-hop, R&amp;B and alternative</p>
-    <div class="embed-wrap"><iframe title="Sun on Ice on Spotify" src="https://open.spotify.com/embed/playlist/5b7YFjau1djPTpmLhIQyVh?utm_source=whosrila.com" width="100%" height="420" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
-  </div>
-
-  <!-- ---------- The playlist ---------- -->
-  <div class="reveal" id="playlistSection">
-    <p class="sec-label">Yaad of Fire &middot; reggae and dancehall</p>
-    <div class="embed-wrap" id="embedWrap">
-      <div class="embed-missing" id="embedMissing">
-        Playlist embed not configured yet &mdash; add the Spotify playlist ID
-        to CONFIG at the bottom of this file.
+  <div class="pl-grid">
+    <article class="pl">
+      <div class="pl-embed"><iframe title="WHOSRILA on Spotify" src="https://open.spotify.com/embed/playlist/29qMAb0mUXC61wnlcbrGrt?utm_source=whosrila.com" width="100%" height="100%" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <div class="pl-info">
+        <span class="pl-kind">My discography</span>
+        <h2 class="pl-name">WHOSRILA</h2>
+        <p class="pl-desc">Every song I&rsquo;ve put out, newest first.</p>
+        <div class="pl-btns"><a class="pl-follow" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.65.65 0 0 1-.9.22c-2.47-1.5-5.58-1.85-9.24-1.01a.66.66 0 0 1-.29-1.28c4-.92 7.44-.52 10.21 1.17.31.19.41.6.22.9zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.83-1.74-7.14-2.24-10.48-1.23a.82.82 0 1 1-.48-1.57c3.82-1.16 8.57-.6 11.82 1.4.39.24.51.74.27 1.13zm.11-2.98C14.8 8.74 9.2 8.55 5.97 9.53a.98.98 0 1 1-.57-1.88c3.71-1.13 9.89-.91 13.79 1.41a.98.98 0 0 1-1 1.69z"/></svg>Follow on Spotify</a></div>
       </div>
-    </div>
+    </article>
+    <article class="pl">
+      <div class="pl-embed"><iframe title="Sun on Ice on Spotify" src="https://open.spotify.com/embed/playlist/5b7YFjau1djPTpmLhIQyVh?utm_source=whosrila.com" width="100%" height="100%" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <div class="pl-info">
+        <span class="pl-kind">Hip-hop, R&amp;B, alternative</span>
+        <h2 class="pl-name">Sun on Ice</h2>
+        <p class="pl-desc">Hip-hop, R&amp;B and alternative, with a little of the unexpected.</p>
+        <div class="pl-btns"><a class="pl-follow" href="https://open.spotify.com/playlist/5b7YFjau1djPTpmLhIQyVh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.65.65 0 0 1-.9.22c-2.47-1.5-5.58-1.85-9.24-1.01a.66.66 0 0 1-.29-1.28c4-.92 7.44-.52 10.21 1.17.31.19.41.6.22.9zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.83-1.74-7.14-2.24-10.48-1.23a.82.82 0 1 1-.48-1.57c3.82-1.16 8.57-.6 11.82 1.4.39.24.51.74.27 1.13zm.11-2.98C14.8 8.74 9.2 8.55 5.97 9.53a.98.98 0 1 1-.57-1.88c3.71-1.13 9.89-.91 13.79 1.41a.98.98 0 0 1-1 1.69z"/></svg>Follow on Spotify</a></div>
+      </div>
+    </article>
+    <article class="pl">
+      <div class="pl-embed"><iframe title="Yaad of Fire on Spotify" src="https://open.spotify.com/embed/playlist/3IRHT2ySloF7eRBP3y305n?utm_source=whosrila.com" width="100%" height="100%" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <div class="pl-info">
+        <span class="pl-kind">Reggae and dancehall</span>
+        <h2 class="pl-name">Yaad of Fire</h2>
+        <p class="pl-desc">Roots, dancehall and crossover. No paid placements.</p>
+        <div class="pl-btns"><a class="pl-follow" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.65.65 0 0 1-.9.22c-2.47-1.5-5.58-1.85-9.24-1.01a.66.66 0 0 1-.29-1.28c4-.92 7.44-.52 10.21 1.17.31.19.41.6.22.9zm1.28-2.86a.82.82 0 0 1-1.13.27c-2.83-1.74-7.14-2.24-10.48-1.23a.82.82 0 1 1-.48-1.57c3.82-1.16 8.57-.6 11.82 1.4.39.24.51.74.27 1.13zm.11-2.98C14.8 8.74 9.2 8.55 5.97 9.53a.98.98 0 1 1-.57-1.88c3.71-1.13 9.89-.91 13.79 1.41a.98.98 0 0 1-1 1.69z"/></svg>Follow on Spotify</a><a class="pl-submit" id="submitCta" href="mailto:press@whosrila.com">Submit a track</a></div>
+      </div>
+    </article>
   </div>
-
-  <!-- ---------- Follow ---------- -->
-  <div class="reveal" id="followSection">
-    <p class="sec-label">Follow</p>
-    <div class="platforms">
-      <a class="platform-link" id="linkSpotify" href="#" target="_blank" rel="noopener">
-        <div class="picon" style="background:transparent">
-          <img src="/images/icons/icon-spotify.png" alt="Spotify" loading="lazy">
-        </div>
-        <div>
-          <div class="platform-name">Follow on Spotify</div>
-          <div class="platform-sub">Save it &mdash; new tracks land all year</div>
-        </div>
-        <span class="arrow">&#8594;</span>
-      </a>
-      <a class="platform-link" id="linkInstagram" href="#" target="_blank" rel="noopener">
-        <div class="picon" style="background:transparent">
-          <svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
-        </div>
-        <div>
-          <div class="platform-name">Follow on Instagram</div>
-          <div class="platform-sub" id="igHandleSub">The playlist page</div>
-        </div>
-        <span class="arrow">&#8594;</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- ---------- About ---------- -->
-  <div class="reveal">
-    <p class="sec-label">What This Is</p>
-    <div class="prose">
-      <p>Yaad of Fire is a running list of reggae and dancehall &mdash; roots,
-      dancehall, crossover, acoustic. Independent records sit next to established ones. If the
-      record moves, it goes in.</p>
-      <p>Curated by WHOSRILA under WHO FA SOUND. No pay-for-placement, no
-      submission fee, no playlist-farm nonsense &mdash; tracks get added because
-      they earned it.</p>
-    </div>
-  </div>
-
-  <!-- ---------- Submit ---------- -->
-  <div class="reveal" id="submitSection">
-    <p class="sec-label">Submit A Track</p>
-    <ul class="rules">
-      <li><span class="n">01</span><span>Reggae or dancehall, released or with a date already set.</span></li>
-      <li><span class="n">02</span><span>Send the Spotify link &mdash; not a private stream, not an attachment.</span></li>
-      <li><span class="n">03</span><span>One track per artist at a time. Pick your strongest.</span></li>
-      <li><span class="n">04</span><span>Every submission gets listened to. Not every one gets added, and no reply means it was not a fit this round.</span></li>
-    </ul>
-    <a class="cta" id="submitCta" href="#">Send Your Track &#8594;</a>
-    <p class="note">Free to submit. Placement is never sold.</p>
-  </div>
-
 </div>
+<div id="submitSection" hidden></div>
 
 
 
@@ -458,7 +431,7 @@ footer.mini a:hover{opacity:1}
 </script>
 
 
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING BMI</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Music</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a href="/whofasound" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a></nav>
 </body>
 </html>

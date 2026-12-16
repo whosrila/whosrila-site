@@ -227,8 +227,29 @@
     .mobilenav, .mobilenav a, .burger{ transition:none; }
     .mobilenav a{ transform:none; }
   }
+
+/* Shop v2 (Dec 2026): calm cards, one gold button, a quiet second option */
+.shop-sec .grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:34px 26px!important}
+.card{display:flex!important;flex-direction:column;background:none!important;border:0!important;padding:0!important}
+.card-art{border-radius:20px!important;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.4);aspect-ratio:1}
+.card-art img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.card:hover .card-art img{transform:scale(1.04)}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 2px!important}
+.card-name{font:600 17px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important}
+.card-price{font:600 16px Inter,system-ui,sans-serif!important;color:#DDB862!important}
+.card-sub{color:#A89F94!important;font:13px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:14px}
+.buy-main{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:auto;border-radius:999px;background:linear-gradient(135deg,#DDB862,#C9A24A);color:#0A0907!important;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;transition:filter .15s,transform .15s}
+.buy-main:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.buy-main.soon{background:transparent;color:#A89F94!important;box-shadow:inset 0 0 0 1px #2A241F;pointer-events:none}
+.buy-alt{display:block;text-align:center;margin-top:10px;font:500 13px Inter,system-ui,sans-serif;color:#A89F94!important;text-decoration:none}
+.buy-alt:hover{color:#DDB862!important;text-decoration:underline;text-underline-offset:3px}
+.feat-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
+.feat-actions .buy-main{min-width:280px;padding:0 28px;min-height:52px;font-size:16px}
+.feat-actions .buy-alt{margin-left:28px}
+@media (max-width:1000px){.shop-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:720px){.shop-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.card-name{font-size:15px!important}.buy-main{min-height:42px;font-size:14px}.feat-actions{align-items:stretch;width:100%}.feat-actions .buy-main{min-width:0}.feat-actions .buy-alt{margin-left:0}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=32721a70"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
@@ -395,13 +416,9 @@ var WR_SECTIONS = [
           (featured.was ? '<s>' + money(featured.was) + '</s>' : '') +
         '</div>' +
         (!featured.link
-          ? '<span class="card-btn soon" style="align-self:flex-start;">Coming soon</span>'
-          /* Side by side here rather than stacked — the panel is a wide flex
-             column, so two full-width buttons would look like a form. */
-          : '<div style="align-self:flex-start;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;">' +
-              '<a class="card-btn" style="margin-top:0;padding:15px 30px;min-width:220px;" href="' +
-                esc(featured.link) + '" target="_blank" rel="noopener">Buy the collection</a>' +
-              pwywButton(featured, 'margin-top:0;padding:15px 30px;min-width:220px;') +
+          ? '<span class="buy-main soon">Coming soon</span>'
+          : '<div class="feat-actions"><a class="buy-main" href="' + esc(featured.link) + '" target="_blank" rel="noopener">Buy the collection &middot; ' + money(featured.price) + '</a>' +
+            (featured.pwyw ? '<a class="buy-alt" href="' + esc(featured.pwyw) + '" target="_blank" rel="noopener">or pay what you want (' + money(featured.price) + ' minimum)</a>' : '') +
             '</div>') +
       '</div>';
     root.appendChild(f);
@@ -436,17 +453,9 @@ var WR_SECTIONS = [
         '</div>' +
         (item.sub ? '<div class="card-sub">' + esc(item.sub) + '</div>' : '') +
         (soon
-          ? '<span class="card-btn soon">Coming soon</span>'
-          /* Wrapped only when there are two — a lone button keeps its full
-             width rather than sitting half-width with a gap beside it. */
-          : item.pwyw
-            ? '<div class="card-actions">' +
-                '<a class="card-btn" href="' + esc(item.link) +
-                  '" target="_blank" rel="noopener">Buy direct<small>' + money(item.price) + '</small></a>' +
-                pwywButton(item, '') +
-              '</div>'
-            : '<a class="card-btn" href="' + esc(item.link) +
-              '" target="_blank" rel="noopener">Buy &mdash; ' + money(item.price) + '</a>');
+          ? '<span class="buy-main soon">Coming soon</span>'
+          : '<a class="buy-main" href="' + esc(item.link) + '" target="_blank" rel="noopener">Buy &middot; ' + money(item.price) + '</a>' +
+            (item.pwyw ? '<a class="buy-alt" href="' + esc(item.pwyw) + '" target="_blank" rel="noopener">or pay what you want</a>' : ''));
       grid.appendChild(card);
     });
 
@@ -524,7 +533,7 @@ var WR_SECTIONS = [
 </script>
 
 
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING BMI</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Music</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a><a href="/shop" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a></nav>
 </body>
 </html>
