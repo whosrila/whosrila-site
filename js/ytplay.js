@@ -100,6 +100,12 @@
       }catch(e){}
       showBar();
     }
+    wrap.addEventListener('click', function(e){
+      if(!wrap.classList.contains('wy-blocked')) return;
+      e.stopPropagation(); e.stopImmediatePropagation();
+      wrap.classList.remove('wy-blocked'); arm();
+      try{ player.playVideo(); if(wantSound) unmute(); }catch(x){}
+    });
     if(o.custom){
       wrap.addEventListener('click', function(e){
         if(bar.contains(e.target) || e.target === pill) return;
@@ -119,12 +125,28 @@
     }
     pill.addEventListener('click', function(e){ e.stopPropagation(); wantSound = true; unmute(); });
 
-    var giveUp = null, ready = false, pending = false;
+    var giveUp = null, ready = false, pending = false, lastT = -1;
+    function gotPlaying(){
+      if(playing || dead) return;
+      playing = true; clearTimeout(giveUp);
+      wrap.classList.remove('wy-blocked', 'wy-paused');
+      if(wantSound){ unmute(); setTimeout(function(){ try{ if(!dead && player.isMuted()) pill.hidden = false; }catch(x){} }, 600); }
+      // keep the poster up a moment longer so YouTube's start-up title never shows
+      setTimeout(function(){ if(!dead) wrap.classList.add('wy-on'); }, 1200);
+      if(o.autoMuted && !wantSound) pill.hidden = false;
+      if(o.onPlaying) o.onPlaying();
+    }
+    /* Some iPhones never send the "playing" event, so also watch the clock:
+       if the time moves, the video is playing. */
+    var watch = setInterval(function(){
+      if(dead || !player || !player.getCurrentTime) return;
+      try{ var t = player.getCurrentTime(); if(lastT >= 0 && t > lastT + 0.05) gotPlaying(); lastT = t; }catch(e){}
+    }, 300);
     function arm(){
       clearTimeout(giveUp);
       giveUp = setTimeout(function(){
         if(dead || playing) return;
-        wrap.classList.add('wy-blocked');         // let the viewer tap YouTube's play
+        wrap.classList.add('wy-blocked');         // show the site's own play button; YouTube stays hidden
       }, 4000);
     }
     /* {defer:true} loads and cues the player without playing, so that a later
@@ -172,16 +194,7 @@
               wrap.classList.toggle('wy-paused', e.data === 2 || e.data === 0);
               if(!on) wrap.classList.add('wy-ui'); else showBar();
             }
-            if(e.data === YT.PlayerState.PLAYING){
-              noCc(e.target);
-              if(!playing){
-                playing = true; clearTimeout(giveUp);
-                if(wantSound){ unmute(); setTimeout(function(){ try{ if(!dead && player.isMuted()) pill.hidden = false; }catch(x){} }, 600); }
-                setTimeout(function(){ if(!dead) wrap.classList.add('wy-on'); }, 700);
-                if(o.autoMuted && !wantSound) pill.hidden = false;
-                if(o.onPlaying) o.onPlaying();
-              }
-            }
+            if(e.data === YT.PlayerState.PLAYING){ noCc(e.target); gotPlaying(); }
           }
         }
       });
@@ -193,7 +206,7 @@
       pause:function(){ try{ player.pauseVideo(); }catch(e){} },
       idle:function(){ try{ player.pauseVideo(); }catch(e){} clearTimeout(giveUp); wrap.classList.add('wy-idle'); },
       destroy:function(){
-        dead = true; clearTimeout(giveUp); clearInterval(tick); clearTimeout(hideT);
+        dead = true; clearTimeout(giveUp); clearInterval(watch); clearInterval(tick); clearTimeout(hideT);
         try{ player && player.destroy(); }catch(e){}
         wrap.remove();
       }
