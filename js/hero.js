@@ -27,7 +27,7 @@
   }
   if(canHover){
     box.addEventListener('mouseenter', function(){ timer = setTimeout(start, 250); });
-    box.addEventListener('mouseleave', stop);
+    box.addEventListener('mouseleave', function(){ clearTimeout(timer); stop(); });
   }
   box.addEventListener('click', function(){ frame ? stop() : start(); });
   box.addEventListener('keydown', function(e){
