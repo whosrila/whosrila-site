@@ -344,18 +344,21 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=eafd07d0"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=a9e0adc5"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
 <header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap sp-wrap">
+    <div class="sp-grid">
+    <div class="sp-head">
     <span class="stamp">SINGLE &middot; OUT NOW</span>
     <h1 class="title">Blue Notes</h1>
     <p class="hook">Out now.</p>
-
+    </div>
+    <div class="sp-media">
     <div class="song-media">
       <div class="vid-card" data-yt="oOgH1dByUnU">
         <button class="vid-thumb" aria-label="Play Blue Notes video">
@@ -367,7 +370,6 @@
         <span class="vid-title">Blue Notes</span>
       </div>
     </div>
-
     <div class="preview-player">
       <audio class="preview-audio" src="/audio/bluenotes.mp3" preload="none"></audio>
       <button class="preview-btn" aria-label="Play preview">
@@ -377,9 +379,26 @@
         <span class="preview-tag">Preview</span>
       </div>
     </div>
-
+    </div>
+    <div class="sp-links">
     <p class="listen-note">Listen or buy</p>
     <div class="listen-list">
+      <a class="lrow lrow-buy lrow-primary" href="https://buy.stripe.com/28EaEY9dAaGua4I6KG6Zy04" target="_blank" rel="noopener">
+        <span class="ldot ldot-direct"></span>
+        <span class="ltext">
+          <span class="lname">Buy direct &mdash; $2.99</span>
+          <span class="lsub">Instant download &mdash; almost all of it reaches me</span>
+        </span>
+        <span class="lgo">Buy</span>
+      </a>
+      <a class="lrow lrow-buy" href="https://buy.stripe.com/cNifZi2Pc9Cq90E8SO6Zy0d" target="_blank" rel="noopener">
+        <span class="ldot ldot-direct"></span>
+        <span class="ltext">
+          <span class="lname">Pay what you want</span>
+          <span class="lsub">Same file &mdash; $2.99 minimum</span>
+        </span>
+        <span class="lgo">Choose</span>
+      </a>
       <a class="lrow lrow-buy" href="https://music.apple.com/us/album/blue-notes/1895341536?i=6763494871&app=itunes" target="_blank" rel="noopener">
         <span class="ldot ldot-itunes"></span>
         <span class="ltext">
@@ -431,6 +450,9 @@
         <span class="lgo">Play</span>
       </a>
     </div>
+    </div>
+    </div>
+    <div class="sp-rest">
     <div class="song-extra">
       <h2>Behind the song &middot; Pt. 2</h2>
       <button class="story-embed" data-yt="4oNycH8-y3s" aria-label="Play the story behind Blue Notes">
@@ -499,6 +521,8 @@ I&#x27;ma big dawg don&#x27;t play dat</p>
         <a class="more-card" href="/gratitude"><img src="/images/cover-gratitude.jpg" alt="" loading="lazy"><span>Gratitude</span></a>
       </div>
     </div>
+    </div>
+  
   </div>
 </main>
 

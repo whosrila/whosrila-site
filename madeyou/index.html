@@ -360,25 +360,25 @@ footer.mini{ background:#0B0703; color:var(--paper-dim); }
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=eafd07d0"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=a9e0adc5"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
 <header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
 
 <main>
-  <div class="wrap wrap-top">
+  <div class="wrap wrap-top sp-wrap">
+    <div class="sp-grid">
+    <div class="sp-head">
     <span class="stamp">SINGLE &middot; OUT NOW</span>
     <h1 class="title">Made You</h1>
     <p class="hook">The lead single &mdash; out now. Watch the video, or own it below.</p>
-    <p class="facts">Prod. CIN &middot; 2:45 &middot; 75 BPM &middot; E&#9837; minor</p>
-
-
-
+    </div>
+    <div class="sp-media">
+    
     <!-- Countdown removed on release, 13 Aug 2026.
          DEEZER STILL TO ADD (not on Deezer as of 13 Aug) — it had not propagated as of 13 Aug.
          Add one more .lrow block when it appears. -->
-
     <div class="mv">
       <h2>Music video</h2>
       <button class="mv-embed" data-yt="8wExZPatf78" data-ratio="4:3" aria-label="Play the Made You music video">
@@ -387,7 +387,6 @@ footer.mini{ background:#0B0703; color:var(--paper-dim); }
         <span class="sp"><svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg></span>
       </button>
     </div>
-
     <div class="preview-player">
       <audio class="preview-audio" src="/audio/madeyou.m4a" preload="none"></audio>
       <button class="preview-btn" aria-label="Play preview">
@@ -397,7 +396,9 @@ footer.mini{ background:#0B0703; color:var(--paper-dim); }
         <span class="preview-tag">Preview</span>
       </div>
     </div>
-
+    <ul class="sp-facts" aria-label="Song details"><li><span>Producer</span>CIN</li><li><span>Length</span>2:45</li><li><span>Tempo</span>75 BPM</li><li><span>Key</span>E&#9837; minor</li></ul>
+    </div>
+    <div class="sp-links">
     <p class="listen-note">Listen or buy</p>
     <div class="listen-list">
       <!-- Both ways to buy sit open on the page face. They used to hide behind
@@ -495,12 +496,12 @@ footer.mini{ background:#0B0703; color:var(--paper-dim); }
         <span class="lgo">Play</span>
       </a>
     </div>
-
-
+    </div>
+    </div>
+    <div class="sp-rest">
     <div class="song-media song-media--art">
       <img src="/images/art-madeyou.jpg" alt="Made You cover art" width="800" height="800">
     </div>
-
     <div class="clips">
       <h2>More from the shoot</h2>
       <div class="clips-grid">
@@ -551,7 +552,6 @@ footer.mini{ background:#0B0703; color:var(--paper-dim); }
         </div>
       </div>
     </div>
-
     <div class="lyrics">
       <h2>Lyrics</h2>
       <div class="lyrics-body">
@@ -593,7 +593,6 @@ Are you the one Jah send, for me</p>
       </div>
       <button class="lyrics-more" type="button">Read full lyrics</button>
     </div>
-
     <div class="song-extra">
       <h2>More like this</h2>
       <div class="more-grid">
@@ -602,6 +601,8 @@ Are you the one Jah send, for me</p>
         <a class="more-card" href="/protection"><img src="/images/cover-protection.jpg" alt="" loading="lazy"><span>Protection</span></a>
       </div>
     </div>
+    </div>
+  
   </div>
 </main>
 

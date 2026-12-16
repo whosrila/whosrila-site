@@ -202,3 +202,28 @@ header.top .logo:hover .logo-tip,header.top .logo:focus-visible .logo-tip{opacit
   .tabs .tab-home:active img{transform:rotate(360deg) scale(.94)}
   .tabs .tab-home[aria-current="page"] img{box-shadow:0 0 0 1.5px #C9A24A,0 8px 22px rgba(0,0,0,.6)}
 }
+
+/* ---- r8: song pages. Phone: one column (title, video/preview, links).
+   Desktop: video and preview on the left, title and every link on the right,
+   artwork, clips and lyrics below. ---- */
+.sp-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;justify-content:center}
+.sp-facts li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;border-radius:14px;background:#15120F;border:1px solid var(--v2-line);font:600 14px Inter,system-ui,sans-serif;color:var(--v2-ink)}
+.sp-facts li span{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--v2-muted)}
+@media (min-width:980px){
+  body .wrap.sp-wrap{max-width:1180px!important;width:100%;padding-left:max(24px,4vw);padding-right:max(24px,4vw);box-sizing:border-box}
+  .sp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"media head" "media links";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;margin-top:24px}
+  .sp-head{grid-area:head;text-align:left}
+  .sp-head .stamp{margin-left:0}
+  .sp-head .title{text-align:left!important;margin-left:0!important;font-size:clamp(44px,4.6vw,72px)!important}
+  .sp-head .hook{text-align:left!important;margin-left:0!important}
+  .sp-media{grid-area:media;position:sticky;top:96px}
+  .sp-media > *:first-child{margin-top:0!important}
+  .sp-media .mv h2{display:none}
+  .sp-media .song-media,.sp-media .mv{margin-top:0!important}
+  .sp-links{grid-area:links;margin-top:8px}
+  .sp-links .listen-list{max-width:none!important}
+  .sp-facts{justify-content:flex-start}
+  .sp-rest{max-width:860px;margin:72px auto 0}
+}
+body .ldot-direct{background:var(--v2-gold)!important}
+@media (max-width:979px){.sp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:22px}.sp-facts li{padding:8px 10px;font-size:13px}.sp-facts li span{font-size:9px}}
