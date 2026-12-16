@@ -49,6 +49,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
 .pk-chips li{font-size:13px;font-weight:500;color:var(--ink2);padding:7px 14px;border-radius:999px;background:#1B1713;border:1px solid var(--line)}
 .pk-chips li b{color:var(--gh);font-weight:600}
 .pk-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* r12: about sits beside the portrait on desktop */
+.pk-hero{align-items:start}
+.pk-hero .pk-bio{margin-top:32px;padding:clamp(22px,2.6vw,32px)}
+.pk-hero .pk-bio-head h2{font-size:clamp(24px,2.4vw,30px)}
+.pk-hero .bio-panel p{font-size:16px;line-height:1.7}
+@media (min-width:981px){.pk-hero-img{position:sticky;top:96px}}
 /* bio */
 .pk-bio{padding:clamp(28px,4vw,48px)}
 .pk-bio-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}
@@ -139,7 +145,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
 @media (max-width:900px){.pk-join{grid-template-columns:1fr}}
 @media (max-width:560px){.j-form button{flex:1 1 100%}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=6c651a23"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=ac90148a"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press" aria-current="page">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
@@ -153,26 +159,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
       <div class="pk-actions">
         <a class="pk-btn gold" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">Contact for press</a>
       </div>
+      <div class="pk-card pk-bio">
+        <div class="pk-bio-head">
+          <div><span class="pk-eyebrow">Biography</span><h2 id="bio-h">About WHOSRILA</h2></div>
+          <div class="pk-seg" role="tablist" aria-label="Bio length"><button class="bio-tab active" type="button" data-panel="short" role="tab" aria-selected="true">Short</button><button class="bio-tab" type="button" data-panel="long" role="tab" aria-selected="false">Full</button></div>
+        </div>
+        <div class="bio-panel active" id="bio-short">
+          <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. Born in Kingston, Jamaica, his sound moves freely between reggae, hip-hop, and R&amp;B &mdash; rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
+        </div>
+        <div class="bio-panel" id="bio-long">
+          <p>WHOSRILA is a Kingston-born, independent reggae crossover artist, songwriter, creative director and producer &mdash; an artist operating entirely on his own terms. His sound moves freely between reggae, hip-hop, and R&amp;B: music rooted in Jamaican culture, but refusing to be contained by it.</p>
+          <p>Growing up in Kingston, WHOSRILA developed a creative voice bigger than any single genre. He came up as a visual artist first &mdash; a video director who understood that music and image are the same conversation. That background shapes everything he makes. Where most artists hand off creative control, WHOSRILA holds it: concept, production, direction &mdash; every record is a complete statement.</p>
+          <p>That intentionality has built an organic, growing audience. Placements on curated Spotify playlists have put his music in front of listeners actively searching for the genre&rsquo;s next wave.</p>
+          <p>&ldquo;Made You&rdquo;, released August&nbsp;13,&nbsp;2026, is his most ambitious single to date. Directed by Jesse James, with photography by Lumi Pulkkinen and production support from M1 Productions and The Innr City, &ldquo;Made You&rdquo; is the fullest expression of the WHOSRILA creative vision: visually driven, sonically uncompromising, and built to move across formats, playlists, and markets.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="pk-sec" aria-labelledby="bio-h">
-    <div class="pk-card pk-bio">
-      <div class="pk-bio-head">
-        <div><span class="pk-eyebrow">Biography</span><h2 id="bio-h">About WHOSRILA</h2></div>
-        <div class="pk-seg" role="tablist" aria-label="Bio length"><button class="bio-tab active" type="button" data-panel="short" role="tab" aria-selected="true">Short</button><button class="bio-tab" type="button" data-panel="long" role="tab" aria-selected="false">Full</button></div>
-      </div>
-      <div class="bio-panel active" id="bio-short">
-        <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. Born in Kingston, Jamaica, his sound moves freely between reggae, hip-hop, and R&amp;B &mdash; rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
-      </div>
-      <div class="bio-panel" id="bio-long">
-        <p>WHOSRILA is a Kingston-born, independent reggae crossover artist, songwriter, creative director and producer &mdash; an artist operating entirely on his own terms. His sound moves freely between reggae, hip-hop, and R&amp;B: music rooted in Jamaican culture, but refusing to be contained by it.</p>
-        <p>Growing up in Kingston, WHOSRILA developed a creative voice bigger than any single genre. He came up as a visual artist first &mdash; a video director who understood that music and image are the same conversation. That background shapes everything he makes. Where most artists hand off creative control, WHOSRILA holds it: concept, production, direction &mdash; every record is a complete statement.</p>
-        <p>That intentionality has built an organic, growing audience. Placements on curated Spotify playlists have put his music in front of listeners actively searching for the genre&rsquo;s next wave.</p>
-        <p>&ldquo;Made You&rdquo;, released August&nbsp;13,&nbsp;2026, is his most ambitious single to date. Directed by Jesse James, with photography by Lumi Pulkkinen and production support from M1 Productions and The Innr City, &ldquo;Made You&rdquo; is the fullest expression of the WHOSRILA creative vision: visually driven, sonically uncompromising, and built to move across formats, playlists, and markets.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="pk-sec" aria-labelledby="rel-h">
     <span class="pk-eyebrow">Latest release</span>

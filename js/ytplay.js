@@ -74,7 +74,7 @@
     }
     box.appendChild(wrap);
 
-    var dead = false, player = null, playing = false, wantSound = o.muted !== true, tick = null, hideT = null, seeking = false;
+    var dead = false, player = null, playing = false, wantSound = o.muted !== true && !o.autoMuted, tick = null, hideT = null, seeking = false;
     function fmt(t){ t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ':' + ('0' + (t%60)).slice(-2); }
     function showBar(){
       if(!bar) return;
@@ -117,7 +117,7 @@
       try{ player.unMute(); player.setVolume(100); }catch(e){}
       setTimeout(function(){ try{ if(!player.isMuted()) pill.hidden = true; }catch(e){} }, 250);
     }
-    pill.addEventListener('click', function(e){ e.stopPropagation(); unmute(); });
+    pill.addEventListener('click', function(e){ e.stopPropagation(); wantSound = true; unmute(); });
 
     var giveUp = null, ready = false, pending = false;
     function arm(){
@@ -141,7 +141,7 @@
     function load(nid, poster){
       if(poster) cover.style.backgroundImage = 'url("' + poster + '")';
       playing = false; wrap.classList.remove('wy-on', 'wy-paused', 'wy-blocked', 'wy-idle');
-      id = nid; arm();
+      id = nid; arm(); wantSound = true;
       if(!ready){ pending = true; return; }
       try{ player.loadVideoById(nid); }catch(e){}
       if(wantSound) unmute();
@@ -178,6 +178,7 @@
                 playing = true; clearTimeout(giveUp);
                 if(wantSound){ unmute(); setTimeout(function(){ try{ if(!dead && player.isMuted()) pill.hidden = false; }catch(x){} }, 600); }
                 setTimeout(function(){ if(!dead) wrap.classList.add('wy-on'); }, 700);
+                if(o.autoMuted && !wantSound) pill.hidden = false;
                 if(o.onPlaying) o.onPlaying();
               }
             }

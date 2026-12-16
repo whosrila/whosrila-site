@@ -267,3 +267,4 @@ body .wy-bar button:focus-visible{outline:2px solid #C9A24A}
 .wy-bar{gap:12px;padding:30px 18px 14px}
 .wy-idle{opacity:0!important;pointer-events:none!important}
 .lb.lb-keep:not(.open){pointer-events:none;visibility:hidden}
+.wy-custom .wy-sound{bottom:auto;top:14px}
