@@ -119,15 +119,38 @@
     }
     pill.addEventListener('click', function(e){ e.stopPropagation(); unmute(); });
 
-    var giveUp = setTimeout(function(){
-      if(dead || playing) return;
-      wrap.classList.add('wy-blocked');           // let the viewer tap YouTube's play
-    }, 3500);
+    var giveUp = null, ready = false, pending = false;
+    function arm(){
+      clearTimeout(giveUp);
+      giveUp = setTimeout(function(){
+        if(dead || playing) return;
+        wrap.classList.add('wy-blocked');         // let the viewer tap YouTube's play
+      }, 4000);
+    }
+    /* {defer:true} loads and cues the player without playing, so that a later
+       tap can call start() while the player is already there. iPhones only
+       let a video start from a tap if the player exists at that moment. */
+    if(o.defer) wrap.classList.add('wy-idle'); else arm();
+    function start(){
+      wrap.classList.remove('wy-idle', 'wy-blocked');
+      arm();
+      if(!ready){ pending = true; return; }
+      try{ player.playVideo(); }catch(e){}
+      if(wantSound) unmute();
+    }
+    function load(nid, poster){
+      if(poster) cover.style.backgroundImage = 'url("' + poster + '")';
+      playing = false; wrap.classList.remove('wy-on', 'wy-paused', 'wy-blocked', 'wy-idle');
+      id = nid; arm();
+      if(!ready){ pending = true; return; }
+      try{ player.loadVideoById(nid); }catch(e){}
+      if(wantSound) unmute();
+    }
 
     api(function(){
       if(dead) return;
       var vars = {
-        autoplay:1, mute:(touch || !wantSound) ? 1 : 0, controls:(o.controls && !o.custom) ? 1 : 0,
+        autoplay:o.defer ? 0 : 1, mute:(touch || !wantSound) ? 1 : 0, controls:(o.controls && !o.custom) ? 1 : 0,
         playsinline:1, rel:0, modestbranding:1, iv_load_policy:3, cc_load_policy:0,
         disablekb:o.controls ? 0 : 1, fs:o.controls ? 1 : 0, origin:location.origin
       };
@@ -136,8 +159,11 @@
         videoId:id, host:'https://www.youtube-nocookie.com', playerVars:vars,
         events:{
           onReady:function(e){
-            noCc(e.target);
-            try{ e.target.playVideo(); }catch(x){}
+            noCc(e.target); ready = true;
+            if(o.defer && !pending) return;
+            var vd = ''; try{ vd = e.target.getVideoData().video_id; }catch(x){}
+            if(pending && vd && id !== vd){ try{ e.target.loadVideoById(id); }catch(x){} }
+            else { try{ e.target.playVideo(); }catch(x){} }
             if(wantSound) unmute();
           },
           onStateChange:function(e){
@@ -162,7 +188,9 @@
 
     return {
       player:function(){ return player; },
-      unmute:unmute,
+      unmute:unmute, start:start, load:load,
+      pause:function(){ try{ player.pauseVideo(); }catch(e){} },
+      idle:function(){ try{ player.pauseVideo(); }catch(e){} clearTimeout(giveUp); wrap.classList.add('wy-idle'); },
       destroy:function(){
         dead = true; clearTimeout(giveUp); clearInterval(tick); clearTimeout(hideT);
         try{ player && player.destroy(); }catch(e){}

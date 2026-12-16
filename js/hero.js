@@ -13,6 +13,17 @@
   var hint = box.querySelector('.hm-hint');
   function setHint(txt){ if(hint){ var d = hint.querySelector('.hm-d'); if(d) d.textContent = txt; } }
   var ctl = null;
+  var prepped = false;
+  /* Phones: load the player quietly once the page settles, so the tap can
+     start it straight away (iPhones refuse to start a player that the tap
+     itself creates). */
+  if(WRYT.touch){
+    setTimeout(function(){
+      if(ctl) return;
+      ctl = WRYT.mount(box, id, { poster:'/images/press-color-1-crop.jpg', loop:true, shield:true, defer:true });
+      prepped = true;
+    }, 900);
+  }
   function start(withSound){
     if(frame) return;
     muted = !withSound;
@@ -21,7 +32,8 @@
     if(phone()){ box.classList.add('fs'); document.documentElement.style.overflow = 'hidden'; }
     box.classList.toggle('muted', muted);
     setHint(muted ? 'Click for sound' : 'Playing');
-    ctl = WRYT.mount(box, id, { poster:'/images/press-color-1-crop.jpg', controls:false, loop:true, shield:true, muted:muted });
+    if(prepped && ctl) ctl.start();
+    else ctl = WRYT.mount(box, id, { poster:'/images/press-color-1-crop.jpg', loop:true, shield:true, muted:muted });
     if(window.wrTrack) try{ window.wrTrack('hero_video_preview', {title:'Made You', sound: !muted}); }catch(e){}
   }
   function unmute(){ muted = false; if(ctl) ctl.unmute(); box.classList.remove('muted'); setHint('Playing'); }
@@ -32,6 +44,7 @@
     document.documentElement.style.overflow = '';
     setHint('Hover to watch');
     frame = null;
+    if(prepped){ if(ctl) ctl.idle(); return; }
     var c = ctl; ctl = null;
     setTimeout(function(){ if(c) c.destroy(); }, 300);
   }
