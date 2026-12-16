@@ -34,6 +34,15 @@
   function close(){
     if(!lb) return;
     var el = lb; lb = null;
+    if(el === keepLb){
+      el.classList.remove('open');
+      if(keepCtl) keepCtl.idle();
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.paddingRight = '';
+      window.removeEventListener('keydown', onKey);
+      if(lastTrigger) lastTrigger.focus();
+      return;
+    }
     if(el._ctl) try{ el._ctl.destroy(); }catch(e){}
     el.classList.remove('open');
     document.documentElement.style.overflow = '';
@@ -45,8 +54,46 @@
 
   function onKey(e){ if(e.key === 'Escape') close(); }
 
+  /* Phones: iPhones only start a video from a tap if the player already
+     exists, so one lightbox with a loaded player is built ahead of time and
+     reused for every video on the page. */
+  var keepLb = null, keepCtl = null, keepId = null;
+  function prep(){
+    var first = document.querySelector('.vid-card[data-yt]');
+    if(keepLb || !first || !window.WRYT) return;
+    var node = document.createElement('div');
+    node.className = 'lb lb-keep';
+    node.setAttribute('role','dialog'); node.setAttribute('aria-modal','true');
+    var pn = document.createElement('div'); pn.className = 'lb-panel';
+    var sz = sizeFor(16/9); pn.style.width = sz.w + 'px'; pn.style.height = sz.h + 'px';
+    node.appendChild(pn);
+    var b = document.createElement('button'); b.className = 'lb-close'; b.setAttribute('aria-label','Close video');
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1 L15 15 M15 1 L1 15" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+    b.addEventListener('click', close);
+    node.appendChild(b);
+    var cap = document.createElement('div'); cap.className = 'lb-cap'; node.appendChild(cap);
+    node.addEventListener('click', function(e){ if(e.target === node) close(); });
+    document.body.appendChild(node);
+    keepId = first.dataset.yt;
+    keepCtl = WRYT.mount(pn, keepId, { custom:true, defer:true });
+    keepLb = node;
+  }
+  if(window.matchMedia('(pointer:coarse)').matches) setTimeout(prep, 1200);
+
   function open(id, ratio, label, fromRect, poster){
     lastTrigger = document.activeElement;
+    if(keepLb && keepCtl){
+      lb = keepLb;
+      var sz = sizeFor(ratio), pn = keepLb.querySelector('.lb-panel');
+      pn.style.width = sz.w + 'px'; pn.style.height = sz.h + 'px';
+      keepLb.querySelector('.lb-cap').textContent = label || '';
+      keepLb.setAttribute('aria-label', label || 'Video');
+      if(id === keepId) keepCtl.start(); else { keepCtl.load(id, poster); keepId = id; }
+      document.documentElement.style.overflow = 'hidden';
+      keepLb.classList.add('open');
+      window.addEventListener('keydown', onKey);
+      return;
+    }
 
     var node = document.createElement('div');
     lb = node;
