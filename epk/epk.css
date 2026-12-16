@@ -156,3 +156,32 @@ footer .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:w
   dl.kv div{ grid-template-columns:120px minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce){ .play{ transition:none; } .play:hover{ transform:none; } }
+
+/* ============================================================
+   v2 look (Dec 2026): black and gold, Inter, rounded, sentence case.
+   Same header, footer and type as the rest of whosrila.com. Every
+   release uses the site gold as its accent so the kits read as one set.
+   ============================================================ */
+html:root,html:root[data-theme]{
+  --paper:#0A0907; --paper-2:#1B1713; --ink:#F3EEE6; --ink-soft:#A89F94; --line:#2A241F;
+  --acc:#C9A24A; --on-acc:#0A0907;
+  --f-display:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+h2,.title,.idx-head h1,.wordmark{font-stretch:normal!important;text-transform:none!important;font-weight:600!important;letter-spacing:-.035em!important}
+.title{line-height:1!important}
+.label{text-transform:none!important;letter-spacing:.01em!important;color:var(--ink-soft)}
+.strip .wordmark{display:none}
+.strip{border-bottom:1px solid var(--line)}
+.copy{border-radius:999px;text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;padding:7px 16px;border-color:#3A322B}
+.copy:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.cover{border-radius:24px;overflow:hidden}
+.btn{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important}
+.track{border-radius:14px}
+.idx a img,.more-rel a img{border-radius:18px}
+.idx a strong{font-weight:600;letter-spacing:-.01em}
+section{border-top-color:var(--line)}
+.links a{border-radius:14px}
+dt{text-transform:none!important;letter-spacing:0!important}
+.contact a,.copyable{text-decoration:none;border-bottom:1px solid var(--line)}

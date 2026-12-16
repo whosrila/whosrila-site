@@ -12,7 +12,7 @@ html:root{
   --v2-bg:#0A0907; --v2-card:#1B1713; --v2-line:#2A241F; --v2-line2:#3A322B;
   --v2-ink:#F3EEE6; --v2-ink2:#CFC6BA; --v2-muted:#A89F94;
   --v2-gold:#C9A24A; --v2-gold-hi:#DDB862; --v2-grad:linear-gradient(135deg,#DDB862,#C9A24A);
-  --v2-tabbar:0px;
+  --v2-tabbar:0px; --ink-soft:#A89F94;
   color-scheme:dark;
 }
 html body{
@@ -152,3 +152,16 @@ body .pill:not(.pill--primary) .pill-sub{color:var(--v2-muted)!important}
 body .pill-sub{text-transform:none!important;letter-spacing:0!important}
 body .feat{border:1px solid rgba(201,162,74,.35)!important;border-radius:24px!important;
   background:radial-gradient(ellipse at 100% 0%,rgba(201,162,74,.18),rgba(201,162,74,0) 60%),linear-gradient(160deg,#211B14,#141110)!important}
+
+/* Shared footer, identical to the homepage */
+footer.foot{border-top:1px solid var(--v2-line)!important;color:var(--v2-muted)!important;font:14px/1.55 Inter,system-ui,sans-serif!important;background:transparent!important;margin:0!important;padding:0!important}
+footer.foot .wrap{max-width:1240px!important;width:auto!important;margin:0 auto!important;padding:28px max(20px,4vw)!important;display:flex!important;justify-content:center;text-align:center;gap:16px 24px;flex-wrap:wrap;border:0!important}
+footer.foot nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+footer.foot a{color:var(--v2-muted);border:0!important;text-transform:none;letter-spacing:0}
+footer.foot a:hover{color:var(--v2-gold-hi)}
+header.top a,footer.foot a,.tabs a{text-decoration:none!important}
+/* Pitch kit panels */
+body .lead,body .copybox{background:linear-gradient(160deg,#1B1713,#141110)!important;border:1px solid var(--v2-line)!important;border-radius:18px!important;color:var(--v2-ink)!important}
+body .copybox pre{color:var(--v2-ink2)!important}
+body a.pri,body a.pri ~ a{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+body a.pri{background:var(--v2-grad)!important;color:var(--v2-bg)!important;border-color:transparent!important}
