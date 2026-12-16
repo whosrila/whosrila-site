@@ -8,17 +8,17 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bombs Away — WHOSRILA</title>
-<meta name="description" content="Out December 17, 2026.">
+<meta name="description" content="Bombs Away, a new single by WHOSRILA. Coming soon.">
 <!-- Open Graph tags help this page look right when shared/linked in ad platforms -->
 <meta property="og:title" content="Bombs Away — WHOSRILA">
-<meta property="og:description" content="Out December 17, 2026.">
+<meta property="og:description" content="Bombs Away, a new single by WHOSRILA. Coming soon.">
 <meta property="og:type" content="music.song">
 <meta property="og:image" content="https://whosrila.com/images/logo.png?v=e252c828">
 <meta property="og:url" content="https://whosrila.com/bombsaway">
 <meta property="og:site_name" content="WHOSRILA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bombs Away — WHOSRILA">
-<meta name="twitter:description" content="Out December 17, 2026.">
+<meta name="twitter:description" content="Bombs Away, a new single by WHOSRILA. Coming soon.">
 <meta name="twitter:image" content="https://whosrila.com/images/logo.png?v=e252c828">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,8 +146,7 @@
   "inAlbum": {
     "@type": "MusicRelease",
     "name": "Bombs Away"
-  },
-  "datePublished": "2026-12-17"
+  }
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=32721a70"><link rel="manifest" href="/site.webmanifest">
@@ -160,7 +159,7 @@
   <div class="wrap">
     <span class="stamp">Upcoming Single</span>
     <h1 class="title">Bombs Away</h1>
-    <p class="hook">Out December 17, 2026.</p>
+    <p class="hook">Coming soon.</p>
 
     <!-- EDIT ME — when the cover art lands, drop it in /images as
          art-bombsaway.jpg and replace this whole block with:
@@ -187,13 +186,6 @@
       </div>
     </div>
 
-    <!-- Countdown: delete this whole <div class="countdown">...</div> block once released. -->
-    <div class="countdown" id="countdown">
-      <div class="cell"><div class="num" id="cd-days">--</div><div class="lab">Days</div></div>
-      <div class="cell"><div class="num" id="cd-hours">--</div><div class="lab">Hrs</div></div>
-      <div class="cell"><div class="num" id="cd-mins">--</div><div class="lab">Min</div></div>
-    </div>
-
     <!-- =========================================================
       EDIT ME — once the Feature.fm / too.fm pre-save link is live,
       replace this .soon-frame block with an .embed-frame iframe
@@ -207,43 +199,6 @@
 </main>
 
 
-
-<script>
-  // EDIT ME — set this song's release date for the countdown.
-  const RELEASE_DATE_ISO = '2026-12-17T00:00:00';
-
-  const cdEl = document.getElementById('countdown');
-
-  function tick(){
-    const target = new Date(RELEASE_DATE_ISO).getTime();
-    const diff = target - Date.now();
-
-    // Release day. Stop counting and say so — a clock frozen at 0/00/00
-    // reads as broken, and this page may sit here a while before it's
-    // rebuilt as a released-song page.
-    if(diff <= 0){
-      if(cdEl){
-        cdEl.classList.add('done');
-        cdEl.innerHTML = '<span class="cd-live">Out now</span>';
-      }
-      clearInterval(timer);
-      return;
-    }
-
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const d = document.getElementById('cd-days');
-    const h = document.getElementById('cd-hours');
-    const m = document.getElementById('cd-mins');
-    if(d) d.textContent = days;
-    if(h) h.textContent = String(hours).padStart(2,'0');
-    if(m) m.textContent = String(mins).padStart(2,'0');
-  }
-  // assigned before the first tick so tick() can always clear it
-  const timer = setInterval(tick, 30000);
-  tick();
-</script>
 
 <script>
 </script>
