@@ -1,5 +1,5 @@
 /* Homepage hero: hover over the Made You cover (or tap it on a phone) and the
-   music video plays muted in the same square; move away and the cover returns.
+   music video plays muted and grows to fill the screen; move away and the cover returns.
    YouTube is only contacted once someone does that, same rule as the rest of the site. */
 (function(){
   var box = document.querySelector('.hero-media');
@@ -15,13 +15,13 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.setAttribute('tabindex', '-1');
     box.appendChild(frame);
-    box.classList.add('playing');
+    box.classList.add('playing'); box.parentElement.classList.add('is-playing');
     if(window.wrTrack) try{ window.wrTrack('hero_video_preview', {title:'Made You'}); }catch(e){}
   }
   function stop(){
     clearTimeout(timer);
     if(!frame) return;
-    box.classList.remove('playing');
+    box.classList.remove('playing'); box.parentElement.classList.remove('is-playing');
     var f = frame; frame = null;
     setTimeout(function(){ f.remove(); }, 300);
   }
