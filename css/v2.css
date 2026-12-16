@@ -138,3 +138,6 @@ section{padding:clamp(56px,8vw,96px) 0}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+/* Roomier header: four items, more air */
+.nav{gap:40px}
+@media (min-width:821px){.head .more[href="/music"]{display:none}}

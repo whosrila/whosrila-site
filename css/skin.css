@@ -165,3 +165,4 @@ body .lead,body .copybox{background:linear-gradient(160deg,#1B1713,#141110)!impo
 body .copybox pre{color:var(--v2-ink2)!important}
 body a.pri,body a.pri ~ a{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
 body a.pri{background:var(--v2-grad)!important;color:var(--v2-bg)!important;border-color:transparent!important}
+header.top .nav{gap:40px}
