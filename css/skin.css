@@ -108,3 +108,47 @@ body .lyrics,body .lyrics-body p,body .bio-text,body .bio-panel p{color:var(--v2
 body .story-cap,body .soon-sub{color:var(--v2-muted)!important}
 body .lyrics-more{color:var(--v2-ink)!important;border:1px solid var(--v2-line2)!important;border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;background:transparent!important}
 body .lyrics-more:hover{border-color:var(--v2-gold)!important;color:var(--v2-gold-hi)!important}
+
+/* Shop: one clear gold button, the pay-what-you-want option under it */
+body .card-actions{flex-direction:column!important;gap:8px!important}
+body .card-actions > .card-btn,body .card-actions > .card-btn2{flex:none!important;width:100%}
+body .card-btn,body .card-btn2{display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px!important;margin-top:0!important;
+  font:600 15px Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;border-radius:999px!important;transform:none!important}
+body .card-btn{background:var(--v2-grad)!important;color:var(--v2-bg)!important;border:0!important}
+body .card-btn:hover{filter:brightness(1.07)}
+body .card-btn small{display:none!important}
+body .card-btn2{background:transparent!important;color:var(--v2-ink)!important;border:1px solid var(--v2-line2)!important}
+body .card-btn2:hover{border-color:var(--v2-gold)!important;background:transparent!important;color:var(--v2-gold-hi)!important}
+body .card-btn2 small{display:inline!important;margin:0!important;font:500 13px Inter,system-ui,sans-serif!important;color:var(--v2-muted)!important;letter-spacing:0!important}
+body .card-btn2 small::before{content:"· "}
+body .card-btn.soon{background:transparent!important;color:var(--v2-muted)!important;border:1px solid var(--v2-line)!important}
+
+/* Music page on desktop: use the width instead of a phone-sized column */
+@media (min-width:1000px){
+  body .lt{max-width:1240px!important;padding:0 max(24px,4vw)!important}
+  body .lt-hero{max-width:420px!important}
+  body .rels{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:22px!important;row-gap:26px!important}
+  body .rels.has-open{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important;row-gap:26px!important}
+  body .rels.has-open .rel-card{grid-column:auto!important;grid-row:auto!important}
+  body .rels.has-open .rel-card:not(.is-open){display:none}
+  body .rels.has-open .rel-menu{grid-column:2 / span 3!important;grid-row:1!important;align-self:start}
+  body .rel-title{font-size:22px!important}
+}
+body .rel-sub{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+
+/* Header: logo left, menu centred, button right */
+@media (min-width:821px){
+  header.top .v2w{display:grid!important;grid-template-columns:1fr auto 1fr}
+  header.top .nav{flex:none;justify-content:center}
+  header.top .join{justify-self:end}
+}
+body .card-actions > .card-btn,body .card-actions > .card-btn2{flex-direction:row!important;white-space:nowrap;line-height:1.2!important}
+/* Music page buy pills: gold for the main one, dark for the rest */
+body .pill{border-radius:999px!important}
+body .pill--primary{background:var(--v2-grad)!important;color:var(--v2-bg)!important;border-color:transparent!important;box-shadow:none!important}
+body .pill--primary .pill-sub{color:rgba(10,9,7,.7)!important}
+body .pill:not(.pill--primary){background:linear-gradient(160deg,#1B1713,#141110)!important;color:var(--v2-ink)!important;border:1px solid var(--v2-line2)!important;box-shadow:none!important}
+body .pill:not(.pill--primary) .pill-sub{color:var(--v2-muted)!important}
+body .pill-sub{text-transform:none!important;letter-spacing:0!important}
+body .feat{border:1px solid rgba(201,162,74,.35)!important;border-radius:24px!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(201,162,74,.18),rgba(201,162,74,0) 60%),linear-gradient(160deg,#211B14,#141110)!important}
