@@ -3,46 +3,7 @@
  * song pages. Requires the .lb styles in css/site.css. */
 // ---- Video lightbox: play front-and-centre instead of inline ----
 (function(){
-  /* Captions off. The IFrame API is the only thing that can do this; it is
-     fetched once, on the first play, so nothing loads for visitors who never
-     press play. Any existing onYouTubeIframeAPIReady is chained rather than
-     overwritten, in case a page defines its own. */
-  var apiReady = false, apiAsked = false, waiting = [];
-  function loadApi(){
-    if(apiAsked) return;
-    apiAsked = true;
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function(){
-      if(typeof prev === 'function'){ try{ prev(); }catch(e){} }
-      apiReady = true;
-      waiting.splice(0).forEach(function(fn){ fn(); });
-    };
-    var t = document.createElement('script');
-    t.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(t);
-  }
-  function killCaptions(p){
-    ['captions','cc'].forEach(function(m){ try{ p.unloadModule(m); }catch(e){} });
-  }
-  function suppressCaptions(iframe){
-    function attach(){
-      if(!iframe.isConnected || typeof YT === 'undefined' || !YT.Player) return;
-      try{
-        new YT.Player(iframe, { events:{
-          onReady: function(e){ killCaptions(e.target); try{ e.target.playVideo(); e.target.unMute(); e.target.setVolume(100); }catch(x){} },
-          // the caption track can attach just after ready, so clear it again
-          onStateChange: function(e){ if(e.data === YT.PlayerState.PLAYING){ killCaptions(e.target); try{ e.target.unMute(); }catch(x){} } }
-        }});
-      }catch(e){}
-    }
-    apiReady ? attach() : (waiting.push(attach), loadApi());
-  }
-
   var lb, panel, lastTrigger, scrollLock = 0;
-  /* Phones block autoplay with sound inside an embed, so the video used to
-     sit paused. There it starts muted (always allowed) and is unmuted as
-     soon as the player answers; YouTube's own unmute button is the fallback. */
-  var touch = window.matchMedia('(pointer:coarse)').matches;
 
   /* ratio is width/height. The panel matches the video's own shape so the
      frame is filled edge to edge — a 4:3 video in a 16:9 panel sits between
@@ -73,6 +34,7 @@
   function close(){
     if(!lb) return;
     var el = lb; lb = null;
+    if(el._ctl) try{ el._ctl.destroy(); }catch(e){}
     el.classList.remove('open');
     document.documentElement.style.overflow = '';
     document.documentElement.style.paddingRight = '';
@@ -83,7 +45,7 @@
 
   function onKey(e){ if(e.key === 'Escape') close(); }
 
-  function open(id, ratio, label, fromRect){
+  function open(id, ratio, label, fromRect, poster){
     lastTrigger = document.activeElement;
 
     var node = document.createElement('div');
@@ -99,19 +61,9 @@
     panel.style.width = size.w + 'px';
     panel.style.height = size.h + 'px';
 
-    var f = document.createElement('iframe');
-    // enablejsapi so the captions module can be unloaded once the player is
-    // ready. No URL parameter can force captions off — cc_load_policy=0 is a
-    // no-op, and viewers with captions enabled on their account get them on
-    // every embed unless the module is actually unloaded.
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&mute=' + (touch ? 1 : 0) + '&rel=0&playsinline=1&enablejsapi=1&origin=' +
-      encodeURIComponent(location.origin);
-    f.title = label || 'WHOSRILA video';
-    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
-    f.allowFullscreen = true;
-    panel.appendChild(f);
-    suppressCaptions(f);
+    // shared player: poster until it plays, starts muted on phones, captions off
+    var ctl = window.WRYT ? WRYT.mount(panel, id, { poster: poster, controls: true }) : null;
+    lb._ctl = ctl;
 
     var btn = document.createElement('button');
     btn.className = 'lb-close';
@@ -161,7 +113,10 @@
       var vertical = !!card.closest('.video-grid--vertical') || card.classList.contains('vid-card--v');
       var ratio = vertical ? 9/16 : (parseRatio(card.dataset.ratio) || 16/9);
       var titleEl = card.querySelector('.vid-title');
-      open(id, ratio, titleEl ? titleEl.textContent.trim() : '', btn.getBoundingClientRect());
+      var im = btn.querySelector('img');
+      var poster = 'https://i.ytimg.com/vi/' + id + '/' + (vertical ? 'hqdefault' : 'maxresdefault') + '.jpg';
+      if(im && im.currentSrc && im.currentSrc.indexOf('ytimg') === -1) poster = im.currentSrc;
+      open(id, ratio, titleEl ? titleEl.textContent.trim() : '', btn.getBoundingClientRect(), poster);
     });
   });
 })();

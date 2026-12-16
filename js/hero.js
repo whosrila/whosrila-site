@@ -7,52 +7,33 @@
   var box = document.querySelector('.hero-media');
   if(!box) return;
   var id = box.getAttribute('data-yt'), frame = null, timer = null, muted = true;
+  if(!window.WRYT) return;
   var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var phone = function(){ return window.matchMedia('(max-width:820px)').matches; };
   var hint = box.querySelector('.hm-hint');
-  var touch = window.matchMedia('(pointer:coarse)').matches;
-  function cmd(func, args){
-    if(!frame || !frame.contentWindow) return;
-    try{ frame.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args||[]}), '*'); }catch(e){}
-  }
-  function noCaptions(){
-    [300, 800, 1500, 2500, 4000, 6000].forEach(function(t){
-      setTimeout(function(){
-        if(!frame) return;
-        try{ frame.contentWindow.postMessage(JSON.stringify({event:'listening', id:1}), '*'); }catch(e){}
-        cmd('unloadModule', ['captions']); cmd('unloadModule', ['cc']);
-        if(!muted){ cmd('playVideo'); cmd('unMute'); cmd('setVolume', [100]); }
-      }, t);
-    });
-  }
   function setHint(txt){ if(hint){ var d = hint.querySelector('.hm-d'); if(d) d.textContent = txt; } }
+  var ctl = null;
   function start(withSound){
     if(frame) return;
     muted = !withSound;
-    frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&mute=' + ((muted || touch) ? 1 : 0) + '&controls=' + (phone() ? 1 : 0) + '&loop=1&playlist=' + id +
-      '&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-    frame.title = 'Made You music video';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.setAttribute('tabindex', '-1');
-    box.appendChild(frame);
+    frame = true;
     box.classList.add('playing'); box.parentElement.classList.add('is-playing');
     if(phone()){ box.classList.add('fs'); document.documentElement.style.overflow = 'hidden'; }
     box.classList.toggle('muted', muted);
     setHint(muted ? 'Click for sound' : 'Playing');
-    noCaptions();
+    ctl = WRYT.mount(box, id, { poster:'/images/press-color-1-crop.jpg', controls:false, loop:true, shield:true, muted:muted });
     if(window.wrTrack) try{ window.wrTrack('hero_video_preview', {title:'Made You', sound: !muted}); }catch(e){}
   }
-  function unmute(){ muted = false; cmd('unMute'); cmd('setVolume', [100]); box.classList.remove('muted'); setHint('Playing'); }
+  function unmute(){ muted = false; if(ctl) ctl.unmute(); box.classList.remove('muted'); setHint('Playing'); }
   function stop(){
     clearTimeout(timer);
     if(!frame) return;
     box.classList.remove('playing', 'fs', 'muted'); box.parentElement.classList.remove('is-playing');
     document.documentElement.style.overflow = '';
     setHint('Hover to watch');
-    var f = frame; frame = null;
-    setTimeout(function(){ f.remove(); }, 300);
+    frame = null;
+    var c = ctl; ctl = null;
+    setTimeout(function(){ if(c) c.destroy(); }, 300);
   }
   if(canHover){
     box.addEventListener('mouseenter', function(){ timer = setTimeout(function(){ start(false); }, 250); });
