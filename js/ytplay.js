@@ -12,7 +12,13 @@
      poster lifts after a few seconds so the viewer can tap YouTube's play.
    - Captions are unloaded on every play.
 
-   WRYT.mount(container, videoId, {poster, controls, loop, shield, onPlaying})
+   - With {custom:true} YouTube's own controls are off and a shield sits over
+     the player, so none of YouTube's interface (title, logo, suggestions,
+     pause screen) can appear. The site draws only a time readout and a seek
+     line; tapping the video plays or pauses it, and the poster returns whenever it is paused or
+     ends, which hides YouTube's pause and end screens.
+
+   WRYT.mount(container, videoId, {poster, custom, loop, shield, muted, onPlaying})
    returns {destroy, unmute, player}. */
 (function(){
   var ready = false, asked = false, queue = [];
@@ -48,10 +54,64 @@
     pill.type = 'button'; pill.className = 'wy-sound'; pill.hidden = true;
     pill.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Tap for sound';
     wrap.appendChild(pill);
+    if(o.custom) o.shield = true;
     if(o.shield) wrap.classList.add('wy-shield');
+    var bar = null;
+    if(o.custom){
+      bar = document.createElement('div');
+      bar.className = 'wy-bar';
+      // only the running time and a seek line; tapping the video plays/pauses
+      bar.innerHTML =
+        '<span class="wy-t">0:00</span>' +
+        '<input class="wy-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">' +
+        '<span class="wy-d">0:00</span>';
+      wrap.appendChild(bar);
+      var big = document.createElement('span');
+      big.className = 'wy-big'; big.setAttribute('aria-hidden','true');
+      big.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>';
+      cover.appendChild(big);
+      wrap.classList.add('wy-custom');
+    }
     box.appendChild(wrap);
 
-    var dead = false, player = null, playing = false, wantSound = o.muted !== true;
+    var dead = false, player = null, playing = false, wantSound = o.muted !== true, tick = null, hideT = null, seeking = false;
+    function fmt(t){ t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ':' + ('0' + (t%60)).slice(-2); }
+    function showBar(){
+      if(!bar) return;
+      wrap.classList.add('wy-ui'); clearTimeout(hideT);
+      hideT = setTimeout(function(){ if(playing && !seeking) wrap.classList.remove('wy-ui'); }, 2600);
+    }
+    function sync(){
+      if(!player || !bar || !player.getDuration) return;
+      try{
+        var d = player.getDuration() || 0, t = player.getCurrentTime() || 0;
+        if(!seeking && d) bar.querySelector('.wy-seek').value = Math.round(t / d * 1000);
+        bar.querySelector('.wy-t').textContent = fmt(t);
+        bar.querySelector('.wy-d').textContent = fmt(d);
+        wrap.classList.toggle('wy-muted', player.isMuted());
+      }catch(e){}
+    }
+    function toggle(){
+      if(!player) return;
+      try{
+        var st = player.getPlayerState();
+        if(st === 1 || st === 3) player.pauseVideo();
+        else { if(st === 0) player.seekTo(0, true); player.playVideo(); }
+      }catch(e){}
+      showBar();
+    }
+    if(o.custom){
+      wrap.addEventListener('click', function(e){
+        if(bar.contains(e.target) || e.target === pill) return;
+        e.stopPropagation(); toggle();
+      });
+      wrap.addEventListener('mousemove', showBar);
+      var sk = bar.querySelector('.wy-seek');
+      sk.addEventListener('input', function(){ seeking = true; showBar(); try{ bar.querySelector('.wy-t').textContent = fmt(sk.value / 1000 * player.getDuration()); }catch(x){} });
+      sk.addEventListener('change', function(){ try{ player.seekTo(sk.value / 1000 * player.getDuration(), true); }catch(x){} seeking = false; });
+      sk.addEventListener('click', function(e){ e.stopPropagation(); });
+      tick = setInterval(sync, 250);
+    }
     function unmute(){
       if(!player) return;
       try{ player.unMute(); player.setVolume(100); }catch(e){}
@@ -67,7 +127,7 @@
     api(function(){
       if(dead) return;
       var vars = {
-        autoplay:1, mute:(touch || !wantSound) ? 1 : 0, controls:o.controls ? 1 : 0,
+        autoplay:1, mute:(touch || !wantSound) ? 1 : 0, controls:(o.controls && !o.custom) ? 1 : 0,
         playsinline:1, rel:0, modestbranding:1, iv_load_policy:3, cc_load_policy:0,
         disablekb:o.controls ? 0 : 1, fs:o.controls ? 1 : 0, origin:location.origin
       };
@@ -81,6 +141,11 @@
             if(wantSound) unmute();
           },
           onStateChange:function(e){
+            if(o.custom){
+              var on = e.data === 1 || e.data === 3;
+              wrap.classList.toggle('wy-paused', e.data === 2 || e.data === 0);
+              if(!on) wrap.classList.add('wy-ui'); else showBar();
+            }
             if(e.data === YT.PlayerState.PLAYING){
               noCc(e.target);
               if(!playing){
@@ -99,7 +164,7 @@
       player:function(){ return player; },
       unmute:unmute,
       destroy:function(){
-        dead = true; clearTimeout(giveUp);
+        dead = true; clearTimeout(giveUp); clearInterval(tick); clearTimeout(hideT);
         try{ player && player.destroy(); }catch(e){}
         wrap.remove();
       }
