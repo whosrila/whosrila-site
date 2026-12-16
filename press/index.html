@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Press — WHOSRILA</title>
 <meta name="description" content="WHOSRILA press kit: bio, latest release, press photos, where to listen, and contact for media, bookings and sync.">
 <!-- Open Graph / Twitter share tags -->
@@ -116,8 +116,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
   .pk-facts{grid-template-columns:1fr 1fr}.pk-credits{grid-template-columns:1fr}
   .pk-actions .pk-btn{flex:1 1 100%;justify-content:center}
 }
+.pk-join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding:clamp(28px,4vw,48px)}
+.pk-join h2{font-size:clamp(28px,3.2vw,40px)}
+.pk-join p{color:var(--ink2);margin:12px 0 0}
+.j-form{display:flex;flex-wrap:wrap;gap:10px}
+.j-form input[type=email]{flex:1 1 220px;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid #3A322B;background:#0F0C0A;color:var(--ink);font:inherit}
+.j-form input[type=email]:focus{outline:none;border-color:var(--g)}
+.j-form button{min-height:50px;padding:0 24px;border:0;border-radius:999px!important;background:linear-gradient(180deg,var(--gh),var(--g));color:#0A0907;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.notify-note{display:block;flex-basis:100%;color:var(--ink3);font-size:13px;margin-top:4px}
+.j-done p{margin:0 0 12px;color:var(--ink2)}
+.j-done .eyebrow{color:var(--g);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.prefs{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pref{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#0F0C0A;border:1px solid var(--line);cursor:pointer}
+.pref input{accent-color:var(--g);width:18px;height:18px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.pk-join{grid-template-columns:1fr}}
+@media (max-width:560px){.j-form button{flex:1 1 100%}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=e5735837"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=eafd07d0"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press" aria-current="page">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
@@ -127,7 +143,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
     <div>
       <span class="pk-eyebrow">Press kit</span>
       <h1>WHOSRILA</h1>
-      <p class="lede">Independent. Intentional. Undeniable. Reggae, hip-hop and R&amp;B out of Kingston, Jamaica.</p>
+      <p class="lede">Artist, songwriter, producer and director. Reggae, hip-hop and R&amp;B out of Kingston, Jamaica.</p>
       <ul class="pk-chips"><li>Kingston, Jamaica</li><li>Artist, songwriter, director</li><li>Independent</li><li>Featured on <b>New Reggae 2026: Fresh Export</b></li></ul>
       <div class="pk-actions">
         <a class="pk-btn gold" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">Contact for press</a>
@@ -144,14 +160,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
         <div class="pk-seg" role="tablist" aria-label="Bio length"><button class="bio-tab active" type="button" data-panel="short" role="tab" aria-selected="true">Short</button><button class="bio-tab" type="button" data-panel="long" role="tab" aria-selected="false">Full</button></div>
       </div>
       <div class="bio-panel active" id="bio-short">
-        <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director, and self-producing force. Born in Kingston, Jamaica, his sound moves freely between reggae, hip-hop, and R&amp;B &mdash; rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut. Featured on Spotify&rsquo;s New Reggae 2026: Fresh Export.</p>
+        <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. Born in Kingston, Jamaica, his sound moves freely between reggae, hip-hop, and R&amp;B &mdash; rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut. Featured on Spotify&rsquo;s New Reggae 2026: Fresh Export.</p>
       </div>
       <div class="bio-panel" id="bio-long">
-        <p>WHOSRILA is a Kingston-born, independent reggae crossover artist, songwriter, creative director, and self-producing force &mdash; an artist operating entirely on his own terms. His sound moves freely between reggae, hip-hop, and R&amp;B: music rooted in Jamaican culture, but refusing to be contained by it.</p>
+        <p>WHOSRILA is a Kingston-born, independent reggae crossover artist, songwriter, creative director and producer &mdash; an artist operating entirely on his own terms. His sound moves freely between reggae, hip-hop, and R&amp;B: music rooted in Jamaican culture, but refusing to be contained by it.</p>
         <p>Growing up in Kingston, WHOSRILA developed a creative voice bigger than any single genre. He came up as a visual artist first &mdash; a video director who understood that music and image are the same conversation. That background shapes everything he makes. Where most artists hand off creative control, WHOSRILA holds it: concept, production, direction &mdash; every record is a complete statement.</p>
         <p>That intentionality has built an organic, growing audience. Placements on curated Spotify playlists including <a href="https://open.spotify.com/playlist/0azXBFWMtLzJnyhkh8OQWC" target="_blank" rel="noopener">New Reggae 2026: Fresh Export</a> have put his music in front of listeners actively searching for the genre&rsquo;s next wave.</p>
         <p>&ldquo;Made You&rdquo;, released August&nbsp;13,&nbsp;2026, is his most ambitious single to date. Directed by Jesse James, with photography by Lumi Pulkkinen and production support from M1 Productions and The Innr City, &ldquo;Made You&rdquo; is the fullest expression of the WHOSRILA creative vision: visually driven, sonically uncompromising, and built to move across formats, playlists, and markets.</p>
-        <p class="bio-sign">Independent. Intentional. Undeniable.</p>
       </div>
     </div>
   </section>
@@ -197,6 +212,32 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,syst
         <div><span class="pk-eyebrow">Playlist feature</span><h3>New Reggae 2026: Fresh Export</h3><p>Spotify&rsquo;s curated playlist for the next wave of reggae.</p></div>
         <a class="pk-btn line" href="https://open.spotify.com/playlist/0azXBFWMtLzJnyhkh8OQWC" target="_blank" rel="noopener">Open on Spotify <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
+    </div>
+  </section>
+
+  <section class="pk-sec" id="join">
+    <div class="pk-card pk-join">
+      <div><span class="pk-eyebrow">Mailing list</span><h2>Get it first. Have a say.</h2><p>Unreleased music and videos before anyone else. Hit reply on anything I send and it comes straight to me.</p></div>
+      <div><form class="j-form" id="notifyForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="71705d41-553f-47fe-a068-61822ae89277">
+        <input type="hidden" name="subject" value="New fan signup — WHOSRILA (notify)">
+        <p class="sr"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr" for="notifyEmail">Email address</label>
+        <input id="notifyEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-gold" type="submit">Notify me</button>
+        <span class="notify-note">No spam. Unsubscribe any time.</span>
+      </form>
+      <div class="j-done" id="notifyDone" hidden>
+        <p class="eyebrow">You’re in</p>
+        <p>Saved. Now tell me what you actually want. Everything is on by default.</p>
+        <fieldset class="prefs" id="notifyPrefs">
+          <legend class="sr">Send me</legend>
+          <label class="pref"><input type="checkbox" name="pref" value="music" checked><span>Music: early listens before release</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="video" checked><span>Video: behind the scenes</span></label>
+          <label class="pref"><input type="checkbox" name="pref" value="shows" checked><span>Shows: when I’m playing near you</span></label>
+        </fieldset>
+        <span class="notify-note" id="prefsNote">All three on. Untick anything you’d rather not get.</span>
+      </div></div>
     </div>
   </section>
 
@@ -287,7 +328,8 @@ document.querySelectorAll('.bio-tab').forEach(function(tab){
 <script defer src="/js/track.js?v=72ef4859"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Music</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a></nav>
+<nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
+<script defer src="/js/mailinglist.js?v=b7031979"></script>
 <script defer src="/js/reveal.js?v=a259c527"></script>
 </body>
 </html>
