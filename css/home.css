@@ -215,3 +215,11 @@
 .vid-thumb img{transform:scale(1.06)}
 .vid-thumb:hover img{transform:scale(1.09)}
 .vid-thumb{isolation:isolate}
+/* r10: hero uses the shared player */
+.hero-media .wy{background:transparent}
+.hero-media .wy-cover{background-color:#000}
+.hero-media .wy-blocked iframe{pointer-events:auto}
+.hero-media.fs .wy{top:50%;bottom:auto;height:calc(100vw * .75);transform:translateY(-50%)}
+.hero-media.fs .wy iframe{top:0!important;left:0!important;height:100%!important;width:100%!important;transform:none!important}
+.hero-media.fs .wy{overflow:visible}
+.hero-media.fs .wy-sound{bottom:auto;top:calc(100% + 18px)}

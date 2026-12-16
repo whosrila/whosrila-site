@@ -248,19 +248,28 @@
 .feat-actions .buy-alt{margin-left:28px}
 @media (max-width:1000px){.shop-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:720px){.shop-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.card-name{font-size:15px!important}.buy-main{min-height:42px;font-size:14px}.feat-actions{align-items:stretch;width:100%}.feat-actions .buy-main{min-width:0}.feat-actions .buy-alt{margin-left:0}}
-/* r9: bundle is a compact row at the bottom */
-.bundle-sec .feat{grid-template-columns:180px minmax(0,1fr);border-radius:22px;overflow:hidden}
-.bundle-sec .feat-img{min-height:0;aspect-ratio:1}
-.bundle-sec .feat-body{padding:22px 26px}
-.bundle-sec .feat h2{font-size:20px!important;line-height:1.2;margin:4px 0 6px;letter-spacing:-.02em}
-.bundle-sec .feat p{font-size:14px;margin:0 0 12px;max-width:60ch}
-.bundle-sec .feat-price{font-size:18px;margin-bottom:10px}
-.bundle-sec .feat-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.bundle-sec .feat-actions .buy-main{min-width:0;min-height:44px;font-size:14px;padding:0 20px}
-.bundle-sec .feat-actions .buy-alt{margin-left:0}
-@media (max-width:700px){.bundle-sec .feat{grid-template-columns:96px minmax(0,1fr)}.bundle-sec .feat-img{aspect-ratio:auto}.bundle-sec .feat-body{padding:16px}.bundle-sec .feat p{display:none}.bundle-sec .feat-actions{flex-direction:column;align-items:stretch}}
+/* r10: bundle card with the eight covers */
+.bundle-sec .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;align-items:center}
+.feat-mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:18px;background:rgba(0,0,0,.25)}
+.feat-mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.bundle-sec .feat-body{padding:26px 30px;text-align:left}
+.bundle-sec .feat-tag{color:var(--gold,#C9A24A)!important;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.bundle-sec .feat h2{font-size:24px!important;line-height:1.15;margin:6px 0 8px;letter-spacing:-.025em}
+.bundle-sec .feat p{font-size:14px;line-height:1.55;margin:0 0 14px;color:rgba(244,236,221,.7)}
+.bundle-sec .feat-price{font-size:22px;margin-bottom:14px}
+.bundle-sec .feat-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%}
+.bundle-sec .feat-actions .buy-main{min-width:0;min-height:50px;font-size:15px;padding:0 22px;width:100%;box-sizing:border-box}
+.bundle-sec .feat-actions .buy-alt{margin:0;text-align:center;font-size:13.5px}
+@media (max-width:760px){
+  .bundle-sec .feat{grid-template-columns:1fr}
+  .feat-mosaic{padding:14px;gap:5px}
+  .feat-mosaic img{border-radius:8px}
+  .bundle-sec .feat-body{padding:20px 20px 24px}
+  .bundle-sec .feat h2{font-size:22px!important}
+  .bundle-sec .feat p{display:block;font-size:14px}
+}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=a9e0adc5"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=c1456caa"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
@@ -348,6 +357,7 @@ var WR_SHOP = [
     sub: 'Eight singles',
     price: 14.99, was: 23.92,
     img: '/images/artist-landscape-1.jpg',
+    covers: ['madeyou','forme','fullymeech','kng','bluenotes','protection','gratitude','topform'],
     blurb: 'Eight singles in one download — Made You, For Me, Fully Meech (Acoustic), ' +
            'Kingston, Blue Notes, Protection, Gratitude and Top Form. ' +
            '320kbps MP3s with artwork, plus the licence.',
@@ -419,7 +429,7 @@ var WR_SECTIONS = [
     f.className = 'feat reveal';
     f.setAttribute('data-song', featured.name);
     f.innerHTML =
-      '<div class="feat-img"><img src="' + esc(featured.img) + '" alt="' + esc(featured.name) + '"></div>' +
+      (featured.covers ? '<div class="feat-mosaic" role="img" aria-label="Covers of the eight singles">' + featured.covers.map(function(c){ return '<img src="/images/art-' + c + '.jpg" alt="" loading="lazy">'; }).join('') + '</div>' : '<div class="feat-img"><img src="' + esc(featured.img) + '" alt="' + esc(featured.name) + '"></div>') +
       '<div class="feat-body">' +
         '<span class="feat-tag">' + esc(featured.sub || 'Best value') + '</span>' +
         '<h2>' + esc(featured.name) + '</h2>' +

@@ -227,6 +227,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
 .wt-stage:hover>img{transform:scale(1.09)}
 .wt-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%);pointer-events:none;transition:opacity .4s}
 .wt-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.wt-stage .wy{z-index:3}
 .wt-stage.on::after,.wt-stage.on .wt-cap,.wt-stage.on .wt-big{opacity:0;pointer-events:none}
 .wt-big{all:unset;border-radius:50%!important;position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(243,238,230,.92);color:#0A0907;display:grid;place-items:center;z-index:2;cursor:pointer;transition:transform .3s,background .3s,opacity .4s}
 .wt-big svg{width:34px;height:34px;margin-left:4px}
@@ -273,7 +274,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
 }
 @media (prefers-reduced-motion:reduce){.wt-eq i{animation:none;height:12px}.wt-list{animation:none}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=a9e0adc5"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=c1456caa"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch" aria-current="page">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
@@ -290,7 +291,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
 (function(){
   var stage=document.getElementById('stage'),img=document.getElementById('stageImg'),
       T=document.getElementById('stageT'),S=document.getElementById('stageS'),K=document.getElementById('stageK'),
-      big=document.getElementById('stagePlay'),cur=stage.getAttribute('data-yt'),frame=null,touch=matchMedia('(pointer:coarse)').matches;
+      big=document.getElementById('stagePlay'),cur=stage.getAttribute('data-yt'),frame=null;
   function mark(){
     document.querySelectorAll('.wt-row').forEach(function(r){
       var on=r.getAttribute('data-yt')===cur;r.classList.toggle('cur',on);r.classList.toggle('playing',on&&!!frame);
@@ -299,22 +300,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
   }
   function play(){
     if(frame) return;
-    frame=document.createElement('iframe');
-    frame.src='https://www.youtube-nocookie.com/embed/'+cur+'?autoplay=1&mute='+(touch?1:0)+'&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    frame.title=T.textContent+' video';
-    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
-    stage.appendChild(frame);stage.classList.add('on');mark();
-    var f=frame;[300,800,1500,2500,4000,6000].forEach(function(t){setTimeout(function(){
-      if(frame!==f) return;
-      try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');
-        ['captions','cc'].forEach(function(m){f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unloadModule',args:[m]}),'*');});
-        ['playVideo','unMute'].forEach(function(c){f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*');});}catch(e){}
-    },t);});
+    frame=WRYT.mount(stage,cur,{poster:img.currentSrc||img.src,controls:true});
+    stage.classList.add('on');mark();
     if(window.wrTrack) try{window.wrTrack('video_play',{title:T.textContent,id:cur});}catch(e){}
   }
   function load(id,title,sub,d,autoplay,vert){
     stage.classList.toggle('vert',!!vert);
-    if(frame){frame.remove();frame=null;stage.classList.remove('on');}
+    if(frame){frame.destroy();frame=null;stage.classList.remove('on');}
     cur=id;stage.setAttribute('data-yt',id);
     img.onerror=function(){img.onerror=null;img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';};
     img.style.objectPosition='';img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
@@ -350,6 +342,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
 <script defer src="/js/consent.js?v=0e636252"></script>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
+<script defer src="/js/ytplay.js?v=8ec411ae"></script>
 <script defer src="/js/reveal.js?v=b87ccae2"></script>
 </body>
 </html>
