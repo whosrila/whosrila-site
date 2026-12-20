@@ -43,11 +43,16 @@ function fillSong(k){
     (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pid?addBtn(s,'Add to cart','pill')+pwBtn(s,'pill'):(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:'')):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
     (s.yt?(v?`<a class="pill" href="/watch?v=${s.yt}">Watch video</a>`:`<a class="pill" href="https://www.youtube.com/watch?v=${s.yt}" ${ext}>Watch video</a>`):'')+
     `<a class="pill" href="/epk/${k}/">Press kit</a>`;
+  sVidStop();const vh=s.yt?`<div class="vbox" data-svid="${s.yt}" style="aspect-ratio:${(v?v.r:'16:9').replace(':','/')}"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="${esc(s.t)} video"><span class="vplay">\u25b6</span></div><div class="vcap"><span><b>${esc(v?v.s:'Video')}</b>${v?' \u00b7 '+v.d:''}</span><a href="/epk/${k}/">Press kit \u2192</a></div>`:`<div class="vcap"><a href="/epk/${k}/">Press kit \u2192</a></div>`;
+  $('#sVid').innerHTML=vh;$('#sVidM').innerHTML=vh;
   $('#plat').innerHTML=s.plats.map(([n,u])=>`<a href="${esc(u)}" ${ext}>${esc(n)}<span>Play \u2192</span></a>`).join('');
   $('#sLyr').innerHTML=s.lyr.length?'<h3>Lyrics</h3>'+s.lyr.map(p=>`<p>${esc(p)}</p>`).join(''):'';
   $('#p-song .scroll').scrollTop=0;cartSync();
   return true;
 }
+let sv=null;function sVidStop(){if(sv){sv.destroy();sv=null}$$('.vbox.on').forEach(x=>x.classList.remove('on'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-svid]');if(!b||b.classList.contains('on')||!window.WRYT)return;
+  sVidStop();aud.pause();b.classList.add('on');sv=WRYT.mount(b,b.dataset.svid,{poster:b.querySelector('img').src,custom:true})});
 function fillEpk(k){
   const s=S(k);if(!s)return false;
   $('#p-epk').dataset.song=s.t;
@@ -251,6 +256,7 @@ function go(first){
   document.title=h==='song'?S(arg).t+' \u2014 '+SITE:h==='epk'?S(arg).t+' press kit \u2014 '+SITE:TITLES[h];
   const key=h+(arg||'')+(h==='watch'?location.search:'');if(key===curFull)return;curFull=key;
   if(cur==='watch'&&h!=='watch')stopVideo();
+  if(cur==='song')sVidStop();
   if(h==='watch')enterWatch();
   if(h===cur){const pg=$('#p-'+h);if(G&&!first)G.fromTo(parts(pg),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.4,stagger:.03,ease:'power3.out',clearProps:'transform,opacity,visibility'});return}
   const from=cur,old=from&&$('#p-'+from),pg=$('#p-'+h);
