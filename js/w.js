@@ -22,7 +22,7 @@ const cell=([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
 const buyOf=s=>s.buy||s.itunes;
 const priceOf=s=>s.buy?'$2.99':'iTunes';
 const addBtn=(s,label,cls)=>`<button class="${cls}" type="button" data-cart-add data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}" data-label="${esc(label)}">${esc(label)}</button>`;
-const pwBtn=(s,cls)=>`<button class="${cls} pw" type="button" data-cart-add data-pwyw="1" data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}">Pay what you want<i class="pwm"> \u00b7 min $2.99</i></button>`;
+const pwBtn=(s,cls)=>`<button class="${cls} pw" type="button" data-cart-add data-pwyw="1" data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}">Pay what you want<i class="pwm"><span class="dot"> \u00b7 </span>min $2.99</i></button>`;
 // the price button; hovering it shows a second one to pay what you want
 const buySet=(s,label,cls)=>`<span class="buyset">${addBtn(s,label,cls)}${pwBtn(s,'pill sm')}</span>`;
 const cartSync=()=>{window.WRCart&&window.WRCart.render()};
@@ -83,7 +83,7 @@ $('#mPlay').addEventListener('click',()=>play(selK));
 /* ---------- shop ---------- */
 const forSale=songs.filter(s=>s.buy);
 $('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
-$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}" class="cv" data-prev="${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}" class="cv" data-prev="${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'$2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
 
 /* ---------- press kits ---------- */
 $('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');
@@ -100,7 +100,7 @@ function shape(r){
   const m=String(r||'16:9').split(':'),q=(+m[0]/+m[1])||16/9;
   wf.style.aspectRatio=m[0]+'/'+m[1];
   // as big as fits: full column width, unless the height would push the caption off screen
-  wf.style.width=mob()?`min(100%, calc(${q<1?'50vh':'46vh'} * ${q.toFixed(4)}))`:`min(100%, calc((100vh - var(--hb) - var(--fb) - 240px) * ${q.toFixed(4)}))`;
+  wf.style.width=mob()?`min(100%, calc(${q<1?'50vh':'46vh'} * ${q.toFixed(4)}))`:`min(100%, calc((100vh - var(--hb) - var(--fb) - 170px) * ${q.toFixed(4)}))`;
 }
 function stopVideo(){
   clearTimeout(autoT);

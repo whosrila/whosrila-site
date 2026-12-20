@@ -429,3 +429,13 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
  #p-press .col::before{background-position:center 40%}
 }
 @media(max-width:760px){#p-watch .chips,#p-watch .player,#p-watch .wcap,#p-watch .vlist{flex:none}#p-watch .player{max-width:100%}}
+
+/* desktop watch bigger, no count */
+.wcount{display:none!important}
+@media(min-width:761px){#p-watch{grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:36px}#p-watch .whead .title{font-size:40px}}
+/* home: more music */
+.hero .more{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+.hero .more:hover{color:#000;background:var(--y)}
+/* shop pay-what-you-want popover stays inside the card */
+@media(hover:hover){.item .row{position:relative}.item .buyset{position:static}.item .buyset .pw{left:0;right:0;bottom:calc(100% + 6px);white-space:normal;text-align:center;justify-content:center}.item .buyset::after{left:auto;width:100%;right:0}}
+@media(hover:hover){.item .buyset .pw{flex-direction:column;line-height:1.15;padding:6px 10px;border-radius:14px}.item .pw .pwm{display:block;font-size:10px;font-weight:500}.item .pw .dot{display:none}}
