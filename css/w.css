@@ -477,3 +477,11 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
  #p-press .col{gap:10px}
  #p-press .ptext .lede{margin-top:2px}
 }
+
+/* artwork stays still; real play button on covers */
+.song:hover img,.item:hover img,.vgrid a:hover img,.kits a:hover img{transform:none!important}
+.cv::after{content:none!important}
+.cvp{position:absolute;right:8px;bottom:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--y);color:#000;font-size:11px;display:grid;place-items:center;padding:0 0 0 2px;border:1.5px solid #000;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.cvp:hover{transform:scale(1.12)}.cvp:active{transform:scale(.92)}
+.song .cvp{width:20px;height:20px;font-size:8px;right:-4px;bottom:-4px;border-width:1px}
+.hero .cvp{width:48px;height:48px;font-size:16px;right:14px;bottom:14px}

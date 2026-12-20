@@ -71,7 +71,7 @@ function fillEpk(k){
 /* ---------- music list ---------- */
 let selK='madeyou';
 function drawRows(){
-  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><span class="cv" data-prev="${s.k}"><img src="${s.img}" alt="" loading="lazy"></span><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?buySet(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
+  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><span class="cv" data-prev="${s.k}"><img src="${s.img}" alt="" loading="lazy"><button class="cvp" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button></span><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?buySet(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
 }
 drawRows();cartSync();
 $('#mRows').addEventListener('click',e=>{
@@ -88,7 +88,7 @@ $('#mPlay').addEventListener('click',()=>play(selK));
 /* ---------- shop ---------- */
 const forSale=songs.filter(s=>s.buy);
 $('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
-$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}" class="cv" data-prev="${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'$2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}" class="cv" data-prev="${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"><button class="cvp" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'$2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
 
 /* ---------- press kits ---------- */
 $('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');

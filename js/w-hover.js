@@ -6,7 +6,7 @@
   var G=window.gsap;
   if(!G||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MAG='.pill,.bar nav a,.bar .slot,.bar .home,.legal nav a,.mini .own,.mini .pp,.hero form button,.mail button';
-  var TILT='.hero>a,#p-music .pic,#p-song .feat .pic,#p-epk .feat .pic,.kits a,.item>a,.tee img,#p-press>.pic,.photos a,.stack';
+  var TILT='.no-tilt';
   var mag=null,tilt=null;
   function release(el,isTilt){
     if(!el)return;
