@@ -439,3 +439,18 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
 /* shop pay-what-you-want popover stays inside the card */
 @media(hover:hover){.item .row{position:relative}.item .buyset{position:static}.item .buyset .pw{left:0;right:0;bottom:calc(100% + 6px);white-space:normal;text-align:center;justify-content:center}.item .buyset::after{left:auto;width:100%;right:0}}
 @media(hover:hover){.item .buyset .pw{flex-direction:column;line-height:1.15;padding:6px 10px;border-radius:14px}.item .pw .pwm{display:block;font-size:10px;font-weight:500}.item .pw .dot{display:none}}
+/* pay-what-you-want bubble: small, caps, grows out of the price button */
+@media(hover:hover){
+ .buyset,.item .row .buyset{position:relative!important}
+ .buyset .pw,.item .buyset .pw{left:auto!important;right:0!important;bottom:calc(100% + 8px)!important;top:auto!important;width:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center;gap:1px;white-space:nowrap!important;
+  min-height:0!important;padding:6px 11px!important;border-radius:12px!important;border:1.5px solid #000!important;
+  background:var(--y)!important;color:#000!important;font:800 10px/1.1 Inter,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;
+  opacity:0;transform-origin:85% 100%;transform:translateY(10px) scale(.25);transition:opacity .14s,transform .28s cubic-bezier(.34,1.56,.64,1)}
+ .buyset .pw::after{content:"";position:absolute;right:22px;bottom:-6px;width:9px;height:9px;background:var(--y);border-right:1.5px solid #000;border-bottom:1.5px solid #000;transform:rotate(45deg)}
+ .buyset .pw .pwm{display:block!important;font-size:9px;font-weight:600;letter-spacing:.04em}
+ .buyset .pw .dot{display:none}
+ .buyset:hover .pw,.buyset:focus-within .pw{opacity:1;transform:none}
+ .buyset .pw:hover{background:#000!important;color:var(--y)!important}
+ .buyset .pw:hover::after{background:#000}
+}
