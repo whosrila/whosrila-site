@@ -11,10 +11,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bar{position:fixed;inset:0 0 auto;height:var(--hb);z-index:30;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px;border-bottom:1px solid #000}
 .bar nav{display:flex;gap:28px;font-weight:600;font-size:14px;letter-spacing:.02em}
-.bar nav:last-child{justify-content:flex-end}
+.bar nav:first-child{justify-content:flex-end}
+.bar nav:last-child{justify-content:flex-start}
 .bar a{padding:4px 0;border-bottom:2px solid transparent}
 .bar a:hover{border-color:#000}
-.bar .home{font-weight:600;font-size:14px;letter-spacing:.02em}
+.bar .home{width:46px;height:46px;margin:0 36px;padding:0;border-radius:50%;border:1.5px solid #000;display:grid;place-items:center;font-size:8px;font-weight:800;letter-spacing:.08em;transition:background .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.bar .home:hover{background:var(--y);transform:scale(1.08)}
+html.cur input,html.cur textarea{cursor:text!important}
 @media(max-width:760px){.bar{display:none}}
 main{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 transparent;padding:48px max(24px,3vw) 64px}
 main>.wrap{max-width:720px;margin:0 auto}
@@ -67,12 +70,10 @@ button:not(.pill),.btn{border:1.5px solid #000;background:#000;color:#fff;border
 }
 /* 3D logo cursor (desktop), same as the main site */
 #logo{position:fixed;z-index:100;left:0;top:0;width:40px;aspect-ratio:786/800;pointer-events:none;opacity:0;--glow:rgba(255,190,40,.8)}
-#logo canvas{position:absolute;left:-25%;top:-25%;width:150%!important;height:150%!important;pointer-events:none;filter:drop-shadow(0 0 4px var(--glow))}
+#logo canvas{position:absolute;left:-25%;top:-25%;width:150%!important;height:150%!important;pointer-events:none;filter:drop-shadow(0 0 calc(2px*var(--gb,1)) rgba(255,210,90,.95)) drop-shadow(0 0 calc(7px*var(--gb,1)) rgba(255,185,40,.75)) drop-shadow(0 0 calc(16px*var(--gb,1)) rgba(255,170,20,.5))}
 #logo .fb{width:100%}
 #logo.gl .fb{visibility:hidden}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
 html.cur #logo{opacity:1}
 html.cur,html.cur *{cursor:none!important}
-#dot{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#000;z-index:101;pointer-events:none;display:none}
-html.cur #dot{display:block}
-.ripple{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid #FFB81E;box-shadow:0 0 18px rgba(255,184,30,.6),inset 0 0 12px rgba(255,184,30,.4);pointer-events:none;z-index:99;will-change:transform,opacity}
+html.cur .ripple{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid #FFB81E;box-shadow:0 0 18px rgba(255,184,30,.6),inset 0 0 12px rgba(255,184,30,.4);pointer-events:none;z-index:99;will-change:transform,opacity}
