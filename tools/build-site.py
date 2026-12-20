@@ -83,6 +83,7 @@ def page(route, facts, body):
 <script src="/js/w-data.js?v={v['js/w-data.js']}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/js/ytplay.js?v={v['js/ytplay.js']}"></script>
+<script src="/js/w-cart.js?v={ver('js/w-cart.js')}"></script>
 <script src="/js/w.js?v={v['js/w.js']}"></script>
 <script src="/js/w-click.js?v={ver('js/w-click.js')}"></script>
 <script src="/js/w-hover.js?v={ver('js/w-hover.js')}"></script>

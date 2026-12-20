@@ -92,7 +92,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · INNR CITY MG"
 ]
-]
+],
+"pid": "WHOSRILA - Made You"
 },
 {
 "k": "angelsonsofa",
@@ -176,7 +177,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · Justice Case (ASCAP)"
 ]
-]
+],
+"pid": "WHOSRILA - Angels On A Sofa"
 },
 {
 "k": "energy",
@@ -362,7 +364,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING"
 ]
-]
+],
+"pid": "WHOSRILA - Top Form"
 },
 {
 "k": "outtaline",
@@ -427,7 +430,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING"
 ]
-]
+],
+"pid": "WHOSRILA - Outta' Line"
 },
 {
 "k": "fullymeech",
@@ -485,7 +489,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · New League Publishing"
 ]
-]
+],
+"pid": "WHOSRILA - Fully Meech (Acoustic)"
 },
 {
 "k": "gratitude",
@@ -559,7 +564,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · Songtrust Blvd"
 ]
-]
+],
+"pid": "WHOSRILA - Gratitude"
 },
 {
 "k": "protection",
@@ -618,7 +624,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING"
 ]
-]
+],
+"pid": "WHOSRILA - Protection"
 },
 {
 "k": "kingston",
@@ -676,7 +683,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · Songs of Kobalt"
 ]
-]
+],
+"pid": "WHOSRILA - Kingston"
 },
 {
 "k": "bluenotes",
@@ -735,7 +743,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING · Songs of Kobalt"
 ]
-]
+],
+"pid": "WHOSRILA - Blue Notes"
 },
 {
 "k": "forme",
@@ -793,7 +802,8 @@ window.WR={
 "Publishing",
 "WHO FA SOUND PUBLISHING"
 ]
-]
+],
+"pid": "WHOSRILA - For Me"
 }
 ],
 "vids": [
@@ -952,6 +962,7 @@ window.WR={
 ],
 "bundle": {
 "buy": "https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00",
-"pwyw": "https://buy.stripe.com/4gMbJ2exUeWK2Cged86Zy0h"
+"pwyw": "https://buy.stripe.com/4gMbJ2exUeWK2Cged86Zy0h",
+"pid": "WHOSRILA - Complete Digital Collection"
 }
 };
