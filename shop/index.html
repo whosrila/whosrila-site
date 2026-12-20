@@ -236,6 +236,8 @@
 .card:hover .card-art img{transform:scale(1.04)}
 .card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 2px!important}
 .card-name{font:600 17px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important}
+.buy-cart{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:999px;border:1.5px solid #C9A24A;background:none;color:#DDB862;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.buy-cart:hover{background:rgba(201,162,74,.12)}
 .card-price{font:600 16px Inter,system-ui,sans-serif!important;color:#DDB862!important}
 .card-sub{color:#A89F94!important;font:13px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:14px}
 .buy-main{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:auto;border-radius:999px;background:linear-gradient(135deg,#DDB862,#C9A24A);color:#0A0907!important;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;transition:filter .15s,transform .15s}
@@ -420,6 +422,13 @@ var WR_SECTIONS = [
       'Pay what you want<small>' + money(item.price) + ' minimum</small></a>';
   }
 
+  /* Add-to-cart, for songs. js/cart.js does the rest; the id must be the
+     exact Stripe product name, which is also the Worker's CATALOG key. */
+  function cartBtn(item){
+    return '<button type="button" class="buy-cart" data-cart-add data-id="' + esc('WHOSRILA - ' + item.name) +
+      '" data-name="' + esc(item.name) + '" data-price="' + item.price + '" data-img="' + esc(item.img) + '">Add to cart</button>';
+  }
+
   var featured = WR_SHOP.filter(function(i){ return i.featured; })[0];
   var rest = WR_SHOP.filter(function(i){ return !i.featured; });
 
@@ -480,6 +489,7 @@ var WR_SECTIONS = [
         (soon
           ? '<span class="buy-main soon">Coming soon</span>'
           : '<a class="buy-main" href="' + esc(item.link) + '" target="_blank" rel="noopener">Buy &middot; ' + money(item.price) + '</a>' +
+            (item.kind === 'music' ? cartBtn(item) : '') +
             (item.pwyw ? '<a class="buy-alt" href="' + esc(item.pwyw) + '" target="_blank" rel="noopener">or pay what you want</a>' : ''));
       grid.appendChild(card);
     });
@@ -563,5 +573,6 @@ var WR_SECTIONS = [
 <footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
 <nav class="tabs" aria-label="App"><a href="/shop" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
 <script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script defer src="/js/cart.js?v=bda471e8"></script>
 </body>
 </html>
