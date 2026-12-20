@@ -15,8 +15,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bar nav:last-child{justify-content:flex-start}
 .bar a{padding:4px 0;border-bottom:2px solid transparent}
 .bar a:hover{border-color:#000}
-.bar .home{width:46px;height:46px;margin:0 36px;padding:0;border-radius:50%;border:1.5px solid #000;display:grid;place-items:center;font-size:8px;font-weight:800;letter-spacing:.08em;transition:background .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
-.bar .home:hover{background:var(--y);transform:scale(1.08)}
+.bar .home{width:40px;aspect-ratio:786/800;margin:0 36px;padding:0;border:0!important;display:block;background:#E4E4E4;-webkit-mask:url(/images/logo-3d.svg) center/contain no-repeat;mask:url(/images/logo-3d.svg) center/contain no-repeat;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bar .home:hover{background:var(--y);transform:scale(1.1)}
 html.cur input,html.cur textarea{cursor:text!important}
 @media(max-width:760px){.bar{display:none}}
 main{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 transparent;padding:48px max(24px,3vw) 64px}

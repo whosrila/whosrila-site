@@ -38,7 +38,7 @@ try{
   cam.position.z=(ext/2)/Math.tan(THREE.MathUtils.degToRad(13));
 ren.setPixelRatio(Math.min(devicePixelRatio,2));
   box.appendChild(ren.domElement); box.classList.add('gl');
-  let w=0,px=0,py=0,tx=0,ty=0,turn=0,speed=.45,lean=0;
+  let w=0,px=0,py=0,tx=0,ty=0,turn=0,speed=.45,lean=0,dock=0;const TAU=Math.PI*2;
   const spin=new THREE.Vector3(),spinT=new THREE.Vector3();
   // full 360 tumble on X, Y and Z together
   window.logoSpin=d=>{const f=Math.PI*2*(d||1);spinT.x+=f;spinT.y+=f;spinT.z+=f*(Math.random()<.5?1:-1)};
@@ -71,14 +71,19 @@ ren.setPixelRatio(Math.min(devicePixelRatio,2));
     const cv=Math.max(-40,Math.min(40,window.curVel||0));window.curVel=(window.curVel||0)*Math.exp(-6*dt);lean+=(cv-lean)*k;
     hover+=((hov||drag?1:0)-hover)*(1-Math.exp(-8*dt));
     rig.scale.setScalar(1+hover*.08);
-    speed+=((hover>.5?0:.45)-speed)*(1-Math.exp(-3*dt)); turn+=speed*dt;   // slow turntable, pauses while you hover
-    if(still.matches){rig.rotation.set(-.08+dragX,.25+dragY,0);rig.position.y=0}
+    // docked in the menu: stop turning and settle facing front, so it fits its logo-shaped slot
+    dock+=((window.logoDocked?1:0)-dock)*(1-Math.exp(-7*dt));
+    speed+=((hover>.5||window.logoDocked?0:.45)-speed)*(1-Math.exp(-3*dt)); turn+=speed*dt;   // slow turntable, pauses while you hover
+    if(still.matches){rig.rotation.set((-.08+dragX)*(1-dock),(.25+dragY)*(1-dock),0);rig.position.y=0}
     else{
-      rig.rotation.x=spin.x+dragX+py*.5*hover+Math.sin(t*.5)*.07;
-      rig.rotation.y=spin.y+dragY+turn+px*.7*hover;
-      rig.rotation.z=spin.z+Math.sin(t*.4)*.04-lean*.012;
-      rig.position.y=Math.sin(t*1.1)*12*(1-hover*.8);
+      const fx=spin.x+dragX+py*.5*hover+Math.sin(t*.5)*.07, fy=spin.y+dragY+turn+px*.7*hover, fz=spin.z+Math.sin(t*.4)*.04-lean*.012;
+      const front=a=>Math.round(a/TAU)*TAU;
+      rig.rotation.x=fx+(front(fx)-fx)*dock;
+      rig.rotation.y=fy+(front(fy)-fy)*dock;
+      rig.rotation.z=fz+(front(fz)-fz)*dock;
+      rig.position.y=Math.sin(t*1.1)*12*(1-hover*.8)*(1-dock);
     }
+    if(dock>.5)rig.scale.setScalar(1);
     const gb=window.glowBoost||1;window.glowBoost=1+(gb-1)*Math.exp(-3*dt);box.style.setProperty('--gb',(still.matches?1:(.85+.15*Math.sin(t*2.8)))*Math.min(gb,2.4));
     ren.render(scene,cam);
   });

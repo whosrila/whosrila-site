@@ -43,11 +43,9 @@ h1,h2,h3{margin:0;letter-spacing:-.045em;line-height:.95}
 .bar nav a{padding:4px 0;border-bottom:2px solid transparent}
 .bar nav a.on{border-color:#000}
 .slot{width:40px;height:40px;margin:auto}
-/* the empty socket in the menu the logo docks into; reads HOME while the logo is out being the cursor */
-.bar .slot{width:46px;height:46px;margin:0 36px;border-radius:50%;border:1.5px solid #000;display:grid;place-items:center;font-size:8px;font-weight:800;letter-spacing:.08em;transition:background .2s,transform .2s cubic-bezier(.34,1.56,.64,1)}
-.bar .slot:hover{background:var(--y);transform:scale(1.08)}
-.bar .slot span{transition:opacity .2s}
-html.docked .bar .slot span{opacity:0}
+/* the empty slot in the menu: a logo-shaped cutout the 3D logo pops into and out of */
+.bar .slot{width:40px;height:auto;aspect-ratio:786/800;margin:0 36px;display:block;background:#E4E4E4;-webkit-mask:url(/images/logo-3d.svg) center/contain no-repeat;mask:url(/images/logo-3d.svg) center/contain no-repeat;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bar .slot:hover{background:var(--y);transform:scale(1.1)}
 @media(max-width:760px){.bar{display:none}}
 
 /* the one logo that travels */
