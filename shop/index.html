@@ -2,566 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shop — WHOSRILA</title>
+<meta name="description" content="Buy WHOSRILA&#x27;s music direct: high-quality MP3 downloads with artwork, instant delivery. Singles $2.99, the complete collection $14.99.">
+<link rel="canonical" href="https://whosrila.com/shop">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop — WHOSRILA</title>
-<meta name="description" content="Buy WHOSRILA's music direct: high-quality MP3 downloads with artwork, instant delivery. Singles $2.99, the complete collection $14.99.">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WHOSRILA">
 <meta property="og:title" content="Shop — WHOSRILA">
-<meta property="og:description" content="Buy the music direct. High-quality MP3s with artwork, instant download.">
+<meta property="og:description" content="Buy WHOSRILA&#x27;s music direct: high-quality MP3 downloads with artwork, instant delivery. Singles $2.99, the complete collection $14.99.">
 <meta property="og:image" content="https://whosrila.com/images/art-madeyou.jpg">
 <meta property="og:url" content="https://whosrila.com/shop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shop — WHOSRILA">
-<meta name="twitter:description" content="Buy the music direct. High-quality MP3s with artwork, instant download.">
+<meta name="twitter:description" content="Buy WHOSRILA&#x27;s music direct: high-quality MP3 downloads with artwork, instant delivery. Singles $2.99, the complete collection $14.99.">
 <meta name="twitter:image" content="https://whosrila.com/images/art-madeyou.jpg">
-<style>
-  :root{
-    --ink:#0A0A0A; --ink-2:#161616; --paper:#F4F4F2; --paper-dim:#8C8C8C;
-    --red:#D71920; --cyan:#35D6C4; --line:rgba(244,244,242,0.14); --maxw:1140px;
-    --f-display:'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-body:'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-mono:'Helvetica Neue', Helvetica, Arial, sans-serif;
-  }
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{ margin:0; background:var(--ink); color:var(--paper);
-    font-family:var(--f-body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  a{ color:inherit; text-decoration:none; }
-  img{ display:block; max-width:100%; }
-  ::selection{ background:var(--red); color:var(--ink); }
-  :focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
-  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/w.css?v=20f0f461">
 
-  header.site{ position:sticky; top:0; z-index:50; background:rgba(10,10,10,0.86);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  .navrow{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; }
-  .wordmark img{ height:34px; width:auto; }
-@media (min-width:760px){ .wordmark img{ height:38px; } }
-  nav.links{ display:flex; gap:28px; font-family:var(--f-mono); font-size:13px;
-    letter-spacing:.06em; text-transform:uppercase; }
-  nav.links a{ opacity:.78; transition:opacity .2s; border-bottom:1px solid transparent; padding-bottom:3px; }
-  nav.links a:hover{ opacity:1; border-color:var(--red); }
-  nav.links a[aria-current="page"]{ opacity:1; border-color:var(--red); }
-
-  main{ padding:64px 0 96px; }
-  .stamp{ font-family:var(--f-mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--red); display:inline-flex; align-items:center; gap:10px; }
-  .stamp::before{ content:"\25B8"; opacity:.6; font-size:10px; }
-  .stamp::after{ content:"\25C2"; opacity:.6; font-size:10px; }
-  h1{ font-family:var(--f-display); font-weight:400; margin:14px 0 0;
-    font-size:clamp(30px,5vw,50px); line-height:1; text-transform:uppercase; }
-  .lede{ font-size:clamp(15px,2vw,18px); color:var(--paper-dim); max-width:620px; margin:16px 0 0; }
-
-  /* Reveal on scroll, with the same safety net the rest of the site uses:
-     anything already on screen is shown immediately, and a timeout catches
-     the rest. A shop that fades to nothing sells nothing. */
-  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease; }
-  .reveal.in{ opacity:1; transform:none; }
-
-  /* ---------- Featured ---------- */
-  .feat{
-    display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
-    gap:0; margin:44px 0 0; overflow:hidden; border-radius:7px;
-    border:1px solid rgba(215,25,32,0.45);
-    background:linear-gradient(135deg, rgba(215,25,32,0.15), rgba(10,10,10,0.75));
-  }
-  .feat-img{ position:relative; min-height:260px; }
-  .feat-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .feat-body{ padding:34px 34px 32px; display:flex; flex-direction:column; justify-content:center; }
-  .feat-tag{ font-size:12.5px; font-weight:700; color:var(--red); }
-  .feat h2{ font-family:var(--f-body); font-weight:700; letter-spacing:-.015em;
-    font-size:clamp(23px,3vw,31px); line-height:1.12; margin:8px 0 10px; }
-  .feat p{ margin:0 0 20px; font-size:15px; line-height:1.62; color:rgba(244,244,242,.78); }
-  .feat-price{ font-size:26px; font-weight:700; margin-bottom:16px; }
-  .feat-price s{ font-size:16px; font-weight:400; color:var(--paper-dim); margin-left:9px; }
-  @media (max-width:800px){
-    .feat{ grid-template-columns:1fr; }
-    .feat-img{ min-height:200px; aspect-ratio:16/9; }
-    .feat-body{ padding:26px 22px 24px; }
-  }
-
-  /* ---------- Sections + grid ---------- */
-  .shop-sec{ margin:64px 0 0; }
-  .sec-head{ display:flex; align-items:baseline; justify-content:space-between;
-    gap:16px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--line); }
-  .sec-head h2{ font-family:var(--f-body); font-weight:700; font-size:20px;
-    letter-spacing:-.01em; margin:0; }
-  .sec-note{ font-family:var(--f-mono); font-size:11.5px; letter-spacing:.06em;
-    color:var(--paper-dim); text-transform:uppercase; }
-
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(212px,1fr)); gap:22px; margin-top:26px; }
-  .card{ display:flex; flex-direction:column; }
-  .card-art{
-    position:relative; aspect-ratio:1/1; overflow:hidden; border-radius:5px;
-    border:1px solid var(--line); background:var(--ink-2);
-  }
-  .card-art img{ width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
-  .card:hover .card-art img{ transform:scale(1.045); }
-  .card-meta{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:13px 0 0; }
-  .card-name{ font-size:15.5px; font-weight:700; line-height:1.25; }
-  .card-price{ font-size:15px; font-weight:700; flex:0 0 auto; }
-  .card-sub{ font-family:var(--f-mono); font-size:11px; letter-spacing:.05em;
-    color:var(--paper-dim); margin-top:4px; }
-  .card-btn{
-    margin-top:13px; display:block; text-align:center; font-size:13px; font-weight:700;
-    /* Caps with a little tracking — set solid, uppercase closes up at this size */
-    text-transform:uppercase; letter-spacing:.04em;
-    padding:12px 14px; border-radius:4px; background:var(--red); color:var(--paper);
-    border:1px solid var(--red); transition:background .2s, transform .15s;
-  }
-  .card-btn:hover{ background:#E52A2A; border-color:#E52A2A; transform:translateY(-2px); }
-  /* Pressed state sits darker than the resting colour and drops the lift, so a
-     click reads as the button going down rather than just staying lit. */
-  .card-btn:active{ background:#A8121A; border-color:#A8121A; transform:translateY(0); }
-  /* Items with no link yet — lets merch be announced before it can be bought */
-  .card-btn.soon{
-    background:transparent; color:var(--paper-dim); border-color:var(--line);
-    pointer-events:none;
-  }
-  /* The second way to pay gets its own button rather than hiding behind the
-     first — nothing to open, both offers visible at a glance. Outlined rather
-     than a second slab of red: the pair still has to read as one product with
-     a choice, and the fixed price stays the obvious default. */
-  .card-btn2{
-    margin-top:8px; display:block; text-align:center;
-    font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
-    padding:12px 14px; border-radius:4px;
-    background:transparent; color:var(--paper);
-    border:1px solid rgba(244,244,242,0.28);
-    transition:border-color .2s, background .2s, transform .15s;
-  }
-  /* Fills solid on hover rather than just tinting — side by side with the red
-     button, a faint tint was too small a change to register as "this one is
-     live now". */
-  .card-btn2:hover{
-    border-color:var(--red); background:var(--red); color:var(--paper);
-    transform:translateY(-2px);
-  }
-  .card-btn2:active{
-    border-color:#A8121A; background:#A8121A; transform:translateY(0);
-  }
-  .card-btn small, .card-btn2 small{
-    display:block; margin-top:2px; font-family:var(--f-mono); font-size:9.5px;
-    font-weight:400; letter-spacing:.05em; transition:color .2s;
-  }
-  /* Already on red, so it only needs holding back from full white. */
-  .card-btn small{ color:rgba(244,244,242,0.82); }
-  .card-btn2 small{ color:var(--paper-dim); }
-  /* The subtitle is dim by default; on the filled state it has to lift or it
-     disappears into the red. */
-  .card-btn2:hover small, .card-btn2:active small{ color:rgba(244,244,242,0.82); }
-
-  /* The pair, side by side. flex:1 1 0 plus min-width:0 makes them split the
-     card evenly whatever the labels say — without min-width:0 the longer label
-     sets its own width and the two stop matching. */
-  .card-actions{ display:flex; gap:8px; margin-top:13px; align-items:stretch; }
-  .card-actions > .card-btn,
-  .card-actions > .card-btn2{
-    flex:1 1 0; min-width:0; margin-top:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    font-size:11.5px; padding:11px 6px; line-height:1.2;
-  }
-  /* Cards narrow sharply on phones; side by side would leave each button a
-     stub with its label broken over three lines. */
-  @media (max-width:720px){
-    .card-actions{ flex-direction:column; }
-  }
-  .card.is-soon .card-art img{ filter:grayscale(1) opacity(.55); }
-
-  /* ---------- Reassurance strip ---------- */
-  .facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:18px; margin:64px 0 0; padding-top:34px; border-top:1px solid var(--line); }
-  .fact h3{ font-family:var(--f-mono); font-size:11px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--cyan); margin:0 0 7px; font-weight:400; }
-  .fact p{ margin:0; font-size:14px; line-height:1.6; color:rgba(244,244,242,.74); }
-  .fact a{ color:var(--paper); border-bottom:1px solid var(--red); }
-
-  .empty{ margin:40px 0 0; padding:26px; border:1px dashed var(--line);
-    border-radius:6px; color:var(--paper-dim); font-size:15px; }
-
-  footer.mini{ background:var(--ink-2); padding:24px 28px; font-family:var(--f-mono);
-    font-size:11px; color:var(--paper-dim); }
-  footer.mini .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:0; }
-  footer.mini a:hover{ color:var(--paper); }
-
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    .reveal{ transition:none; }
-    .card-art img, .card-btn{ transition:none; }
-    .card:hover .card-art img{ transform:none; }
-    .card-btn:hover{ transform:none; }
-    .card-btn2{ transition:none; }
-    .card-btn2:hover{ transform:none; }
-  }
-
-  /* ---------- Mobile menu — matches the rest of the site ---------- */
-  .burger{ display:none; background:none; border:0; color:inherit; font-size:22px;
-    cursor:pointer; padding:0; line-height:1;
-    transition:transform .35s cubic-bezier(.22,.61,.36,1); }
-  .burger[aria-expanded="true"]{ transform:rotate(90deg); }
-  @media (max-width:760px){ nav.links{ display:none; } .burger{ display:block; } }
-  .mobilenav{
-    display:flex; flex-direction:column; gap:0;
-    max-height:0; overflow:hidden; opacity:0;
-    border-top:0 solid var(--line);
-    transition:max-height .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, border-top-width .3s ease;
-  }
-  .mobilenav.open{ opacity:1; border-top-width:1px; }
-  .mobilenav a{ padding:16px 28px; font-family:var(--f-mono); font-size:13px;
-    letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid var(--line);
-    transform:translateY(-10px); opacity:0;
-    transition:transform .38s cubic-bezier(.22,.61,.36,1), opacity .34s ease; }
-  .mobilenav.open a{ transform:none; opacity:1; }
-  /* closing reverses: links fade first, then the panel folds */
-  .mobilenav:not(.open) a{ transition-duration:.18s; transition-delay:0s; }
-  .mobilenav.open a:nth-child(1){ transition-delay:.05s; }
-  .mobilenav.open a:nth-child(2){ transition-delay:.11s; }
-  .mobilenav.open a:nth-child(3){ transition-delay:.17s; }
-  .mobilenav.open a:nth-child(4){ transition-delay:.23s; }
-  @media (prefers-reduced-motion: reduce){
-    .mobilenav, .mobilenav a, .burger{ transition:none; }
-    .mobilenav a{ transform:none; }
-  }
-
-/* Shop v2 (Dec 2026): calm cards, one gold button, a quiet second option */
-.shop-sec .grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:34px 26px!important}
-.card{display:flex!important;flex-direction:column;background:none!important;border:0!important;padding:0!important}
-.card-art{border-radius:20px!important;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.4);aspect-ratio:1}
-.card-art img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.card:hover .card-art img{transform:scale(1.04)}
-.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 2px!important}
-.card-name{font:600 17px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important}
-.card-price{font:600 16px Inter,system-ui,sans-serif!important;color:#DDB862!important}
-.card-sub{color:#A89F94!important;font:13px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:14px}
-.buy-main{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:auto;border-radius:999px;background:linear-gradient(135deg,#DDB862,#C9A24A);color:#0A0907!important;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;transition:filter .15s,transform .15s}
-.buy-main:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.buy-main.soon{background:transparent;color:#A89F94!important;box-shadow:inset 0 0 0 1px #2A241F;pointer-events:none}
-.buy-alt{display:block;text-align:center;margin-top:10px;font:500 13px Inter,system-ui,sans-serif;color:#A89F94!important;text-decoration:none}
-.buy-alt:hover{color:#DDB862!important;text-decoration:underline;text-underline-offset:3px}
-.feat-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
-.feat-actions .buy-main{min-width:280px;padding:0 28px;min-height:52px;font-size:16px}
-.feat-actions .buy-alt{margin-left:28px}
-@media (max-width:1000px){.shop-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media (max-width:720px){.shop-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.card-name{font-size:15px!important}.buy-main{min-height:42px;font-size:14px}.feat-actions{align-items:stretch;width:100%}.feat-actions .buy-main{min-width:0}.feat-actions .buy-alt{margin-left:0}}
-/* r10: bundle card with the eight covers */
-.bundle-sec .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;align-items:center}
-.feat-mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:18px;background:rgba(0,0,0,.25)}
-.feat-mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-.bundle-sec .feat-body{padding:26px 30px;text-align:left}
-.bundle-sec .feat-tag{color:var(--gold,#C9A24A)!important;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.bundle-sec .feat h2{font-size:24px!important;line-height:1.15;margin:6px 0 8px;letter-spacing:-.025em}
-.bundle-sec .feat p{font-size:14px;line-height:1.55;margin:0 0 14px;color:rgba(244,236,221,.7)}
-.bundle-sec .feat-price{font-size:22px;margin-bottom:14px}
-.bundle-sec .feat-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%}
-.bundle-sec .feat-actions .buy-main{min-width:0;min-height:50px;font-size:15px;padding:0 22px;width:100%;box-sizing:border-box}
-.bundle-sec .feat-actions .buy-alt{margin:0;text-align:center;font-size:13.5px}
-@media (max-width:760px){
-  .bundle-sec .feat{grid-template-columns:1fr}
-  .feat-mosaic{padding:14px;gap:5px}
-  .feat-mosaic img{border-radius:8px}
-  .bundle-sec .feat-body{padding:20px 20px 24px}
-  .bundle-sec .feat h2{font-size:22px!important}
-  .bundle-sec .feat p{display:block;font-size:14px}
-}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=7427cbee"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
+<!-- built by tools/build-site.py from tools/shell-body.html: edit those, not this file -->
+<header class="bar">
+  <nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav>
+  <span class="slot" data-slot="d"></span>
+  <nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav>
+</header>
 
-<header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop" aria-current="page">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
+<div id="logo" class="still" role="link" tabindex="0" aria-label="Home" title="Home"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
 
-<main>
-  <div class="wrap">
-    <div class="reveal">
-      <span class="stamp">Shop</span>
-      <h1>Own the music</h1>
-      <p class="lede">Buy direct and almost all of it reaches me and the people who
-      made the record &mdash; which is not true of streaming, and only partly true of
-      the stores. Files are high-quality MP3s with artwork, delivered the second
-      you pay.</p>
-    </div>
+<div class="stage">
 
-    <div id="shopRoot"></div>
-
-    <div class="facts reveal">
-      <div class="fact">
-        <h3>Instant</h3>
-        <p>Pay and the download page opens straight away. Nothing to wait for,
-        no account to make.</p>
-      </div>
-      <div class="fact">
-        <h3>Yours to keep</h3>
-        <p>Real files, no subscription, no expiry. What you can and cannot do
-        with them is set out in the <a href="/license">licence</a>.</p>
-      </div>
-      <div class="fact">
-        <h3>Something wrong?</h3>
-        <p>Broken file, wrong track, double charge &mdash; email
-        <a href="mailto:press@whosrila.com">press@whosrila.com</a> and it gets
-        fixed or refunded.</p>
-      </div>
+<main class="page" id="p-home" data-song="Made You">
+  <div id="spot"></div>
+  <div class="hero">
+    <a href="/madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
+    <div class="l"><span class="out">Out now</span><h1>Made You</h1><span>New single · 2:45</span></div>
+    <div class="r">
+      <div class="row"><button class="pill k" data-play="madeyou">▶ Play</button>
+      <a class="pill" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it · $2.99</a>
+      <a class="pill" href="/watch?v=8wExZPatf78">Watch video</a></div>
+      <span class="lbl">Get new music first</span>
+      <form class="fan" novalidate><label class="vh" for="m1">Email</label><input id="m1" type="email" name="email" placeholder="Your email" autocomplete="email" required><input class="vh" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></form>
     </div>
   </div>
 </main>
 
+<main class="page split" id="p-music">
+  <div class="feat mfeat">
+    <h1 class="title">Music</h1>
+    <div class="pic"><img class="float" id="mImg" src="/images/art-madeyou.jpg" alt=""></div>
+    <div class="meta"><div><h2 id="mT">Made You</h2><span id="mM">Single · 2:45</span></div><div class="btns"><button class="pill k" id="mPlay">▶ Play</button><a class="pill" id="mOpen" href="/madeyou">Open</a></div></div>
+  </div>
+  <div class="col">
+    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Pick one, buy direct and keep the MP3.</p></div>
+    <div class="rows scroll" id="mRows"></div>
+  </div>
+</main>
 
+<main class="page split" id="p-song">
+  <div class="feat"><a class="back" href="/music">← Back to music</a><div class="pic"><img class="float" id="sImg" src="/images/art-madeyou.jpg" alt=""></div><span></span></div>
+  <div class="info">
+    <div><span class="out" id="sTag">Single</span><h1 id="sT">Made You</h1><p class="sub" id="sA" style="margin:6px 0 0"></p></div>
+    <div class="scroll" style="padding-right:8px">
+      <div class="mob-cover"><img id="sImgM" src="/images/art-madeyou.jpg" alt=""><a class="back" href="/music">← Back to music</a></div>
+      <div class="facts" id="sFacts"></div>
+      <div class="buy" id="sBuy"></div>
+      <div class="plat" id="plat"></div>
+      <div class="lyr" id="sLyr"></div>
+    </div>
+  </div>
+</main>
 
-<script>
-/* ============================================================
-   THE SHOP — everything for sale lives in WR_SHOP below.
+<main class="page split" id="p-epk">
+  <div class="feat"><a class="back" href="/epk/">← All press kits</a><div class="pic"><img id="eImg" src="/images/art-madeyou.jpg" alt=""></div><div class="buy" style="margin:0"><a class="pill k" id="eArt" href="/images/art-madeyou.jpg" download>Download artwork</a><a class="pill" href="/press">Press photos</a></div></div>
+  <div class="info">
+    <div><span class="out" id="eTag">Electronic press kit</span><h1 id="eT">Made You</h1><p class="sub" id="eA" style="margin:6px 0 0"></p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <div class="facts" id="eFacts"></div>
+      <div class="h3">About the record</div>
+      <p id="eAbout" style="margin-top:8px"></p>
+      <div class="h3">Credits</div>
+      <div class="credits" id="eCred"></div>
+      <div class="h3">Codes</div>
+      <div class="credits" id="eCodes"></div>
+      <div class="h3">Listen</div>
+      <div class="plat" id="ePlat" style="margin:8px 0 28px"></div>
+      <div class="h3">Contact</div>
+      <p style="margin-top:8px">Press, bookings, sync: <a href="mailto:whosrila@gmail.com?subject=Press%20inquiry" style="text-decoration:underline">whosrila@gmail.com</a> · Instagram <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener" style="text-decoration:underline">@whosrila</a></p>
+    </div>
+  </div>
+</main>
 
-   Adding something new is one entry. Nothing else on this page
-   needs touching; sections appear on their own once they have
-   something in them, and disappear when they do not.
+<main class="page" id="p-kits">
+  <div><h1 class="title">Press kits</h1><p class="sub">Credits, codes, artwork and links for every release.</p></div>
+  <div class="kits scroll" id="kits"></div>
+</main>
 
-     kind      which section it lands in. Add a new one to
-               WR_SECTIONS and it renders in that order.
-     name      shown on the card
-     sub       small grey line — length and year for songs, could
-               be "100% cotton" or "ships from Kingston" for merch
-     price     number, not a string. Formatted below.
-     was       optional. Shows a struck-through comparison price.
-     img       square art. Anything roughly 1:1 works.
-     link      the Stripe payment link. Leave it out and the item
-               renders greyed with "Coming soon", which is how to
-               announce merch before it is ready to sell.
-     pwyw      optional second payment link on the same product's
-               "customer chooses price" price, so a buyer can pay
-               more than `price` if they want to. Its minimum is set
-               in Stripe to equal `price`, so it can never undercut
-               the headline. Present, and the card gets a second
-               "Pay what you want" button under the Buy one; absent,
-               and it shows the single "Buy — $x.xx" button. Merch
-               will normally want the second, simpler form.
-     featured  pulls it out into the big panel at the top. One only.
+<main class="page split" id="p-watch">
+  <div class="feat">
+    <h1 class="title">Watch</h1>
+    <div class="player" id="wFeat"><img id="wImg" src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt=""><span class="pill">▶ Play</span></div>
+    <div class="wcap"><b id="wT">Made You</b><span id="wC">Music video · 2:45</span></div>
+  </div>
+  <div class="col">
+    <div class="chips" id="chips"></div>
+    <div class="vgrid scroll" id="vgrid"></div>
+  </div>
+</main>
 
-   ON ADDING CLOTHING: sizes are the one wrinkle. A Stripe payment
-   link points at a single product, so either make one product per
-   size and give each its own card, or add a custom field to the
-   payment link in Stripe and let the buyer type the size. The
-   second keeps this page tidy, the first is harder to get wrong.
-   Physical items also need addresses collected — that is the
-   "Collect customer addresses" checkbox on the payment link, and
-   it is off by default.
-   ============================================================ */
+<main class="page split" id="p-shop">
+  <div class="feat">
+    <div><h1 class="title">Shop</h1><p class="sub">Real MP3s with artwork, delivered the second you pay.</p></div>
+    <div class="bundle" data-song="The Complete Digital Collection"><div class="stack" id="stack"></div><div class="row"><div><b>The complete collection</b><p>Eight singles, one download</p></div><a class="pill k" id="bundleBuy" href="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" target="_blank" rel="noopener">$14.99</a></div></div>
+    <div class="tee"><img src="/images/merch-tee-black.jpg" alt="WHOSRILA tee"><div><b>WHOSRILA Tee, Black</b><p class="sub" style="margin:2px 0 10px">Heavyweight cotton</p><span class="pill sm">Coming soon</span></div></div>
+  </div>
+  <div class="col">
+    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each</p>
+    <div class="items scroll" id="items"></div>
+  </div>
+</main>
 
-var WR_SHOP = [
-  {
-    kind: 'music', featured: true,
-    name: 'The Complete Digital Collection',
-    sub: 'Eight singles',
-    price: 14.99, was: 23.92,
-    img: '/images/artist-landscape-1.jpg',
-    covers: ['madeyou','forme','fullymeech','kng','bluenotes','protection','gratitude','topform'],
-    blurb: 'Eight singles in one download — Made You, For Me, Fully Meech (Acoustic), ' +
-           'Kingston, Blue Notes, Protection, Gratitude and Top Form. ' +
-           '320kbps MP3s with artwork, plus the licence.',
-    link: 'https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00',
-    pwyw: 'https://buy.stripe.com/4gMbJ2exUeWK2Cged86Zy0h'
-  },
+<main class="page split" id="p-press">
+  <div class="pic"><img src="/images/portrait-1.jpg" alt="WHOSRILA portrait"></div>
+  <div class="col">
+    <div class="ptext"><h1>Press</h1><p class="lede">Reggae artist out of Kingston, Jamaica.</p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. His sound moves freely between reggae, hip-hop and R&amp;B, rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
+      <div class="buy"><a class="pill k" href="/epk/madeyou/">Made You press kit</a><a class="pill" href="/epk/">All press kits</a><a class="pill" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">whosrila@gmail.com</a></div>
+      <div class="h3">Made You</div><span class="sub" style="font-size:13px">Aug 13, 2026 · Single · WRL-001-07</span>
+      <div class="credits">
+        <div><span>Director</span><b>Jesse James</b></div><div><span>Photography</span><b>Lumi Pulkkinen</b></div>
+        <div><span>Production</span><b>M1 Productions / The Innr City</b></div><div><span>Styling</span><b>Rickolette Simmonds</b></div>
+        <div><span>Artwork</span><b>Nichalos Anglin</b></div><div><span>Grip</span><b>Ojay Major</b></div>
+      </div>
+      <div class="h3">Photos</div>
+      <p class="note" style="margin:4px 0 0">Tap to download. Credit: Photo: Lumi Pulkkinen / © WHOSRILA LLC</p>
+      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2"></a><a href="/images/press-color-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/press-color-2.jpg" alt="WHOSRILA press photo 3"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 4"></a></div>
+      <div class="h3">Press list</div>
+      <form class="mail press" novalidate><label class="vh" for="m2">Work email</label><input id="m2" type="email" name="email" placeholder="Work email" autocomplete="email" required><input class="vh" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join</button></form>
+    </div>
+  </div>
+</main>
 
-  { kind:'music', name:'Angels On A Sofa',        sub:'4:28 · 2026', price:2.99, img:'/images/art-angels.jpg',    link:'https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k', pwyw:'https://buy.stripe.com/aFaaEY4Xk7ui7WAfhc6Zy0l' },
-  { kind:'music', name:'Made You',                sub:'2:44 · 2026', price:2.99, img:'/images/art-madeyou.jpg',   link:'https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08', pwyw:'https://buy.stripe.com/cNi28s89w15U4Ko3yu6Zy09' },
-  { kind:'music', name:'Top Form',               sub:'2:47 · 2025', price:2.99, img:'/images/art-topform.jpg',    link:'https://buy.stripe.com/9B63cwgG23e2dgU2uq6Zy07', pwyw:'https://buy.stripe.com/00w14ofBY4i6ccQ1qm6Zy0a' },
-  { kind:'music', name:'Fully Meech (Acoustic)', sub:'3:01 · 2024', price:2.99, img:'/images/art-fullymeech.jpg', link:'https://buy.stripe.com/7sY8wQ0H415U5Os1qm6Zy02', pwyw:'https://buy.stripe.com/cNicN69dA3e2dgU8SO6Zy0f' },
-  /* Double-quoted because the title carries an apostrophe. It is a straight '
-     everywhere — the Stripe product name and the R2 filename both use it, and
-     the download Worker matches the product name character for character. */
-  { kind:'music', name:"Outta' Line",            sub:'2:05 · 2024', price:2.99, img:'/images/art-outtaline.jpg', link:'https://buy.stripe.com/6oU3cw0H4bKya4I1qm6Zy0j', pwyw:'https://buy.stripe.com/cNi3cwgG201Q3Gked86Zy0i' },
-  { kind:'music', name:'Gratitude',              sub:'3:12 · 2023', price:2.99, img:'/images/art-gratitude.jpg',  link:'https://buy.stripe.com/cNi4gA0H4g0Oa4I5GC6Zy06', pwyw:'https://buy.stripe.com/9B67sM61o15Ufp25GC6Zy0b' },
-  { kind:'music', name:'Protection',             sub:'3:18 · 2023', price:2.99, img:'/images/art-protection.jpg', link:'https://buy.stripe.com/00weVe3Tg8ym4Ko7OK6Zy05', pwyw:'https://buy.stripe.com/eVqbJ2fBY3e2a4Ic506Zy0c' },
-  { kind:'music', name:'Kingston',               sub:'1:26 · 2023', price:2.99, img:'/images/art-kng.jpg',        link:'https://buy.stripe.com/eVqbJ23Tg5magt62uq6Zy03', pwyw:'https://buy.stripe.com/14AdRacpMaGu0u8b0W6Zy0e' },
-  { kind:'music', name:'Blue Notes',             sub:'2:11 · 2021', price:2.99, img:'/images/art-bluenotes.jpg',  link:'https://buy.stripe.com/28EaEY9dAaGua4I6KG6Zy04', pwyw:'https://buy.stripe.com/cNifZi2Pc9Cq90E8SO6Zy0d' },
-  { kind:'music', name:'For Me',                 sub:'2:30 · 2020', price:2.99, img:'/images/art-forme.jpg',      link:'https://buy.stripe.com/6oU8wQ9dAdSGccQ0mi6Zy01', pwyw:'https://buy.stripe.com/eVq28s1L801Q6Swglg6Zy0g' },
+<main class="page" id="p-playlists">
+  <div><h1 class="title">Playlists</h1><p class="sub">Curated by WHOSRILA on Spotify.</p></div>
+  <div class="pls">
+    <div class="pl"><div class="sq" style="background:#000">WHOSRILA</div><div><b>WHOSRILA</b><span>Every release</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener">Follow</a></div></div>
+    <div class="pl"><div class="sq" style="background:#D71920">SUN ON ICE</div><div><b>Sun on Ice</b><span>Hip-hop, R&amp;B, alt</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/5b7YFjau1djPTpmLhIQyVh" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Sun%20on%20Ice%20submission">Submit a track</a></div></div>
+    <div class="pl"><div class="sq" style="background:#1F4FE0">YAAD OF FIRE</div><div><b>Yaad of Fire</b><span>Reggae &amp; dancehall</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Yaad%20of%20Fire%20submission">Submit a track</a></div></div>
+  </div>
+</main>
 
-  /* Apparel is off the page for now (17 Sep 2026, on request). The tee entry is
-     kept below, commented out — uncomment it and the Apparel section comes back.
-     It still needs a price, a size plan and a shipper before it can sell.
-  { kind:'apparel', name:'WHOSRILA Tee — Black', sub:'Premium heavyweight cotton',
-    img:'/images/merch-tee-black.jpg', link:'' }
-  */
-];
+</div>
 
-/* Section order and headings. A section with nothing in it is skipped
-   entirely, so these can be declared before the stock exists. */
-var WR_SECTIONS = [
-  { kind:'music',   label:'Music',   note:'Instant download · MP3' },
-  { kind:'apparel', label:'Apparel', note:'Ships from Kingston' },
-  { kind:'other',   label:'Other',   note:'' }
-];
-
-(function(){
-  var root = document.getElementById('shopRoot');
-  if(!root) return;
-
-  function money(n){
-    // whole numbers read better without the .00 on a merch price
-    return '$' + (n % 1 === 0 ? n.toFixed(0) : n.toFixed(2));
-  }
-
-  function esc(s){
-    return String(s).replace(/[&<>"]/g, function(c){
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c];
-    });
-  }
-
-  /* The name-your-price button. Its own control sitting under the fixed-price
-     one, so both offers are visible without a click. Returns nothing when the
-     item has no second link, which is what keeps merch to a single button. */
-  function pwywButton(item, style){
-    if(!item.link || !item.pwyw) return '';
-    return '<a class="card-btn2"' + (style ? ' style="' + style + '"' : '') +
-      ' href="' + esc(item.pwyw) + '" target="_blank" rel="noopener">' +
-      'Pay what you want<small>' + money(item.price) + ' minimum</small></a>';
-  }
-
-  var featured = WR_SHOP.filter(function(i){ return i.featured; })[0];
-  var rest = WR_SHOP.filter(function(i){ return !i.featured; });
-
-  var featEl = null;
-  if(featured){
-    var f = document.createElement('div');
-    f.className = 'feat reveal';
-    f.setAttribute('data-song', featured.name);
-    f.innerHTML =
-      (featured.covers ? '<div class="feat-mosaic" role="img" aria-label="Covers of the eight singles">' + featured.covers.map(function(c){ return '<img src="/images/art-' + c + '.jpg" alt="" loading="lazy">'; }).join('') + '</div>' : '<div class="feat-img"><img src="' + esc(featured.img) + '" alt="' + esc(featured.name) + '"></div>') +
-      '<div class="feat-body">' +
-        '<span class="feat-tag">' + esc(featured.sub || 'Best value') + '</span>' +
-        '<h2>' + esc(featured.name) + '</h2>' +
-        '<p>' + esc(featured.blurb || '') + '</p>' +
-        '<div class="feat-price">' + money(featured.price) +
-          (featured.was ? '<s>' + money(featured.was) + '</s>' : '') +
-        '</div>' +
-        (!featured.link
-          ? '<span class="buy-main soon">Coming soon</span>'
-          : '<div class="feat-actions"><a class="buy-main" href="' + esc(featured.link) + '" target="_blank" rel="noopener">Buy the collection &middot; ' + money(featured.price) + '</a>' +
-            (featured.pwyw ? '<a class="buy-alt" href="' + esc(featured.pwyw) + '" target="_blank" rel="noopener">or pay what you want (' + money(featured.price) + ' minimum)</a>' : '') +
-            '</div>') +
-      '</div>';
-    var featEl = document.createElement('section');
-    featEl.className = 'shop-sec reveal bundle-sec';
-    featEl.innerHTML = '<div class="sec-head"><h2>Bundle</h2><span class="sec-note">Best value</span></div>';
-    featEl.appendChild(f);
-  }
-
-  WR_SECTIONS.forEach(function(sec){
-    var items = rest.filter(function(i){ return i.kind === sec.kind; });
-    if(!items.length) return;              // nothing here yet — show nothing
-
-    var wrapEl = document.createElement('section');
-    wrapEl.className = 'shop-sec reveal';
-    var head = '<div class="sec-head"><h2>' + esc(sec.label) + '</h2>' +
-               (sec.note ? '<span class="sec-note">' + esc(sec.note) + '</span>' : '') +
-               '</div><div class="grid"></div>';
-    wrapEl.innerHTML = head;
-    var grid = wrapEl.querySelector('.grid');
-
-    items.forEach(function(item){
-      var soon = !item.link;
-      var card = document.createElement('div');
-      card.className = 'card' + (soon ? ' is-soon' : '');
-      // js/track.js credits a click to the nearest [data-song]; without it every
-      // checkout on this page was logged against "shop" rather than the song
-      card.setAttribute('data-song', item.name);
-      card.innerHTML =
-        '<div class="card-art"><img src="' + esc(item.img) + '" alt="' + esc(item.name) +
-          '" loading="lazy"></div>' +
-        '<div class="card-meta"><span class="card-name">' + esc(item.name) + '</span>' +
-          /* The Buy button already shows the price, so the title row only
-             carries one for a "Coming soon" item that has a decided price. */
-          (soon && item.price != null ? '<span class="card-price">' + money(item.price) + '</span>' : '') +
-        '</div>' +
-        (item.sub ? '<div class="card-sub">' + esc(item.sub) + '</div>' : '') +
-        (soon
-          ? '<span class="buy-main soon">Coming soon</span>'
-          : '<a class="buy-main" href="' + esc(item.link) + '" target="_blank" rel="noopener">Buy &middot; ' + money(item.price) + '</a>' +
-            (item.pwyw ? '<a class="buy-alt" href="' + esc(item.pwyw) + '" target="_blank" rel="noopener">or pay what you want</a>' : ''));
-      grid.appendChild(card);
-    });
-
-    root.appendChild(wrapEl);
-  });
-
-  if(featEl) root.appendChild(featEl);
-
-  if(!root.children.length){
-    root.innerHTML = '<div class="empty">Nothing in the shop right now. ' +
-      '<a href="/listen" style="border-bottom:1px solid var(--red)">Go and listen</a> instead.</div>';
-  }
-
-  /* Reveal. Same belt-and-braces as the rest of the site: show whatever is
-     already on screen, observe the rest, and force everything visible after a
-     few seconds in case the observer never fires. */
-  var all = [].slice.call(document.querySelectorAll('.reveal'));
-  function showAll(list){ list.forEach(function(el){ el.classList.add('in'); }); }
-
-  all.forEach(function(el){
-    var r = el.getBoundingClientRect();
-    if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
-  });
-
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin:'0px 0px -8% 0px' });
-    all.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
-  } else {
-    showAll(all);
-  }
-
-  setTimeout(function(){
-    showAll([].slice.call(document.querySelectorAll('.reveal:not(.in)')));
-  }, 2500);
-})();
-</script>
-
+<div class="foot">
+  <div class="legal co"><span>© 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div>
+  <div class="mini" data-song="Made You">
+    <img id="miniImg" src="/images/art-madeyou.jpg" alt="">
+    <div><b id="miniT">Made You</b><span>Preview · WHOSRILA</span></div>
+    <button class="pp" id="pp" type="button" aria-label="Play">▶</button>
+    <a class="own" id="own" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it</a>
+    <div class="line"><i id="prog"></i></div>
+  </div>
+  <div class="legal links"><nav aria-label="Social"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a></nav><nav class="small" aria-label="Legal"><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div>
+  <nav class="tabs" aria-label="App"><a href="/shop">Shop</a><a href="/watch">Watch</a><span class="slot" data-slot="m"></span><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav>
+</div>
+<audio id="aud" preload="none"></audio>
+<script src="/js/w-data.js?v=500bd1a5"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/js/ytplay.js?v=fe36193f"></script>
+<script src="/js/w.js?v=8faed56f"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/w-logo.js?v=7a976c45"></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script><!-- End Cloudflare Web Analytics -->
-
-<script>
-(function(){
-  var b = document.getElementById('burgerBtn'), n = document.getElementById('mobileNav');
-  if(!b || !n) return;
-  // animate to the menu's real height. A fixed max-height has to exceed the
-  // content, so the visible travel ends long before the transition does and
-  // it reads as a snap rather than a slide.
-  function measure(){
-    var prev = n.style.maxHeight;
-    n.style.transition = 'none';
-    n.style.maxHeight = 'none';
-    var px = n.scrollHeight;
-    n.style.maxHeight = prev || '0px';
-    void n.offsetHeight;
-    n.style.transition = '';
-    return px;
-  }
-  function setOpen(open){
-    var px = open ? measure() : 0;
-    // measure() suppresses the transition; restoring it and setting the new
-    // height in the same frame lets the browser coalesce them and skip to
-    // the end, so force a reflow between.
-    void n.offsetHeight;
-    n.classList.toggle('open', open);
-    n.style.maxHeight = px + 'px';
-    b.setAttribute('aria-expanded', String(open));
-  }
-  b.addEventListener('click', function(e){ e.preventDefault(); setOpen(!n.classList.contains('open')); });
-  n.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
-  window.addEventListener('resize', function(){ if(n.classList.contains('open')) n.style.maxHeight = measure() + 'px'; });
-})();
-</script>
-
-
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/shop" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 </body>
 </html>
