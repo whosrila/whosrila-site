@@ -100,7 +100,7 @@ function shape(r){
   const m=String(r||'16:9').split(':'),q=(+m[0]/+m[1])||16/9;
   wf.style.aspectRatio=m[0]+'/'+m[1];
   // as big as fits: full column width, unless the height would push the caption off screen
-  wf.style.width=mob()?`min(100%, calc(58vh * ${q.toFixed(4)}))`:`min(100%, calc((100vh - var(--hb) - var(--fb) - 240px) * ${q.toFixed(4)}))`;
+  wf.style.width=mob()?`min(100%, calc(${q<1?'50vh':'46vh'} * ${q.toFixed(4)}))`:`min(100%, calc((100vh - var(--hb) - var(--fb) - 240px) * ${q.toFixed(4)}))`;
 }
 function stopVideo(){
   clearTimeout(autoT);
@@ -239,9 +239,14 @@ function showPage(h){
   const key={song:'/music',epk:'/press',kits:'/press',playlists:'/whofasound'}[h]||'/'+h;
   $$('.bar nav a,.tabs a').forEach(a=>{const on=a.getAttribute('href')===key;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 }
+let backTo=null;
 function go(first){
   const r=route(location.pathname)||['home'];let [h,arg]=r;
-  if(h==='song')fillSong(arg);
+  if(h==='song'){fillSong(arg);const fr=cur&&cur!=='song'?cur:null;
+    if(fr||!backTo){backTo=fr==='shop'?['/shop','Back to shop']:fr==='watch'?['/watch','Back to watch']:fr==='home'?['/','Back home']:['/music','Back to music']}
+    $$('#p-song .back:not(.all)').forEach(a=>{a.href=backTo[0];a.textContent='\u2190 '+backTo[1];let n=a.nextElementSibling;const want=backTo[0]!=='/music';
+      if(want&&!(n&&n.classList.contains('all'))){n=document.createElement('a');n.className='back all';n.href='/music';n.textContent='All music';a.after(n)}
+      if(!want&&n&&n.classList.contains('all'))n.remove()});}
   if(h==='epk')fillEpk(arg);
   document.title=h==='song'?S(arg).t+' \u2014 '+SITE:h==='epk'?S(arg).t+' press kit \u2014 '+SITE:TITLES[h];
   const key=h+(arg||'')+(h==='watch'?location.search:'');if(key===curFull)return;curFull=key;

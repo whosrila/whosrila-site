@@ -416,3 +416,16 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
 #p-shop{position:absolute}
 .totop{position:absolute;right:16px;bottom:16px;z-index:8;width:44px;height:44px;border-radius:50%;border:1.5px solid #000;background:var(--y);font:700 18px Inter,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px) scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
+.back.all{margin-left:14px;color:var(--mute)}
+/* phone watch: tabs on top, roomy player, list below */
+@media(max-width:760px){
+ #p-watch.on{display:flex;flex-direction:column;gap:0;padding-top:0}
+ #p-watch .feat,#p-watch .col{display:contents}
+ #p-watch .whead{display:none}
+ #p-watch .chips{order:1;position:sticky;top:0;z-index:4;background:#fff;padding:14px 16px;margin:0 -16px}
+ #p-watch .player{order:2;align-self:center;margin-top:4px}
+ #p-watch .wcap{order:3;margin:14px 0 22px}
+ #p-watch .vlist{order:4;padding-bottom:24px}
+ #p-press .col::before{background-position:center 40%}
+}
+@media(max-width:760px){#p-watch .chips,#p-watch .player,#p-watch .wcap,#p-watch .vlist{flex:none}#p-watch .player{max-width:100%}}
