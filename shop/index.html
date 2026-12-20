@@ -472,9 +472,9 @@ var WR_SECTIONS = [
         '<div class="card-art"><img src="' + esc(item.img) + '" alt="' + esc(item.name) +
           '" loading="lazy"></div>' +
         '<div class="card-meta"><span class="card-name">' + esc(item.name) + '</span>' +
-          /* No price until one is decided. Inventing a number on a
-             "Coming soon" item would be a promise nobody made. */
-          (item.price != null ? '<span class="card-price">' + money(item.price) + '</span>' : '') +
+          /* The Buy button already shows the price, so the title row only
+             carries one for a "Coming soon" item that has a decided price. */
+          (soon && item.price != null ? '<span class="card-price">' + money(item.price) + '</span>' : '') +
         '</div>' +
         (item.sub ? '<div class="card-sub">' + esc(item.sub) + '</div>' : '') +
         (soon
