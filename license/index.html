@@ -19,106 +19,13 @@
 <meta name="twitter:title" content="Download Licence — WHOSRILA">
 <meta name="twitter:description" content="What you can and cannot do with a WHOSRILA digital download.">
 <meta name="twitter:image" content="https://whosrila.com/images/art-madeyou.jpg">
-<style>
-  :root{
-    --ink:#0A0A0A; --ink-2:#161616; --paper:#F4F4F2; --paper-dim:#8C8C8C;
-    --red:#D71920; --cyan:#35D6C4; --line:rgba(244,244,242,0.14); --maxw:1140px;
-    --f-display:'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-body:'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-mono:'Helvetica Neue', Helvetica, Arial, sans-serif;
-  }
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
-  }
-  body{ margin:0; background:var(--ink); color:var(--paper);
-    font-family:var(--f-body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  a{ color:inherit; text-decoration:none; }
-  img,svg{ display:block; max-width:100%; }
-  ::selection{ background:var(--red); color:var(--ink); }
-  :focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
-  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
-
-  header.site{ position:sticky; top:0; z-index:50; background:rgba(10,10,10,0.86);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  .navrow{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; }
-  .wordmark img{ height:34px; width:auto; display:block; }
-@media (min-width:760px){ .wordmark img{ height:38px; } }
-  nav.links{ display:flex; gap:28px; font-family:var(--f-mono); font-size:13px;
-    letter-spacing:.06em; text-transform:uppercase; }
-  nav.links a{ opacity:.78; transition:opacity .2s; border-bottom:1px solid transparent; padding-bottom:3px; }
-  nav.links a:hover{ opacity:1; border-color:var(--red); }
-
-  main{ padding:72px 0 96px; }
-  .stamp{ font-family:var(--f-mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--red); display:inline-flex; align-items:center; gap:10px; }
-  .stamp::before{ content:"\25B8"; opacity:.6; font-size:10px; }
-  .stamp::after{ content:"\25C2"; opacity:.6; font-size:10px; }
-  h1,h2{ font-family:var(--f-display); font-weight:400; margin:0; letter-spacing:.01em; }
-  .page-title{ font-size:clamp(28px,4.5vw,44px); line-height:1; text-transform:uppercase; margin:16px 0 0; }
-  .h2{ font-size:clamp(20px,3vw,30px); line-height:1.02; text-transform:uppercase; }
-  .lede{ font-size:clamp(15px,2vw,18px); color:var(--paper-dim); max-width:560px; margin:0; }
-
-  .prose{ max-width:680px; }
-  .prose p{ color:rgba(244,244,242,.8); margin:0 0 16px; font-size:16px; line-height:1.7; }
-  .prose h2.sec{ margin:40px 0 14px; }
-  .prose a{ color:var(--paper); border-bottom:1px solid var(--red); }
-  .prose strong{ color:var(--paper); }
-  .plist{ margin:0 0 16px; padding-left:20px; color:rgba(244,244,242,.8); line-height:1.9; }
-
-  /* Yes/no columns. Green and red would be the obvious choice, but the
-     palette only has one accent — so the tick column borrows the cyan
-     already used for the preview highlighting and the swipe cue. */
-  .yn{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:22px 0 8px; }
-  .yn-col{ border:1px solid var(--line); border-radius:4px; padding:20px 22px; background:var(--ink-2); }
-  .yn-col h3{ font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-    margin:0 0 12px; font-weight:400; }
-  .yn-yes h3{ color:var(--cyan); }
-  .yn-no h3{ color:var(--red); }
-  .yn-col ul{ margin:0; padding-left:18px; color:rgba(244,244,242,.8); font-size:15px; line-height:1.75; }
-  @media (max-width:640px){ .yn{ grid-template-columns:1fr; gap:14px; } }
-
-  footer.mini{ background:var(--ink-2); padding:24px 28px; font-family:var(--f-mono);
-    font-size:11px; color:var(--paper-dim); }
-  footer.mini .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:0; }
-
-  /* ---------- Mobile menu — matches the rest of the site ---------- */
-  .burger{ display:none; background:none; border:0; color:inherit; font-size:22px;
-    cursor:pointer; padding:0; line-height:1;
-    transition:transform .35s cubic-bezier(.22,.61,.36,1); }
-  .burger[aria-expanded="true"]{ transform:rotate(90deg); }
-  @media (max-width:760px){ nav.links{ display:none; } .burger{ display:block; } }
-  .mobilenav{
-    display:flex; flex-direction:column; gap:0;
-    max-height:0; overflow:hidden; opacity:0;
-    border-top:0 solid var(--line);
-    transition:max-height .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, border-top-width .3s ease;
-  }
-  .mobilenav.open{ opacity:1; border-top-width:1px; }
-  .mobilenav a{ padding:16px 28px; font-family:var(--f-mono); font-size:13px;
-    letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid var(--line);
-    transform:translateY(-10px); opacity:0;
-    transition:transform .38s cubic-bezier(.22,.61,.36,1), opacity .34s ease; }
-  .mobilenav.open a{ transform:none; opacity:1; }
-  /* closing reverses: links fade first, then the panel folds */
-  .mobilenav:not(.open) a{ transition-duration:.18s; transition-delay:0s; }
-  .mobilenav.open a:nth-child(1){ transition-delay:.05s; }
-  .mobilenav.open a:nth-child(2){ transition-delay:.11s; }
-  .mobilenav.open a:nth-child(3){ transition-delay:.17s; }
-  .mobilenav.open a:nth-child(4){ transition-delay:.23s; }
-  @media (prefers-reduced-motion: reduce){
-    .mobilenav, .mobilenav a, .burger{ transition:none; }
-    .mobilenav a{ transform:none; }
-  }
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=7427cbee"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/w-doc.css?v=7cdc7b19">
 </head>
 <body>
 
-<header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop" aria-current="page">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
-
+<header class="bar"><nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav><a class="home" href="/">HOME</a><nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav></header>
+<div id="logo" aria-hidden="true"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
 <main>
   <div class="wrap prose">
     <span class="stamp">Legal</span>
@@ -235,8 +142,13 @@
 </script>
 
 
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<div class="foot"><div class="legal co"><span>&copy; 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div><div class="legal links"><nav aria-label="Social"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a></nav><nav class="small" aria-label="Legal"><a href="/epk/">Press kits</a><a href="/license" aria-current="page">Licence</a><a href="/privacy">Privacy</a></nav></div><nav class="tabs" aria-label="App"><a href="/shop">Shop</a><a href="/watch">Watch</a><a href="/" aria-label="Home"><img src="/images/logo-3d.svg" alt=""></a><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav></div>
+<!-- w-cursor -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/js/w-cursor.js?v=d9f49ad8"></script>
+<script src="/js/w-click.js?v=622a5ca0"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/w-logo.js?v=5dd94a62"></script>
+<!-- /w-cursor -->
 </body>
 </html>

@@ -84,6 +84,7 @@ def page(route, facts, body):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/js/ytplay.js?v={v['js/ytplay.js']}"></script>
 <script src="/js/w.js?v={v['js/w.js']}"></script>
+<script src="/js/w-click.js?v={ver('js/w-click.js')}"></script>
 <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
 <script type="module" src="/js/w-logo.js?v={v['js/w-logo.js']}"></script>
 <script defer src="/js/track.js?v={ver('js/track.js')}"></script>

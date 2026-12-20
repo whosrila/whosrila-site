@@ -51,14 +51,11 @@ h1,h2,h3{margin:0;letter-spacing:-.045em;line-height:.95}
 #logo.still{transition:none}
 html.cur,html.cur *{cursor:none!important}
 html.cur #logo{pointer-events:none;z-index:100}
-/* glow: a halo behind the 3D logo, pulsing with opacity/scale only (compositor-friendly) */
+/* glow: the 3D halo is drawn in WebGL (js/w-logo.js); this adds a soft silhouette shadow */
 #logo{--glow:rgba(255,190,40,.8)}
 #logo.silver{--glow:rgba(120,170,255,.75)}
-#logo::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 22px 10px var(--glow),0 0 6px 2px var(--glow);opacity:0;pointer-events:none;will-change:opacity,transform}
-html.cur #logo::before{opacity:.85;animation:glow 2.2s ease-in-out infinite}
-#logo canvas{filter:drop-shadow(0 0 3px var(--glow))}
+html.cur #logo canvas{filter:drop-shadow(0 0 4px var(--glow))}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){html.cur #logo::before{animation:none}}
 #dot{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#000;z-index:101;pointer-events:none;display:none}
 html.cur #dot{display:block}
 #logo canvas{position:absolute;left:-25%;top:-25%;width:150%!important;height:150%!important;pointer-events:none}
@@ -285,3 +282,4 @@ html.cur #dot{display:block}
 .player.on>.pill{display:none}
 .pb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:760px){.pb{grid-column:2;justify-content:flex-start}.pb .pill{min-height:36px}}
+.ripple{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid #FFB81E;box-shadow:0 0 18px rgba(255,184,30,.6),inset 0 0 12px rgba(255,184,30,.4);pointer-events:none;z-index:99;will-change:transform,opacity}

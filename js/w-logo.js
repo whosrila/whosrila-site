@@ -29,8 +29,20 @@ try{
   const silver=new THREE.MeshPhysicalMaterial({emissive:0x1a2540,color:0xF4F5F7,metalness:1,roughness:.28,clearcoat:.5,clearcoatRoughness:.06,envMapIntensity:2.6});
   const looks={gold:[gold,gold],silver:[silver,silver],both:[gold,silver]};
   const mesh=new THREE.Mesh(geo,looks.gold), meshB=new THREE.Mesh(geoB,looks.gold);
-  window.logoLook=n=>{mesh.material=meshB.material=looks[n]||looks.gold;box.classList.toggle('silver',n==='silver')};
+  window.logoLook=n=>{mesh.material=meshB.material=looks[n]||looks.gold;box.classList.toggle('silver',n==='silver');glowMat.uniforms.c.value.set(n==='silver'?0x8FB4FF:0xFFB81E)};
   const rig=new THREE.Group(); rig.add(mesh,meshB); scene.add(rig);
+  // 3D glow: a slightly larger shell of the same logo, drawn from the inside with a fresnel
+  // falloff, so the halo hugs the letters and turns with the logo on every axis.
+  const glowMat=new THREE.ShaderMaterial({
+    uniforms:{c:{value:new THREE.Color(0xFFB81E)},k:{value:1}},
+    vertexShader:'varying float f;void main(){vec3 n=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);f=pow(clamp(.72-dot(n,normalize(-mv.xyz)),0.,1.),2.2);gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'uniform vec3 c;uniform float k;varying float f;void main(){gl_FragColor=vec4(c,f*k);}',
+    side:THREE.BackSide,transparent:true,depthWrite:false
+  });
+  const halo=new THREE.Group();
+  [geo,geoB].forEach(g=>{const m=new THREE.Mesh(g,glowMat);m.scale.setScalar(1.16);m.renderOrder=-1;halo.add(m)});
+  rig.add(halo);
+  window.logoGlow=(col,k)=>{if(col!=null)glowMat.uniforms.c.value.set(col);if(k!=null)glowMat.uniforms.k.value=k};
   const key=new THREE.DirectionalLight(0xffffff,1.2); key.position.set(-600,800,1000); scene.add(key);
   const cam=new THREE.PerspectiveCamera(26,786/800,10,10000);
   const ext=800*1.5;
@@ -78,6 +90,7 @@ ren.setPixelRatio(Math.min(devicePixelRatio,2));
       rig.rotation.z=spin.z+Math.sin(t*.4)*.04-lean*.012;
       rig.position.y=Math.sin(t*1.1)*12*(1-hover*.8);
     }
+    glowMat.uniforms.k.value=(still.matches?.9:.75+.25*Math.sin(t*2.8))*(window.glowBoost||1);window.glowBoost=1+((window.glowBoost||1)-1)*Math.exp(-3*dt);
     ren.render(scene,cam);
   });
 }catch(e){box.classList.remove('gl')}
