@@ -46,7 +46,7 @@ for name in PAGES:
         t = re.sub(r'<div class="foot">.*?<nav class="tabs".*?</nav></div>\s*', foot, t, count=1, flags=re.S)
     # old mobile-menu script hooks are harmless; add the cursor before </body>
     cur = ('<!-- w-cursor -->\n<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>\n'
-           '<script src="/js/w-cursor.js?v=%s"></script>\n<script src="/js/w-click.js?v=' + ver('js/w-click.js') + '"></script>\n'
+           '<script src="/js/w-cursor.js?v=%s"></script>\n<script src="/js/w-click.js?v=' + ver('js/w-click.js') + '"></script>\n<script src="/js/w-hover.js?v=' + ver('js/w-hover.js') + '"></script>\n'
            '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>\n'
            '<script type="module" src="/js/w-logo.js?v=%s"></script>\n<!-- /w-cursor -->\n') % (ver('js/w-cursor.js'), ver('js/w-logo.js'))
     t = t.replace('</body>', cur + '</body>', 1)
