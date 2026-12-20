@@ -16,7 +16,7 @@ def chrome(cur):
     small = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == '/' + cur else '', t)
                     for h, t in [('/epk/', 'Press kits'), ('/license', 'Licence'), ('/privacy', 'Privacy')])
     head = ('<header class="bar"><nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav>'
-            '<a class="home" href="/">HOME</a>'
+            '<a class="home" href="/" aria-label="Home"></a>'
             '<nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav></header>\n'
             '<div id="logo" aria-hidden="true"><img class="fb" src="/images/logo-3d.svg" alt=""></div>\n')
     foot = ('<div class="foot"><div class="legal co"><span>&copy; 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div>'

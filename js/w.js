@@ -274,7 +274,8 @@ const tStart=performance.now();let xTo,yTo,lx=0,started=false,dockedAt=0,typing=
 const sock=()=>$('[data-slot="d"]');
 function enterCursor(e){
   if(window.cursorMode||!G||!fine.matches||RM.matches)return;
-  window.cursorMode=true;dockedAt=0;document.documentElement.classList.add('cur');document.documentElement.classList.remove('docked');
+  const wasDocked=!!dockedAt;
+  window.cursorMode=true;window.logoDocked=false;dockedAt=0;document.documentElement.classList.add('cur');document.documentElement.classList.remove('docked');
   const r=logo.getBoundingClientRect();
   G.killTweensOf(logo);
   if(!started){Object.assign(logo.style,{left:'0px',top:'0px'});G.set(logo,{x:r.left,y:r.top,scale:1,transformOrigin:'50% 50%'});started=true;
@@ -282,17 +283,19 @@ function enterCursor(e){
   G.to(logo,{width:CS,duration:.5,ease:'power3.inOut'});
   xTo=G.quickTo(logo,'x',{duration:.45,ease:'power3'});yTo=G.quickTo(logo,'y',{duration:.45,ease:'power3'});
   xTo(e.clientX-CS/2);yTo(e.clientY-CS/2);
+  if(wasDocked)G.fromTo(logo,{scale:1.3},{scale:1,duration:.45,ease:'back.out(3)'});   // pops out of the slot
   window.logoSpin&&window.logoSpin(1);
 }
 function dock(){
   if(!started)return;
   const s=sock();if(!s||!s.offsetParent)return;
-  window.cursorMode=false;dockedAt=performance.now();
+  window.cursorMode=false;window.logoDocked=true;dockedAt=performance.now();
   document.documentElement.classList.remove('cur');document.documentElement.classList.add('docked');
-  const r=s.getBoundingClientRect(),w=r.width-6;
+  const r=s.getBoundingClientRect();
   G.killTweensOf(logo);
-  G.to(logo,{x:r.left+3,y:r.top+3+(r.height-6-w*800/786)/2,width:w,scale:1,duration:RM.matches?0:.6,ease:'power3.inOut'});
-  window.logoSpin&&window.logoSpin(1);window.glowBoost=2;
+  // pops into its logo-shaped slot: overshoots a touch, then sits flush
+  G.to(logo,{x:r.left,y:r.top,width:r.width,scale:1,duration:RM.matches?0:.55,ease:'back.out(1.6)'});
+  window.glowBoost=1.8;
 }
 window.wrDock=dock;
 document.addEventListener('click',e=>{if(started&&e.target.closest('[data-slot="d"]'))dock()});
