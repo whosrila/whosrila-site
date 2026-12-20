@@ -21,6 +21,8 @@ const who=s=>solo(s)?'WHOSRILA':s.m;
 const cell=([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
 const buyOf=s=>s.buy||s.itunes;
 const priceOf=s=>s.buy?'$2.99':'iTunes';
+const addBtn=(s,label,cls)=>`<button class="${cls}" type="button" data-cart-add data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}" data-label="${esc(label)}">${esc(label)}</button>`;
+const cartSync=()=>{window.WRCart&&window.WRCart.render()};
 
 /* ---------- song + press kit pages ---------- */
 function fillSong(k){
@@ -35,12 +37,12 @@ function fillSong(k){
   $('#sFacts').innerHTML=f.map(cell).join('');
   const v=vids.find(x=>x.id===s.yt);
   $('#sBuy').innerHTML=`<button class="pill k" type="button" data-play="${k}">\u25b6 Play</button>`+
-    (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:''):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
+    (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pid?addBtn(s,'Add to cart','pill'):'')+(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:''):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
     (s.yt?(v?`<a class="pill" href="/watch?v=${s.yt}">Watch video</a>`:`<a class="pill" href="https://www.youtube.com/watch?v=${s.yt}" ${ext}>Watch video</a>`):'')+
     `<a class="pill" href="/epk/${k}/">Press kit</a>`;
   $('#plat').innerHTML=s.plats.map(([n,u])=>`<a href="${esc(u)}" ${ext}>${esc(n)}<span>Play \u2192</span></a>`).join('');
   $('#sLyr').innerHTML=s.lyr.length?'<h3>Lyrics</h3>'+s.lyr.map(p=>`<p>${esc(p)}</p>`).join(''):'';
-  $('#p-song .scroll').scrollTop=0;
+  $('#p-song .scroll').scrollTop=0;cartSync();
   return true;
 }
 function fillEpk(k){
@@ -61,15 +63,15 @@ function fillEpk(k){
 /* ---------- music list ---------- */
 let selK='madeyou';
 function drawRows(){
-  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button><a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
+  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?addBtn(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
 }
-drawRows();
+drawRows();cartSync();
 $('#mRows').addEventListener('click',e=>{
   const r=e.target.closest('.song');if(!r||e.target.closest('a,button'))return;
   if(r.dataset.k===selK&&!mob()){nav('/'+selK);return}
   selK=r.dataset.k;const s=S(selK);
   $('#mImg').src=s.img;$('#mOpen').href='/'+selK;$('#mT').textContent=s.t;$('#mM').textContent=s.m+' \u00b7 '+s.d;
-  drawRows();
+  drawRows();cartSync();
   if(mob())nav('/'+selK);
 });
 $('#mPlay').addEventListener('click',()=>play(selK));
@@ -77,7 +79,7 @@ $('#mPlay').addEventListener('click',()=>play(selK));
 /* ---------- shop ---------- */
 const forSale=songs.filter(s=>s.buy);
 $('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
-$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span><a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a></div></div>`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?addBtn(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
 
 /* ---------- press kits ---------- */
 $('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');
@@ -235,15 +237,13 @@ function go(first){
   if(h===cur){const pg=$('#p-'+h);if(G&&!first)G.fromTo(parts(pg),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.4,stagger:.03,ease:'power3.out',clearProps:'transform,opacity,visibility'});return}
   const from=cur,old=from&&$('#p-'+from),pg=$('#p-'+h);
   if(tl)tl.progress(1).kill();
-  if(!G||first){cur=h;showPage(h);pg.style.opacity=1;snap(h==='home'?$('#spot'):slot());return}
+  if(!G||first){cur=h;showPage(h);pg.style.opacity=1;snap(slot());return}
   if(from==='home'||h==='home')window.logoSpin&&window.logoSpin(h==='home'?1:-1);
   const rm=RM.matches;
   tl=G.timeline();
   tl.to(parts(old),{autoAlpha:0,y:rm?0:-10,duration:rm?.12:.2,ease:'power2.in',stagger:rm?0:.015});
-  if(from==='home')flipTo(slot(),tl,'<');
   tl.add(()=>{cur=h;showPage(h);G.set(pg,{opacity:1});G.set(parts(pg),{autoAlpha:0,y:rm?0:18});G.set(parts(old),{clearProps:'all'})});
-  if(h==='home')tl.add(()=>{if(started)dock();else flipTo($('#spot'),G.timeline(),0)});
-  else tl.add(()=>snap(slot()));
+  tl.add(()=>snap(slot()));
   tl.add(()=>G.to(parts(pg),{autoAlpha:1,y:0,duration:rm?.15:.55,ease:'power3.out',stagger:rm?0:.045,clearProps:'transform,opacity,visibility'}),h==='home'?'+=0.25':'>');
 }
 function nav(url){
@@ -262,7 +262,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('popstate',()=>go());
 logo.addEventListener('click',()=>{if(window.logoDragged)return;if(cur==='home')window.logoSpin&&window.logoSpin(1);else nav('/')});
-addEventListener('resize',()=>{if(cur&&!started)snap(cur==='home'?$('#spot'):slot())});
+addEventListener('resize',()=>{if(cur&&!started)snap(slot())});
 
 /* ---------- 3D cursor ----------
    After the Home intro the gold logo leaves the page and follows the mouse.
@@ -320,4 +320,9 @@ addEventListener('pointerdown',()=>{if(window.cursorMode){window.logoSpin&&windo
 
 setMini(S('madeyou'));
 go(true);
+// desktop: the logo starts sitting in its slot in the menu and pops out as soon as the mouse moves over the page
+if(G&&fine.matches&&!RM.matches){
+  const r=logo.getBoundingClientRect();Object.assign(logo.style,{left:'0px',top:'0px'});G.set(logo,{x:r.left,y:r.top,transformOrigin:'50% 50%'});
+  started=true;dock();dockedAt=performance.now()-1000;
+}
 })();

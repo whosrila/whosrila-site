@@ -212,6 +212,89 @@ async function handleFile(url, env) {
   return new Response(object.body, { headers });
 }
 
+
+/**
+ * Cart checkout. The shop posts the product names in the cart; this builds
+ * one Stripe Checkout Session with a line per song, so a fan pays once for
+ * several. Prices come from Stripe itself (looked up by product name), never
+ * from the browser, so nobody can edit the cart into a cheaper order.
+ * Pay-what-you-want prices are skipped: Stripe only allows those alone.
+ * The session redirects to the same /download/ page the payment links use,
+ * and resolveOrder above already hands over every file in the order.
+ */
+const MAX_CART = 20;
+
+async function stripe(path, env, body) {
+  const res = await fetch("https://api.stripe.com/v1/" + path, {
+    method: body ? "POST" : "GET",
+    headers: {
+      Authorization: "Bearer " + env.STRIPE_SECRET_KEY,
+      ...(body ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+    },
+    body: body ? body.toString() : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) console.error("stripe", path, res.status, JSON.stringify(data.error || data));
+  return { ok: res.ok, data };
+}
+
+async function priceMap(env) {
+  // name -> fixed price id, for active one-off prices of active products
+  const map = {};
+  let after = "";
+  for (let page = 0; page < 5; page++) {
+    const { ok, data } = await stripe(
+      "prices?active=true&type=one_time&limit=100&expand[]=data.product" + after, env);
+    if (!ok) return null;
+    for (const p of data.data || []) {
+      const prod = p.product;
+      if (!prod || typeof prod !== "object" || !prod.active) continue;
+      if (p.custom_unit_amount || p.unit_amount == null) continue;
+      if (!(prod.name in map)) map[prod.name] = p.id;
+    }
+    if (!data.has_more) break;
+    after = "&starting_after=" + data.data[data.data.length - 1].id;
+  }
+  return map;
+}
+
+async function handleCheckout(request, env) {
+  let names;
+  try {
+    names = (await request.json()).items;
+  } catch {
+    return json({ error: "Your cart could not be read." }, 400);
+  }
+  if (!Array.isArray(names)) return json({ error: "Your cart could not be read." }, 400);
+  names = [...new Set(names.filter((n) => typeof n === "string" && n in CATALOG))];
+  if (!names.length) return json({ error: "Your cart is empty." }, 400);
+  if (names.length > MAX_CART) return json({ error: "Too many items in one order." }, 400);
+
+  const prices = await priceMap(env);
+  if (!prices) return json({ error: "We could not reach Stripe just now. Try again shortly." }, 502);
+
+  const form = new URLSearchParams();
+  form.set("mode", "payment");
+  form.set("success_url", "https://whosrila.com/download/?session_id={CHECKOUT_SESSION_ID}");
+  form.set("cancel_url", "https://whosrila.com/shop/?cart=open");
+  let i = 0;
+  for (const n of names) {
+    if (!prices[n]) {
+      console.error("no fixed price for", n);
+      return json({ error: n.replace("WHOSRILA - ", "") + " can't be bought in a cart yet. Buy it on its own for now." }, 409);
+    }
+    form.set("line_items[" + i + "][price]", prices[n]);
+    form.set("line_items[" + i + "][quantity]", "1");
+    i++;
+  }
+
+  const { ok, data } = await stripe("checkout/sessions", env, form);
+  if (!ok || !data.url) {
+    return json({ error: "Checkout could not start just now. Try again shortly." }, 502);
+  }
+  return json({ url: data.url });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -221,17 +304,18 @@ export default {
         status: 204,
         headers: {
           "access-control-allow-origin": CORS_ORIGIN,
-          "access-control-allow-methods": "GET, OPTIONS",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "content-type",
           "access-control-max-age": "86400",
         },
       });
     }
 
-    if (request.method !== "GET") {
-      return json({ error: "Method not allowed." }, 405);
-    }
-
     try {
+      if (request.method === "POST" && url.pathname === "/api/checkout") {
+        return await handleCheckout(request, env);
+      }
+      if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
       if (url.pathname === "/api/order") return await handleOrder(url, env);
       if (url.pathname === "/api/file")  return await handleFile(url, env);
     } catch (err) {
