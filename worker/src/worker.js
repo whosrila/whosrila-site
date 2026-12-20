@@ -223,6 +223,7 @@ async function handleFile(url, env) {
  * and resolveOrder above already hands over every file in the order.
  */
 const MAX_CART = 20;
+const MAX_CENTS = 50000; // $500 per item, a guard against typos
 
 async function stripe(path, env, body) {
   const res = await fetch("https://api.stripe.com/v1/" + path, {
@@ -250,7 +251,7 @@ async function priceMap(env) {
       const prod = p.product;
       if (!prod || typeof prod !== "object" || !prod.active) continue;
       if (p.custom_unit_amount || p.unit_amount == null) continue;
-      if (!(prod.name in map)) map[prod.name] = p.id;
+      if (!(prod.name in map)) map[prod.name] = { id: p.id, amount: p.unit_amount, currency: p.currency, product: prod.id };
     }
     if (!data.has_more) break;
     after = "&starting_after=" + data.data[data.data.length - 1].id;
@@ -259,14 +260,24 @@ async function priceMap(env) {
 }
 
 async function handleCheckout(request, env) {
-  let names;
+  // items: product names, or {id, amount} where amount is what the fan chose to
+  // pay in dollars (pay what you want). The amount is never trusted below the
+  // song's own Stripe price, and is capped so a typo can't charge hundreds.
+  let raw;
   try {
-    names = (await request.json()).items;
+    raw = (await request.json()).items;
   } catch {
     return json({ error: "Your cart could not be read." }, 400);
   }
-  if (!Array.isArray(names)) return json({ error: "Your cart could not be read." }, 400);
-  names = [...new Set(names.filter((n) => typeof n === "string" && n in CATALOG))];
+  if (!Array.isArray(raw)) return json({ error: "Your cart could not be read." }, 400);
+  const want = {};
+  for (const it of raw) {
+    const id = typeof it === "string" ? it : it && it.id;
+    if (typeof id !== "string" || !(id in CATALOG) || id in want) continue;
+    const amt = it && typeof it === "object" ? Number(it.amount) : NaN;
+    want[id] = Number.isFinite(amt) ? Math.round(amt * 100) : null;
+  }
+  const names = Object.keys(want);
   if (!names.length) return json({ error: "Your cart is empty." }, 400);
   if (names.length > MAX_CART) return json({ error: "Too many items in one order." }, 400);
 
@@ -283,7 +294,15 @@ async function handleCheckout(request, env) {
       console.error("no fixed price for", n);
       return json({ error: n.replace("WHOSRILA - ", "") + " can't be bought in a cart yet. Buy it on its own for now." }, 409);
     }
-    form.set("line_items[" + i + "][price]", prices[n]);
+    const p = prices[n], cents = want[n];
+    if (cents != null && cents > p.amount) {
+      if (cents > MAX_CENTS) return json({ error: "The most you can pay for one item here is $" + MAX_CENTS / 100 + "." }, 400);
+      form.set("line_items[" + i + "][price_data][currency]", p.currency);
+      form.set("line_items[" + i + "][price_data][product]", p.product);
+      form.set("line_items[" + i + "][price_data][unit_amount]", String(cents));
+    } else {
+      form.set("line_items[" + i + "][price]", p.id);
+    }
     form.set("line_items[" + i + "][quantity]", "1");
     i++;
   }

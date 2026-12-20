@@ -7,7 +7,9 @@
    Any element with [data-cart-add] adds an item:
      data-id    exact Stripe product name, e.g. "WHOSRILA - Made You"
      data-name  shown name   data-price  number   data-img  cover URL
-     data-link  that item's own payment link   data-label  button text */
+     data-link  that item's own payment link   data-label  button text
+     data-pwyw  "1" = add and open the cart on the amount, to pay what you want
+   Each line in the cart takes an amount: the song's price is the minimum. */
 (function(){
   'use strict';
   var WORKER='https://whosrila-downloads.whosrila.workers.dev', KEY='wr_cart';
@@ -31,16 +33,36 @@
   var L=pan.querySelector('.wc-ls'),T=pan.querySelector('.wc-t'),GO=pan.querySelector('.wc-go'),E=pan.querySelector('.wc-err');
 
   function has(id){return items.some(function(i){return i.id===id})}
+  function amt(i){var a=+i.amount;return a>=+i.price?a:(+i.price||0)}
+  function focusAmt(id){setTimeout(function(){var f=pan.querySelector('[data-amt="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(f){f.focus();f.select()}},380)}
+  // fly the artwork from the button into the cart
+  function fly(from){
+    var G=window.gsap,src=from.closest('.item,.song,.bundle,#p-song,.hero');src=src&&src.querySelector('img');
+    var to=[].slice.call(document.querySelectorAll('[data-cart-open]')).filter(function(b){return b.offsetParent})[0];
+    if(!G||!src||!to||matchMedia('(prefers-reduced-motion:reduce)').matches){bump();return}
+    var a=src.getBoundingClientRect(),b=to.getBoundingClientRect(),c=src.cloneNode();c.className='wc-fly';c.removeAttribute('id');
+    var s=Math.min(120,a.width);Object.assign(c.style,{left:(a.left+a.width/2-s/2)+'px',top:(a.top+a.height/2-s/2)+'px',width:s+'px',height:s+'px'});document.body.appendChild(c);
+    var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+    G.timeline({onComplete:function(){c.remove();bump()}})
+      .to(c,{x:dx,duration:.7,ease:'power1.inOut'},0)
+      .to(c,{y:Math.min(dy,0)-90,duration:.3,ease:'power2.out'},0)
+      .to(c,{y:dy,duration:.4,ease:'power2.in'},.3)
+      .to(c,{scale:.16,rotation:20,duration:.7,ease:'power2.in'},0)
+      .to(c,{opacity:0,duration:.12},.6);
+  }
   function render(){
     document.querySelectorAll('.wc-n').forEach(function(n){n.textContent=items.length});
     document.documentElement.classList.toggle('has-cart',items.length>0);
-    T.textContent=money(items.reduce(function(s,i){return s+(+i.price||0)},0));
+    T.textContent=money(items.reduce(function(s,i){return s+amt(i)},0));
     GO.disabled=!items.length;
     L.innerHTML=items.length?items.map(function(i){
-      return '<li><img src="'+esc(i.img)+'" alt=""><span class="wc-nm">'+esc(i.name)+'</span><span>'+money(+i.price||0)+'</span><button class="wc-rm" type="button" data-rm="'+esc(i.id)+'" aria-label="Remove '+esc(i.name)+'">Remove</button></li>'}).join('')
+      return '<li><img src="'+esc(i.img)+'" alt=""><span class="wc-nm">'+esc(i.name)+'<small>Pay what you want \u00b7 min '+money(+i.price)+'</small></span>'+
+        '<label class="wc-amt"><span>$</span><input type="number" inputmode="decimal" min="'+i.price+'" max="500" step="0.01" value="'+amt(i).toFixed(2)+'" data-amt="'+esc(i.id)+'" aria-label="Amount for '+esc(i.name)+', minimum '+money(+i.price)+'"></label>'+
+        '<button class="wc-rm" type="button" data-rm="'+esc(i.id)+'" aria-label="Remove '+esc(i.name)+'">\u00d7</button></li>'}).join('')
       :'<li class="wc-em">Your cart is empty. Add songs from Music or Shop.</li>';
     document.querySelectorAll('[data-cart-add]').forEach(function(b){
       var inCart=has(b.getAttribute('data-id'));
+      if(b.hasAttribute('data-pwyw'))return;
       b.classList.toggle('in',inCart);
       b.textContent=inCart?'In cart \u2713':(b.getAttribute('data-label')||'Add to cart');
     });
@@ -53,16 +75,29 @@
     var a=e.target.closest('[data-cart-add]');
     if(a){
       e.preventDefault();e.stopPropagation();
-      var id=a.getAttribute('data-id');
-      if(has(id)){open();return}
+      var id=a.getAttribute('data-id'),pw=a.getAttribute('data-pwyw')==='1';
+      if(has(id)){open();if(pw)focusAmt(id);return}
       items.push({id:id,name:a.getAttribute('data-name'),price:parseFloat(a.getAttribute('data-price')),img:a.getAttribute('data-img'),link:a.getAttribute('data-link')});
-      save();render();bump();track('AddToCart',{song:a.getAttribute('data-name')});
+      save();render();track('AddToCart',{song:a.getAttribute('data-name')});
+      if(pw){open();focusAmt(id)}else fly(a);
       return;
     }
     if(e.target.closest('[data-cart-open]')){e.preventDefault();open();return}
     var rm=e.target.closest('[data-rm]');
     if(rm){var rid=rm.getAttribute('data-rm');items=items.filter(function(i){return i.id!==rid});save();render()}
   },true);
+  pan.addEventListener('change',function(e){
+    var f=e.target.closest('[data-amt]');if(!f)return;
+    var it=items.filter(function(i){return i.id===f.getAttribute('data-amt')})[0];if(!it)return;
+    var v=Math.round(parseFloat(f.value)*100)/100;
+    if(!(v>=it.price))v=it.price;if(v>500)v=500;
+    it.amount=v;f.value=v.toFixed(2);save();
+    T.textContent=money(items.reduce(function(s,i){return s+amt(i)},0));
+  });
+  pan.addEventListener('input',function(e){
+    var f=e.target.closest('[data-amt]');if(!f)return;
+    T.textContent=money(items.reduce(function(s,i){var v=i.id===f.getAttribute('data-amt')?parseFloat(f.value):amt(i);return s+(v>=i.price?v:i.price)},0));
+  });
   dim.addEventListener('click',close);
   pan.querySelector('.wc-x').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
@@ -70,9 +105,10 @@
   GO.addEventListener('click',function(){
     if(!items.length)return;
     track('PlatformClick',{platform:'Direct',song:items.map(function(i){return i.name}).join(', ')});
-    if(items.length===1&&items[0].link){location.href=items[0].link;return}
+    var f=document.activeElement;if(f&&f.hasAttribute&&f.hasAttribute('data-amt'))f.dispatchEvent(new Event('change',{bubbles:true}));
+    if(items.length===1&&items[0].link&&amt(items[0])<=items[0].price){location.href=items[0].link;return}
     GO.disabled=true;GO.textContent='Opening checkout\u2026';E.textContent='';
-    fetch(WORKER+'/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:items.map(function(i){return i.id})})})
+    fetch(WORKER+'/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:items.map(function(i){return{id:i.id,amount:amt(i)}})})})
       .then(function(r){return r.json()}).then(function(d){
         if(d&&d.url){location.href=d.url;return}
         throw new Error((d&&d.error)||'Checkout could not start.');
