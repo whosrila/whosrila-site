@@ -43,12 +43,12 @@
     var a=src.getBoundingClientRect(),b=to.getBoundingClientRect(),c=src.cloneNode();c.className='wc-fly';c.removeAttribute('id');
     var s=Math.min(120,a.width);Object.assign(c.style,{left:(a.left+a.width/2-s/2)+'px',top:(a.top+a.height/2-s/2)+'px',width:s+'px',height:s+'px'});document.body.appendChild(c);
     var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+    // magnet: a small lift, then it is pulled in, speeding up as it nears the cart
     G.timeline({onComplete:function(){c.remove();bump()}})
-      .to(c,{x:dx,duration:.7,ease:'power1.inOut'},0)
-      .to(c,{y:Math.min(dy,0)-90,duration:.3,ease:'power2.out'},0)
-      .to(c,{y:dy,duration:.4,ease:'power2.in'},.3)
-      .to(c,{scale:.16,rotation:20,duration:.7,ease:'power2.in'},0)
-      .to(c,{opacity:0,duration:.12},.6);
+      .to(c,{y:-14,scale:1.04,duration:.28,ease:'power2.out'},0)
+      .to(c,{x:dx,y:dy,duration:1.05,ease:'power3.in'},.28)
+      .to(c,{scale:.12,duration:1.05,ease:'power2.in'},.28)
+      .to(c,{opacity:0,duration:.15},1.2);
   }
   function render(){
     document.querySelectorAll('.wc-n').forEach(function(n){n.textContent=items.length});
