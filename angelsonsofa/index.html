@@ -2,345 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0A0907">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Angels On A Sofa — WHOSRILA</title>
 <meta name="description" content="A collaboration with Pascal Pressure &amp; Justice Case. Out now.">
-<!-- Open Graph tags help this page look right when shared/linked in ad platforms -->
+<link rel="canonical" href="https://whosrila.com/angelsonsofa">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WHOSRILA">
 <meta property="og:title" content="Angels On A Sofa — WHOSRILA">
 <meta property="og:description" content="A collaboration with Pascal Pressure &amp; Justice Case. Out now.">
-<meta property="og:type" content="music.song">
 <meta property="og:image" content="https://whosrila.com/images/art-angels.jpg">
 <meta property="og:url" content="https://whosrila.com/angelsonsofa">
-<meta property="og:site_name" content="WHOSRILA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Angels On A Sofa — WHOSRILA">
 <meta name="twitter:description" content="A collaboration with Pascal Pressure &amp; Justice Case. Out now.">
 <meta name="twitter:image" content="https://whosrila.com/images/art-angels.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=46601522">
-<style>
-:root{
-  /* Black and silver, taken from the cover: chrome lettering and a white
-     light on the chain against a near-black ground. Flipped dark, so the
-     corrections at the end of this <style> are load-bearing. */
-  --ink:        #EDEDED;
-  --ink-2:      #0B0B0B;
-  --paper:      #030303;
-  --paper-dim:  #A3A3A3;
-  --red:        #D4D4D4;
-  --line:       rgba(237,237,237,0.13);
-  --silver-hi:  #F2F2F2;
-  --card:       #0C0C0C;
-
-  --f-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --f-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --f-mono: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-@media (max-width:760px){
-  nav.links{ display:none; }
-  .burger{ display:block; }
-}
-
-.song-media{ width:100%; margin:0 0 18px; }
-.song-media--art{
-  border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--ink-2);
-}
-.song-media--art img{ display:block; width:100%; height:auto; }
-/* Music video — same click-to-load pop-out the other song pages use, so the
-   YouTube player is only fetched once someone presses play. */
-.song-media .vid-card{ display:flex; flex-direction:column; gap:9px; }
-.song-media .vid-thumb{
-  position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0;
-  border:1px solid var(--line); border-radius:6px; overflow:hidden;
-  background:var(--ink-2); cursor:pointer;
-}
-.song-media .vid-thumb img{
-  width:100%; height:100%; object-fit:cover; display:block;
-  filter:grayscale(1) contrast(1.02) brightness(1.12); transition:filter .3s, transform .4s;
-}
-.song-media .vid-thumb:hover img{ filter:none; transform:scale(1.03); }
-.song-media .vid-play{
-  position:absolute; inset:0; margin:auto; width:54px; height:54px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:rgba(10,10,10,.6); color:#F4F4F2; border:1px solid rgba(244,244,242,.5);
-  transition:background .2s, border-color .2s, transform .2s;
-}
-.song-media .vid-thumb:hover .vid-play{ background:var(--red); border-color:var(--red); transform:scale(1.07); }
-.song-media .vid-thumb iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-.song-media .vid-title{
-  font-family:var(--f-mono); font-size:10px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--paper-dim);
-}
-.lb{
-  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
-  background:rgba(6,6,6,0.94); opacity:0; transition:opacity .3s ease;
-  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-}
-.lb.open{ opacity:1; }
-.lb-panel{
-  position:relative; background:#000; overflow:hidden; border-radius:4px;
-  border:1px solid rgba(244,244,242,0.16); box-shadow:0 30px 90px rgba(0,0,0,0.7);
-  transform-origin:top left; will-change:transform;
-}
-.lb-panel iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-/* js/lightbox.js appends the title as .lb-cap; on this page the pop-out is
-   the video alone, centred, with no caption beside it */
-.lb-cap{ display:none; }
-.lb-close{
-  position:fixed; top:20px; right:24px; width:44px; height:44px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  background:rgba(20,20,20,0.8); color:#F4F4F2; border:1px solid rgba(244,244,242,0.3);
-  transition:background .2s, border-color .2s, transform .2s; z-index:2;
-}
-.lb-close:hover{ background:var(--red); border-color:var(--red); transform:rotate(90deg); }
-@media (prefers-reduced-motion: reduce){
-  .lb, .lb-panel, .song-media .vid-thumb img{ transition:none !important; }
-}
-
-.listen-list{ display:flex; flex-direction:column; gap:8px; margin:0 0 8px; }
-.lrow{
-  display:flex; align-items:center; gap:13px; width:100%;
-  padding:14px 18px; border:1px solid var(--line); border-radius:4px;
-  background:var(--paper); color:var(--ink);
-  transition:border-color .16s, transform .14s;
-}
-.lrow:hover{ border-color:var(--ink); transform:translateY(-1px); }
-.ldot{ width:9px; height:9px; border-radius:50%; flex:0 0 9px; }
-.ltext{ display:flex; flex-direction:column; gap:1px; flex:1 1 auto; min-width:0; }
-.lname{ font-weight:600; font-size:15px; line-height:1.25; }
-.lsub{
-  font-family:var(--f-mono); font-size:10px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--paper-dim);
-}
-.lgo{
-  font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--paper-dim); border:1px solid var(--line); border-radius:2px;
-  padding:6px 13px; flex:0 0 auto; transition:background .16s, color .16s, border-color .16s;
-}
-.lrow:hover .lgo{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-.lrow-buy{ border-color:var(--ink); }
-.lrow-buy .lgo{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-.lrow-buy:hover .lgo{ background:var(--red); border-color:var(--red); }
-.ldot-spotify{background:#1DB954}.ldot-apple{background:#FA243C}.ldot-itunes{background:#A855F7}
-.ldot-deezer{background:#A238FF}.ldot-tidal{background:#00D8D8}.ldot-soundcloud{background:#FF5500}
-.ldot-audiomack{background:#FFA200}.ldot-pandora{background:#3668FF}
-.ldot-amazon{background:#25D1DA}.ldot-boomplay{background:#E8112D}
-.ldot-ytm{background:#FF0000}
-@media (prefers-reduced-motion: reduce){ .lrow{ transition:none; } .lrow:hover{ transform:none; } }
-
-.preview-player{
-  display:flex; align-items:center; gap:16px;
-  padding:16px 20px; margin-bottom:16px;
-  border:1px solid var(--line); border-radius:6px; background:var(--paper);
-}
-.preview-btn{
-  width:44px; height:44px; border-radius:50%; flex-shrink:0;
-  border:2px solid var(--ink); background:transparent; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--ink); transition:background .2s, border-color .2s, color .2s;
-}
-.preview-btn:hover,.preview-btn.playing{
-  background:var(--red); border-color:var(--red); color:#fff;
-}
-.preview-meta{ display:flex; flex-direction:column; gap:2px; }
-.preview-tag{
-  font-family:var(--f-mono); font-size:11px; letter-spacing:0.14em;
-  text-transform:uppercase; color:var(--paper-dim);
-}
-
-/* ---------- Cookie consent ---------- */
-.cc{
-  position:fixed; left:16px; right:16px; bottom:16px; z-index:300;
-  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  max-width:760px; margin:0 auto; padding:16px 20px;
-  background:#141414; color:#F4F4F2; border:1px solid rgba(244,244,242,.18);
-  border-radius:6px; box-shadow:0 16px 48px rgba(0,0,0,.5);
-  opacity:0; transform:translateY(14px); transition:opacity .26s ease, transform .26s ease;
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-}
-.cc-open{ opacity:1; transform:none; }
-.cc-text{ margin:0; font-size:13.5px; line-height:1.5; flex:1 1 300px; color:rgba(244,244,242,.86); }
-.cc-text a{ color:#F4F4F2; border-bottom:1px solid #BDBDBD; }
-.cc-actions{ display:flex; gap:10px; flex:0 0 auto; }
-.cc-btn{
-  font-family:inherit; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
-  padding:10px 20px; border-radius:3px; cursor:pointer; border:1px solid rgba(244,244,242,.35);
-  background:transparent; color:#F4F4F2; transition:background .16s, color .16s, border-color .16s;
-}
-.cc-btn:hover{ border-color:#F4F4F2; }
-.cc-yes{ background:#F4F4F2; color:#0A0A0A; border-color:#F4F4F2; }
-.cc-yes:hover{ background:#BDBDBD; border-color:#BDBDBD; color:#030303; }
-@media (prefers-reduced-motion: reduce){ .cc{ transition:none; } }
-
-/* ---------- Back to top ---------- */
-.to-top{
-  position:fixed; right:20px; bottom:20px; z-index:120;
-  width:46px; height:46px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:rgba(10,10,10,.72); color:var(--paper);
-  border:1px solid rgba(244,244,242,.26);
-  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  cursor:pointer; opacity:0; transform:translateY(14px) scale(.9); pointer-events:none;
-  transition:opacity .3s ease, transform .35s cubic-bezier(.22,.61,.36,1), background .2s, border-color .2s;
-}
-.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
-.to-top:hover{ background:var(--red); border-color:var(--red); }
-.to-top svg{ display:block; }
-@media (max-width:560px){ .to-top{ right:14px; bottom:14px; width:42px; height:42px; } }
-@media (prefers-reduced-motion: reduce){ .to-top{ transition:opacity .2s ease; transform:none; } }
-/* ---------- Dark-page corrections ----------
-   Rules from site.css (and this page's own components) that render
-   same-on-same once the palette flips. Kept last so they win the cascade. */
-.logo-link img{ filter:none; }
-footer.mini a:hover{ color:var(--ink); border-color:var(--ink); }
-::selection{ background:var(--silver-hi); color:#030303; }
-.to-top{ background:rgba(12,12,12,.80); color:var(--ink); border-color:rgba(237,237,237,.26); }
-.to-top:hover{ background:var(--silver-hi); border-color:var(--silver-hi); color:#030303; }
-.song-media .vid-thumb:hover .vid-play{ background:var(--silver-hi); border-color:var(--silver-hi); color:#030303; }
-.lb-close:hover{ background:var(--silver-hi); border-color:var(--silver-hi); color:#030303; }
-
-/* Title in chrome, like the cover lettering. site.css line 38 forces
-   headings to brightness(0) — replaced here by a soft silver glow. The
-   darkest stop still clears 6:1 on the ground. */
-h1, h2, h3, .h1, .h2, .h3, .title{
-  color:var(--silver-hi);
-  background:linear-gradient(180deg, #FFFFFF 0%, #DADADA 42%, #8F8F8F 54%, #EDEDED 72%, #BFBFBF 100%);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 16px rgba(255,255,255,0.28));
-}
-.stamp{ color:#CFCFCF; }
-
-/* ---------- Ground: white light falling on black ----------
-   Mirrors the cover — a cool silver bloom behind the title and art, the
-   rest falling off to the artwork's own black. Fixed, so it reads as light
-   in the room rather than a panel that scrolls. */
-body{
-  background:
-    radial-gradient(1100px 480px at 50% 0%,  rgba(230,230,230,0.13), transparent 60%),
-    radial-gradient(700px 620px at 50% 60%,  rgba(200,200,200,0.06), transparent 64%),
-    radial-gradient(900px 700px at 50% 100%, rgba(160,160,160,0.05), transparent 62%),
-    var(--paper);
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-}
-header.site{
-  background:rgba(3,3,3,0.62);
-  -webkit-backdrop-filter:saturate(120%) blur(14px);
-  backdrop-filter:saturate(120%) blur(14px);
-  border-bottom:1px solid rgba(237,237,237,0.10);
-}
-
-/* The cover sits in its own silver halo and bleeds into the page. */
-.song-media--art{
-  border:0; border-radius:0; background:transparent;
-  filter:drop-shadow(0 0 90px rgba(255,255,255,0.16));
-}
-.song-media .vid-thumb{ border-color:rgba(237,237,237,0.14); }
-.song-media .vid-thumb img{ filter:grayscale(1) contrast(1.05); }
-
-/* ---------- Cards: frosted glass with a chrome edge ---------- */
-.lrow, .preview-player{
-  background:linear-gradient(180deg, rgba(237,237,237,0.06), rgba(237,237,237,0.018));
-  border-color:rgba(237,237,237,0.12);
-  color:var(--ink);
-}
-.lrow{ transition:border-color .18s, transform .16s, box-shadow .22s, background .18s; }
-.lrow:hover{
-  border-color:rgba(242,242,242,0.55);
-  box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 10px 30px -12px rgba(255,255,255,0.35);
-  background:linear-gradient(180deg, rgba(237,237,237,0.09), rgba(237,237,237,0.03));
-}
-.lgo{ border-color:rgba(237,237,237,0.2); }
-.lrow:hover .lgo{ background:var(--silver-hi); color:#030303; border-color:var(--silver-hi); }
-
-/* Primary action: polished silver. */
-.lrow-buy{
-  border-color:rgba(242,242,242,0.45);
-  box-shadow:0 0 28px -14px rgba(255,255,255,0.8);
-}
-.lrow-buy .lgo{
-  background:linear-gradient(180deg, #FFFFFF, #CFCFCF 55%, #A9A9A9) #CFCFCF;
-  color:#030303; border-color:#DADADA;
-}
-.lrow-buy:hover .lgo{ background:#FFFFFF; border-color:#FFFFFF; color:#030303; }
-
-/* Platform dots glow in their own brand colour. */
-.ldot{ background:currentColor; box-shadow:0 0 11px -1px currentColor, 0 0 4px currentColor; }
-.ldot-spotify{color:#1DB954}.ldot-apple{color:#FA243C}.ldot-itunes{color:#A855F7}
-.ldot-deezer{color:#A238FF}.ldot-tidal{color:#00D8D8}.ldot-soundcloud{color:#FF5500}
-.ldot-audiomack{color:#FFA200}.ldot-pandora{color:#3668FF}
-.ldot-amazon{color:#25D1DA}.ldot-boomplay{color:#E8112D}.ldot-ytm{color:#FF0000}
-.ldot-direct{color:#F2F2F2}
-
-.preview-btn{ border-color:rgba(237,237,237,0.6); color:var(--ink); }
-.preview-btn:hover,.preview-btn.playing{
-  background:var(--silver-hi); border-color:var(--silver-hi); color:#030303;
-  box-shadow:0 0 22px -4px rgba(255,255,255,0.7);
-}
-
-@media (prefers-reduced-motion: reduce){
-  .lrow{ transition:border-color .18s; }
-  .lrow:hover{ transform:none; }
-}
-/* Related songs — same block every other song page carries, in silver. */
-.song-extra{ margin-top:44px; text-align:center; }
-.song-extra h2{
-  font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-  margin:0 0 14px; font-weight:400;
-  background:none; color:#CFCFCF; -webkit-text-fill-color:#CFCFCF; filter:none;
-}
-.more-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-@media (max-width:560px){ .more-grid{ gap:8px; } }
-.more-card{ display:block; border:1px solid var(--line); border-radius:5px; overflow:hidden;
-  background:linear-gradient(180deg, rgba(237,237,237,0.06), rgba(237,237,237,0.018)) #0A0A0A;
-  transition:transform .2s cubic-bezier(.22,.61,.36,1), border-color .2s, box-shadow .2s; }
-.more-card:hover{ transform:translateY(-3px); border-color:rgba(242,242,242,0.55);
-  box-shadow:0 0 20px rgba(255,255,255,0.18); }
-.more-card img{ display:block; width:100%; aspect-ratio:1/1; object-fit:cover; }
-.more-card span{ display:block; padding:8px 9px 10px; font-size:12px; line-height:1.25; font-weight:600; color:var(--ink); }
-@media (prefers-reduced-motion: reduce){ .more-card{ transition:none; } .more-card:hover{ transform:none; } }
-/* ---------- Lyrics ----------
-   Same collapse as /madeyou: 300px showing, a fade into the page, and a
-   button that opens the rest. Section tags name who sings each part. */
-.lyrics{ margin-top:44px; }
-.lyrics h2{
-  font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-  margin:0 0 16px; font-weight:400; text-align:center;
-  background:none; color:#CFCFCF; -webkit-text-fill-color:#CFCFCF; filter:none;
-}
-.lyrics-body{
-  font-size:15px; line-height:1.75; color:var(--ink);
-  max-height:300px; overflow:hidden; position:relative;
-  transition:max-height .55s cubic-bezier(.4,0,.2,1);
-}
-.lyrics-body::after{
-  content:""; position:absolute; left:0; right:0; bottom:0; height:90px;
-  background:linear-gradient(rgba(3,3,3,0), #030303); pointer-events:none;
-  transition:opacity .3s;
-}
-.lyrics.open .lyrics-body::after{ opacity:0; }
-.lyrics-body p{ margin:0 0 22px; white-space:pre-line; }
-.lyrics-body em{ color:var(--paper-dim); }
-.ly-tag{
-  display:block; font-family:var(--f-mono); font-size:10px; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--paper-dim);
-}
-.lyrics-more{
-  display:block; width:100%; margin-top:6px; padding:11px 16px; cursor:pointer;
-  background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:3px;
-  font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
-  transition:border-color .18s, color .18s;
-}
-.lyrics-more:hover{ border-color:var(--silver-hi); color:#FFFFFF; }
-@media (prefers-reduced-motion: reduce){ .lyrics-body{ transition:none; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/w.css?v=20f0f461">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -368,340 +52,163 @@ header.site{
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=7427cbee"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
+<!-- built by tools/build-site.py from tools/shell-body.html: edit those, not this file -->
+<header class="bar">
+  <nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav>
+  <span class="slot" data-slot="d"></span>
+  <nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav>
+</header>
 
-<header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
+<div id="logo" class="still" role="link" tabindex="0" aria-label="Home" title="Home"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
 
-<main>
-  <div class="wrap sp-wrap">
-<a class="sp-back" href="/#music" onclick="try{var r=document.referrer;if(r&&new URL(r).origin===location.origin&&history.length>1){history.back();return false;}}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
-    <div class="sp-grid">
-    <div class="sp-head">
-    <span class="stamp">Single &middot; Out Now</span>
-    <h1 class="title">Angels On A Sofa</h1>
-    <p class="hook">A collaboration with Pascal Pressure &amp; Justice Case &mdash; out now.</p>
+<div class="stage">
+
+<main class="page" id="p-home" data-song="Made You">
+  <div id="spot"></div>
+  <div class="hero">
+    <a href="/madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
+    <div class="l"><span class="out">Out now</span><h1>Made You</h1><span>New single · 2:45</span></div>
+    <div class="r">
+      <div class="row"><button class="pill k" data-play="madeyou">▶ Play</button>
+      <a class="pill" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it · $2.99</a>
+      <a class="pill" href="/watch?v=8wExZPatf78">Watch video</a></div>
+      <span class="lbl">Get new music first</span>
+      <form class="fan" novalidate><label class="vh" for="m1">Email</label><input id="m1" type="email" name="email" placeholder="Your email" autocomplete="email" required><input class="vh" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></form>
     </div>
-    <div class="sp-media">
-    <div class="song-media song-media--art">
-      <img src="/images/art-angels.jpg" alt="Angels On A Sofa cover art" width="800" height="800">
-    </div>
-    <div class="song-media">
-      <div class="vid-card" data-yt="Ph_Zpl4MoZ4">
-        <button class="vid-thumb" aria-label="Play the Angels On A Sofa video">
-          <img src="https://i.ytimg.com/vi/Ph_Zpl4MoZ4/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="vid-play" aria-hidden="true">
-            <svg width="20" height="22" viewBox="0 0 20 22"><polygon points="2,1 19,11 2,21" fill="currentColor"/></svg>
-          </span>
-        </button>
-        <span class="vid-title">Angels On A Sofa</span>
-      </div>
-    </div>
-    <div class="preview-player">
-      <audio class="preview-audio" src="/audio/angelsonsofa.m4a" preload="none"></audio>
-      <button class="preview-btn" aria-label="Play preview">
-        <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-      </button>
-      <div class="preview-meta">
-        <span class="preview-tag">Preview</span>
-      </div>
-    </div>
-    </div>
-    <div class="sp-links">
-    <div class="listen-list">
-      <!-- Same Stripe product name both ways: fixed $2.99, or "customer chooses"
-           with a $2.99 minimum. The download Worker matches on product name. -->
-      <a class="lrow lrow-buy" href="https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k" target="_blank" rel="noopener">
-        <span class="ldot ldot-direct"></span>
-        <span class="ltext">
-          <span class="lname">Buy direct &mdash; $2.99</span>
-          <span class="lsub">Instant download &mdash; almost all of it reaches us</span>
-        </span>
-        <span class="lgo">Buy</span>
-      </a>
-      <a class="lrow lrow-buy" href="https://buy.stripe.com/aFaaEY4Xk7ui7WAfhc6Zy0l" target="_blank" rel="noopener">
-        <span class="ldot ldot-direct"></span>
-        <span class="ltext">
-          <span class="lname">Pay what you want</span>
-          <span class="lsub">Same file &mdash; $2.99 minimum</span>
-        </span>
-        <span class="lgo">Choose</span>
-      </a>
-      <a class="lrow lrow-buy" href="https://music.apple.com/us/album/angels-on-a-sofa/6803331662?i=6803331665&amp;app=itunes" target="_blank" rel="noopener">
-        <span class="ldot ldot-itunes"></span>
-        <span class="ltext">
-          <span class="lname">iTunes</span>
-          <span class="lsub">Own the song</span>
-        </span>
-        <span class="lgo">Buy</span>
-      </a>
-      <a class="lrow" href="https://open.spotify.com/track/4rIwDEJESw01SugCx0Us6i" target="_blank" rel="noopener">
-        <span class="ldot ldot-spotify"></span>
-        <span class="ltext">
-          <span class="lname">Spotify</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://geo.music.apple.com/us/album/angels-on-a-sofa/6803331662?i=6803331665" target="_blank" rel="noopener">
-        <span class="ldot ldot-apple"></span>
-        <span class="ltext">
-          <span class="lname">Apple Music</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://music.youtube.com/watch?v=lCR8MLpzni8" target="_blank" rel="noopener">
-        <span class="ldot ldot-ytm"></span>
-        <span class="ltext">
-          <span class="lname">YouTube Music</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="http://www.tidal.com/album/554481849" target="_blank" rel="noopener">
-        <span class="ldot ldot-tidal"></span>
-        <span class="ltext">
-          <span class="lname">Tidal</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://music.amazon.com/tracks/B0HG3F3ZBH" target="_blank" rel="noopener">
-        <span class="ldot ldot-amazon"></span>
-        <span class="ltext">
-          <span class="lname">Amazon Music</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://soundcloud.com/whosrila-music/angels-on-a-sofa" target="_blank" rel="noopener">
-        <span class="ldot ldot-soundcloud"></span>
-        <span class="ltext">
-          <span class="lname">SoundCloud</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://audiomack.com/whosrila/song/angels-on-a-sofa" target="_blank" rel="noopener">
-        <span class="ldot ldot-audiomack"></span>
-        <span class="ltext">
-          <span class="lname">Audiomack</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <a class="lrow" href="https://www.pandora.com/artist/whosrila-pascal-pressure-and-justice-case/angels-on-a-sofa/ALVmz7Z3Z7JV7cP" target="_blank" rel="noopener">
-        <span class="ldot ldot-pandora"></span>
-        <span class="ltext">
-          <span class="lname">Pandora</span>
-        </span>
-        <span class="lgo">Play</span>
-      </a>
-      <!-- STREAMS-END. Rows are added here as each store goes live (scheduled
-           task angelsonsofa-links-propagation). No too.fm / "everywhere else" row. -->
-    </div>
-    </div>
-    </div>
-    <div class="sp-rest">
-    <div class="lyrics">
-      <h2>Lyrics</h2>
-      <div class="lyrics-body">
-        <p><span class="ly-tag">Intro</span>
-I won&#x27;t let you fly away, ohh, ohh</p>
-        <p><span class="ly-tag">Chorus &middot; WHOSRILA</span>
-I&#x27;ll be there for you when the sun rise
-Oh, your pain is all mine
-Feel you like the moonlight
-Always move tides
-All up on my shoulders
-Love is getting bolder
-Like angels on a sofa
-Our love is taking over
-<em>(Jah love is taking over)</em>
-Our love is taking over
-Like angels on a sofa
-Our love is taking over</p>
-        <p><span class="ly-tag">Verse 1 &middot; Pascal Pressure</span>
-My number one selection
-Giving me direction
-Your eyes have my reflection
-Let me clear the tension
-Oh, oh, oh, oh, oh
-Thinking &#x27;bout me
-I feel the walls are falling
-Know that she&#x27;s been calling
-She&#x27;s my Trojan
-Taking my aorta
-A piece of love
-She want a bigger portion
-Girl, you know seh no one in this world
-Is as important as you</p>
-        <p><span class="ly-tag">Chorus &middot; WHOSRILA</span>
-I&#x27;ll be there for you when the sun rise
-Oh, your pain is all mine
-Feel you like the moonlight
-Always move tides
-All up on my shoulders
-Love is getting bolder
-Like angels on a sofa
-Our love is taking over
-<em>(Jah love is taking over)</em>
-Our love is taking over
-Like angels on a sofa
-Our love is taking over</p>
-        <p><span class="ly-tag">Verse 2 &middot; Justice Case</span>
-This living room wouldn&#x27;t be the same without you
-My bed&#x27;s a tomb without you
-So hold my hand as we grace through the seasons, baby
-We don&#x27;t need a TV, baby
-If you&#x27;re down, then I&#x27;ll be all in
-Ooh, ooh
-Evil eyes couldn&#x27;t spy on what we have
-Ooh
-Winter, summer, fall
-We&#x27;ve been through it all
-You&#x27;re the one I call
-When I&#x27;m down on my luck
-Love birds in a tree
-Nestled despite the breeze</p>
-        <p><span class="ly-tag">Chorus &middot; WHOSRILA</span>
-I&#x27;ll be there for you when the sun rise
-Oh, your pain is all mine
-Feel you like the moonlight
-Always move tides
-All up on my shoulders
-Love is getting bolder
-Like angels on a sofa
-Our love is taking over
-<em>(Jah love is taking over)</em>
-Our love is taking over
-Like angels on a sofa
-Our love is taking over</p>
-        <p><span class="ly-tag">Outro</span>
-I won&#x27;t let you fly away, ohh, ohh
-I won&#x27;t let you fly away, ohh, ohh
-I won&#x27;t let you fly away, ohh, ohh
-I won&#x27;t let you fly away, ohh, ohh</p>
-      </div>
-      <button class="lyrics-more" type="button">Read full lyrics</button>
-    </div>
-    <div class="song-extra">
-      <h2>More like this</h2>
-      <div class="more-grid">
-        <a class="more-card" href="/madeyou"><img src="/images/art-madeyou.jpg" alt="" loading="lazy"><span>Made You</span></a>
-        <a class="more-card" href="/energy"><img src="/images/art-energy.jpg?v=0ddbff95" alt="" loading="lazy"><span>Energy</span></a>
-        <a class="more-card" href="/protection"><img src="/images/cover-protection.jpg" alt="" loading="lazy"><span>Protection</span></a>
-      </div>
-    </div>
-    </div>
-  
   </div>
 </main>
 
+<main class="page split" id="p-music">
+  <div class="feat mfeat">
+    <h1 class="title">Music</h1>
+    <div class="pic"><img class="float" id="mImg" src="/images/art-madeyou.jpg" alt=""></div>
+    <div class="meta"><div><h2 id="mT">Made You</h2><span id="mM">Single · 2:45</span></div><div class="btns"><button class="pill k" id="mPlay">▶ Play</button><a class="pill" id="mOpen" href="/madeyou">Open</a></div></div>
+  </div>
+  <div class="col">
+    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Pick one, buy direct and keep the MP3.</p></div>
+    <div class="rows scroll" id="mRows"></div>
+  </div>
+</main>
 
+<main class="page split" id="p-song">
+  <div class="feat"><a class="back" href="/music">← Back to music</a><div class="pic"><img class="float" id="sImg" src="/images/art-madeyou.jpg" alt=""></div><span></span></div>
+  <div class="info">
+    <div><span class="out" id="sTag">Single</span><h1 id="sT">Made You</h1><p class="sub" id="sA" style="margin:6px 0 0"></p></div>
+    <div class="scroll" style="padding-right:8px">
+      <div class="mob-cover"><img id="sImgM" src="/images/art-madeyou.jpg" alt=""><a class="back" href="/music">← Back to music</a></div>
+      <div class="facts" id="sFacts"></div>
+      <div class="buy" id="sBuy"></div>
+      <div class="plat" id="plat"></div>
+      <div class="lyr" id="sLyr"></div>
+    </div>
+  </div>
+</main>
 
+<main class="page split" id="p-epk">
+  <div class="feat"><a class="back" href="/epk/">← All press kits</a><div class="pic"><img id="eImg" src="/images/art-madeyou.jpg" alt=""></div><div class="buy" style="margin:0"><a class="pill k" id="eArt" href="/images/art-madeyou.jpg" download>Download artwork</a><a class="pill" href="/press">Press photos</a></div></div>
+  <div class="info">
+    <div><span class="out" id="eTag">Electronic press kit</span><h1 id="eT">Made You</h1><p class="sub" id="eA" style="margin:6px 0 0"></p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <div class="facts" id="eFacts"></div>
+      <div class="h3">About the record</div>
+      <p id="eAbout" style="margin-top:8px"></p>
+      <div class="h3">Credits</div>
+      <div class="credits" id="eCred"></div>
+      <div class="h3">Codes</div>
+      <div class="credits" id="eCodes"></div>
+      <div class="h3">Listen</div>
+      <div class="plat" id="ePlat" style="margin:8px 0 28px"></div>
+      <div class="h3">Contact</div>
+      <p style="margin-top:8px">Press, bookings, sync: <a href="mailto:whosrila@gmail.com?subject=Press%20inquiry" style="text-decoration:underline">whosrila@gmail.com</a> · Instagram <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener" style="text-decoration:underline">@whosrila</a></p>
+    </div>
+  </div>
+</main>
 
-<script>
-</script>
+<main class="page" id="p-kits">
+  <div><h1 class="title">Press kits</h1><p class="sub">Credits, codes, artwork and links for every release.</p></div>
+  <div class="kits scroll" id="kits"></div>
+</main>
 
-<script>
-(function(){
-  var btn=document.querySelector('.preview-btn');
-  var audio=document.querySelector('.preview-audio');
-  var tag=document.querySelector('.preview-tag');
-  if(!btn||!audio)return;
-  var PLAY='<svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>';
-  var PAUSE='<svg width="12" height="14" viewBox="0 0 12 14"><rect x="0" y="0" width="4" height="14" fill="currentColor"/><rect x="8" y="0" width="4" height="14" fill="currentColor"/></svg>';
-  btn.addEventListener('click',function(){
-    if(audio.paused){
-      var _p=audio.play(); if(_p&&_p.catch)_p.catch(function(){});btn.classList.add('playing');btn.innerHTML=PAUSE;tag.textContent='Playing…';
-      audio.onended=function(){btn.classList.remove('playing');btn.innerHTML=PLAY;tag.textContent='Preview';};
-    }else{
-      audio.pause();audio.currentTime=0;btn.classList.remove('playing');btn.innerHTML=PLAY;tag.textContent='Preview';
-    }
-  });
-})();
-</script>
+<main class="page split" id="p-watch">
+  <div class="feat">
+    <h1 class="title">Watch</h1>
+    <div class="player" id="wFeat"><img id="wImg" src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt=""><span class="pill">▶ Play</span></div>
+    <div class="wcap"><b id="wT">Made You</b><span id="wC">Music video · 2:45</span></div>
+  </div>
+  <div class="col">
+    <div class="chips" id="chips"></div>
+    <div class="vgrid scroll" id="vgrid"></div>
+  </div>
+</main>
 
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script><!-- End Cloudflare Web Analytics -->
+<main class="page split" id="p-shop">
+  <div class="feat">
+    <div><h1 class="title">Shop</h1><p class="sub">Real MP3s with artwork, delivered the second you pay.</p></div>
+    <div class="bundle" data-song="The Complete Digital Collection"><div class="stack" id="stack"></div><div class="row"><div><b>The complete collection</b><p>Eight singles, one download</p></div><a class="pill k" id="bundleBuy" href="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" target="_blank" rel="noopener">$14.99</a></div></div>
+    <div class="tee"><img src="/images/merch-tee-black.jpg" alt="WHOSRILA tee"><div><b>WHOSRILA Tee, Black</b><p class="sub" style="margin:2px 0 10px">Heavyweight cotton</p><span class="pill sm">Coming soon</span></div></div>
+  </div>
+  <div class="col">
+    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each</p>
+    <div class="items scroll" id="items"></div>
+  </div>
+</main>
+
+<main class="page split" id="p-press">
+  <div class="pic"><img src="/images/portrait-1.jpg" alt="WHOSRILA portrait"></div>
+  <div class="col">
+    <div class="ptext"><h1>Press</h1><p class="lede">Reggae artist out of Kingston, Jamaica.</p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. His sound moves freely between reggae, hip-hop and R&amp;B, rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
+      <div class="buy"><a class="pill k" href="/epk/madeyou/">Made You press kit</a><a class="pill" href="/epk/">All press kits</a><a class="pill" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">whosrila@gmail.com</a></div>
+      <div class="h3">Made You</div><span class="sub" style="font-size:13px">Aug 13, 2026 · Single · WRL-001-07</span>
+      <div class="credits">
+        <div><span>Director</span><b>Jesse James</b></div><div><span>Photography</span><b>Lumi Pulkkinen</b></div>
+        <div><span>Production</span><b>M1 Productions / The Innr City</b></div><div><span>Styling</span><b>Rickolette Simmonds</b></div>
+        <div><span>Artwork</span><b>Nichalos Anglin</b></div><div><span>Grip</span><b>Ojay Major</b></div>
+      </div>
+      <div class="h3">Photos</div>
+      <p class="note" style="margin:4px 0 0">Tap to download. Credit: Photo: Lumi Pulkkinen / © WHOSRILA LLC</p>
+      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2"></a><a href="/images/press-color-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/press-color-2.jpg" alt="WHOSRILA press photo 3"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 4"></a></div>
+      <div class="h3">Press list</div>
+      <form class="mail press" novalidate><label class="vh" for="m2">Work email</label><input id="m2" type="email" name="email" placeholder="Work email" autocomplete="email" required><input class="vh" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join</button></form>
+    </div>
+  </div>
+</main>
+
+<main class="page" id="p-playlists">
+  <div><h1 class="title">Playlists</h1><p class="sub">Curated by WHOSRILA on Spotify.</p></div>
+  <div class="pls">
+    <div class="pl"><div class="sq" style="background:#000">WHOSRILA</div><div><b>WHOSRILA</b><span>Every release</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener">Follow</a></div></div>
+    <div class="pl"><div class="sq" style="background:#D71920">SUN ON ICE</div><div><b>Sun on Ice</b><span>Hip-hop, R&amp;B, alt</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/5b7YFjau1djPTpmLhIQyVh" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Sun%20on%20Ice%20submission">Submit a track</a></div></div>
+    <div class="pl"><div class="sq" style="background:#1F4FE0">YAAD OF FIRE</div><div><b>Yaad of Fire</b><span>Reggae &amp; dancehall</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Yaad%20of%20Fire%20submission">Submit a track</a></div></div>
+  </div>
+</main>
+
+</div>
+
+<div class="foot">
+  <div class="legal co"><span>© 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div>
+  <div class="mini" data-song="Made You">
+    <img id="miniImg" src="/images/art-madeyou.jpg" alt="">
+    <div><b id="miniT">Made You</b><span>Preview · WHOSRILA</span></div>
+    <button class="pp" id="pp" type="button" aria-label="Play">▶</button>
+    <a class="own" id="own" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it</a>
+    <div class="line"><i id="prog"></i></div>
+  </div>
+  <div class="legal links"><nav aria-label="Social"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a></nav><nav class="small" aria-label="Legal"><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div>
+  <nav class="tabs" aria-label="App"><a href="/shop">Shop</a><a href="/watch">Watch</a><span class="slot" data-slot="m"></span><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav>
+</div>
+<audio id="aud" preload="none"></audio>
+<script src="/js/w-data.js?v=500bd1a5"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/js/ytplay.js?v=fe36193f"></script>
+<script src="/js/w.js?v=8faed56f"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/w-logo.js?v=7a976c45"></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
-<script defer src="/js/ytplay.js?v=42708eb2"></script>
-<script defer src="/js/lightbox.js?v=38342c4b"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
-
-<script>
-(function(){
-  var box = document.querySelector('.lyrics');
-  if(!box) return;
-  var body = box.querySelector('.lyrics-body');
-  var btn  = box.querySelector('.lyrics-more');
-  // only worth a toggle if there is something hidden
-  if(body.scrollHeight <= 310){ body.style.maxHeight='none'; btn.remove(); box.classList.add('open'); return; }
-  btn.addEventListener('click', function(){
-    var open = box.classList.toggle('open');
-    body.style.maxHeight = open ? body.scrollHeight + 'px' : '300px';
-    btn.textContent = open ? 'Hide lyrics' : 'Read full lyrics';
-  });
-})();
-</script>
-
-<script>
-(function(){
-  var b = document.getElementById('burgerBtn'), n = document.getElementById('mobileNav');
-  if(!b || !n) return;
-  // animate to the menu's real height. A fixed max-height has to be larger
-  // than the content, so the visible part of the travel is over long before
-  // the transition is, and it reads as a snap rather than a slide.
-  function measure(){
-    // scrollHeight reads ~0 while the element is still clamped, so lift the
-    // cap, measure, put it back, then animate to the number
-    var prev = n.style.maxHeight;
-    n.style.transition = 'none';
-    n.style.maxHeight = 'none';
-    var px = n.scrollHeight;
-    n.style.maxHeight = prev || '0px';
-    void n.offsetHeight;
-    n.style.transition = '';
-    return px;
-  }
-  function setOpen(open){
-    var px = open ? measure() : 0;
-    // measure() suppresses the transition while it works. Restoring it and
-    // setting the new height in the same frame lets the browser coalesce
-    // them and skip straight to the end, so force a reflow between.
-    void n.offsetHeight;
-    n.classList.toggle('open', open);
-    n.style.maxHeight = px + 'px';
-    b.setAttribute('aria-expanded', String(open));
-  }
-  b.addEventListener('click', function(e){ e.preventDefault(); setOpen(!n.classList.contains('open')); });
-  n.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
-  window.addEventListener('resize', function(){ if(n.classList.contains('open')) n.style.maxHeight = measure() + 'px'; });
-})();
-</script>
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">
-  <svg width="15" height="9" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 8.5 L8 2 L15 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-
-<script>
-(function(){
-  var b = document.getElementById('toTop');
-  if(!b) return;
-  var reduce = false;
-  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-  // A flat 600px never fired on the shorter pages — /listen tops out at
-  // 585px of scroll. Tied to the viewport instead, and only on pages with
-  // enough length for it to be worth offering.
-  function check(){
-    var worthIt = document.documentElement.scrollHeight > innerHeight * 1.35;
-    b.classList.toggle('show', worthIt && window.scrollY > innerHeight * 0.55);
-  }
-  check();
-  window.addEventListener('scroll', check, { passive:true });
-  b.addEventListener('click', function(){
-    window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' });
-  });
-})();
-</script>
-
-
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 </body>
 </html>

@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Videos — WHOSRILA</title>
 <meta name="description" content="Music videos, visualisers, acoustic sessions, and behind-the-music conversations from WHOSRILA.">
-<!-- Open Graph / Twitter share tags -->
+<link rel="canonical" href="https://whosrila.com/watch">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WHOSRILA">
 <meta property="og:title" content="Videos — WHOSRILA">
@@ -20,6 +22,9 @@
 <meta name="twitter:title" content="Videos — WHOSRILA">
 <meta name="twitter:description" content="Music videos, visualisers, acoustic sessions, and behind-the-music conversations from WHOSRILA.">
 <meta name="twitter:image" content="https://whosrila.com/images/art-madeyou.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/w.css?v=20f0f461">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -211,178 +216,163 @@
   ]
 }
 </script>
-<style>
-:root{--g:#C9A24A;--gh:#DDB862;--bg:#0A0907;--line:#2A241E;--ink:#F3EEE6;--ink2:#B9B0A3;--ink3:#8A8174}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wt *,.wt *::before,.wt *::after{box-sizing:border-box}
-.wt{max-width:1180px;margin:0 auto;padding:28px max(20px,4vw) 96px}
-.wt h1,.wt h2{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;color:var(--ink);text-transform:none}
-.wt-stage.narrow{max-height:none}
-.wt-stage.vert #stageT{font-size:clamp(24px,2.6vw,34px)!important;line-height:1.05}
-.wt-stage.vert>img{object-fit:cover;transform:scale(1.35)}
-.wt-row img,.wt-stage>img{transform:scale(1.06)}
-/* r13: desktop = big player left, list right */
-@media (min-width:1100px){
-  main.wt{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;max-width:1520px}
-  main.wt>.wt-stage{grid-column:1;margin:0 auto}
-  .wt-side{grid-column:2;position:sticky;top:88px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;min-height:0}
-  .wt-side .wt-bar{margin:0 0 12px;flex-direction:column;align-items:stretch;gap:12px}
-  .wt-side .wt-bar h2{font-size:22px}
-  .wt-side .wt-pills{justify-content:space-between}
-  .wt-side .wt-list{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#3A322B transparent;padding-right:4px}
-  .wt-side .wt-row{grid-template-columns:112px minmax(0,1fr) auto;gap:14px;padding:8px}
-  .wt-side .wt-n{display:none}
-  .wt-side .wt-th{width:112px}
-}
-.wt-stage{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 140px);width:100%;margin:0 auto;border-radius:28px;overflow:hidden;background:#000;cursor:pointer}
-.wt-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.wt-stage:hover>img{transform:scale(1.09)}
-.wt-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%);pointer-events:none;transition:opacity .4s}
-.wt-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
-.wt-stage .wy{z-index:3}
-.wt-stage.on::after,.wt-stage.on .wt-cap,.wt-stage.on .wt-big{opacity:0;pointer-events:none}
-.wt-big{all:unset;border-radius:50%!important;position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(243,238,230,.92);color:#0A0907;display:grid;place-items:center;z-index:2;cursor:pointer;transition:transform .3s,background .3s,opacity .4s}
-.wt-big svg{width:34px;height:34px;margin-left:4px}
-.wt-stage:hover .wt-big{transform:scale(1.08);background:var(--gh)}
-.wt-big:focus-visible{outline:3px solid var(--g);outline-offset:4px}
-.wt-cap{position:absolute;left:32px;right:32px;bottom:28px;z-index:2;transition:opacity .4s}
-.wt-k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
-.wt-cap h1{font-size:clamp(30px,4vw,48px);margin-top:6px}
-.wt-cap p{margin:6px 0 0;color:var(--ink2);font-size:15px}
-.wt-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:44px 0 12px}
-.wt-bar h2{font-size:28px}
-.wt-pills{display:flex;gap:4px;padding:4px;border-radius:999px;background:#15120F;border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;max-width:100%}
-.wt-pills::-webkit-scrollbar{display:none}
-.wt-pill{all:unset;border-radius:999px!important;cursor:pointer;white-space:nowrap;padding:8px 16px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink2);transition:background .2s,color .2s}
-.wt-pill:hover{color:var(--ink)}
-.wt-pill.on{background:var(--ink);color:#0A0907}
-.wt-pill:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-.wt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);padding-top:10px;animation:wtIn .4s ease}
-@keyframes wtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.wt-row{all:unset;border-radius:16px!important;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:32px 128px minmax(0,1fr) auto;gap:20px;align-items:center;padding:10px 12px;border-radius:16px;transition:background .2s}
-.wt-row:hover{background:#15120F}
-.wt-row:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
-.wt-n{color:var(--ink3);font-size:14px;font-variant-numeric:tabular-nums}
-.wt-th{position:relative;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1B1713}
-.wt-th img{width:100%;height:100%;object-fit:cover;display:block}
-.wt-t{font-size:17px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.wt-t small{display:block;color:var(--ink3);font-size:13px;font-weight:400;margin-top:2px}
-.wt-d{color:var(--ink3);font-size:14px;font-variant-numeric:tabular-nums}
-.wt-row.cur{background:#1B1713}
-.wt-row.cur .wt-t{color:var(--gh)}
-.wt-eq{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:22%;background:rgba(10,9,7,.55)}
-.wt-eq i{width:4px;background:var(--gh);border-radius:2px;animation:eq 1s ease-in-out infinite}
-.wt-eq i:nth-child(2){animation-delay:-.3s}.wt-eq i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{0%,100%{height:6px}50%{height:22px}}
-.wt-row.cur.playing .wt-eq{display:flex}
-@media (max-width:600px){
-  .wt{padding:16px 16px 120px}
-  .wt-stage{border-radius:18px}
-  .wt-big{width:60px;height:60px}.wt-big svg{width:26px;height:26px}
-  .wt-cap{left:18px;right:18px;bottom:14px}.wt-cap p{display:none}
-  .wt-bar{margin-top:32px}.wt-bar h2{font-size:22px}
-  .wt-row{grid-template-columns:104px minmax(0,1fr) auto;gap:12px;padding:8px}
-  .wt-n{display:none}.wt-th{width:104px}.wt-t{font-size:15px}
-}
-@media (prefers-reduced-motion:reduce){.wt-eq i{animation:none;height:12px}.wt-list{animation:none}}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=7427cbee"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch" aria-current="page">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
-<main class="wt">
-  <div class="wt-stage" id="stage" data-yt="8wExZPatf78" data-r="4:3">
-    <img id="stageImg" src="/images/press-color-1-crop.jpg" alt="" style="object-position:50% 30%">
-    <button class="wt-big" type="button" id="stagePlay" aria-label="Play Made You"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-    <div class="wt-cap"><span class="wt-k" id="stageK">Latest video</span><h1 id="stageT">Made You</h1><p id="stageS">Directed by Jesse James &middot; 2:45</p></div>
+<!-- built by tools/build-site.py from tools/shell-body.html: edit those, not this file -->
+<header class="bar">
+  <nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav>
+  <span class="slot" data-slot="d"></span>
+  <nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav>
+</header>
+
+<div id="logo" class="still" role="link" tabindex="0" aria-label="Home" title="Home"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
+
+<div class="stage">
+
+<main class="page" id="p-home" data-song="Made You">
+  <div id="spot"></div>
+  <div class="hero">
+    <a href="/madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
+    <div class="l"><span class="out">Out now</span><h1>Made You</h1><span>New single · 2:45</span></div>
+    <div class="r">
+      <div class="row"><button class="pill k" data-play="madeyou">▶ Play</button>
+      <a class="pill" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it · $2.99</a>
+      <a class="pill" href="/watch?v=8wExZPatf78">Watch video</a></div>
+      <span class="lbl">Get new music first</span>
+      <form class="fan" novalidate><label class="vh" for="m1">Email</label><input id="m1" type="email" name="email" placeholder="Your email" autocomplete="email" required><input class="vh" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></form>
+    </div>
   </div>
-  <aside class="wt-side">
-  <div class="wt-bar"><h2>Watch</h2><div class="wt-pills" role="tablist" aria-label="Video type"><button type="button" role="tab" class="wt-pill on" data-tab="t0" aria-selected="true">Music videos</button><button type="button" role="tab" class="wt-pill" data-tab="t1" aria-selected="false">Visualisers</button><button type="button" role="tab" class="wt-pill" data-tab="t2" aria-selected="false">Stories</button><button type="button" role="tab" class="wt-pill" data-tab="t3" aria-selected="false">BTS</button></div></div>
-  <ol class="wt-list" id="t0" role="tabpanel"><li><button type="button" class="wt-row" data-yt="8wExZPatf78" data-r="4:3" data-title="Made You" data-sub="Music video" data-d="2:45"><span class="wt-n">01</span><span class="wt-th"><img src="https://i.ytimg.com/vi/8wExZPatf78/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Made You<small>Music video</small></span><span class="wt-d">2:45</span></button></li><li><button type="button" class="wt-row" data-yt="7KixQD8viTs" data-title="For Me" data-sub="Music video" data-d="2:31"><span class="wt-n">02</span><span class="wt-th"><img src="https://i.ytimg.com/vi/7KixQD8viTs/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">For Me<small>Music video</small></span><span class="wt-d">2:31</span></button></li><li><button type="button" class="wt-row" data-yt="MTvKrmO2Qe8" data-title="LOTTA 0’z" data-sub="with PRG Kid" data-d="3:04"><span class="wt-n">03</span><span class="wt-th"><img src="https://i.ytimg.com/vi/MTvKrmO2Qe8/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">LOTTA 0’z<small>with PRG Kid</small></span><span class="wt-d">3:04</span></button></li><li><button type="button" class="wt-row" data-yt="pj-5xh_bvqA" data-title="Gratitude" data-sub="Music video" data-d="3:13"><span class="wt-n">04</span><span class="wt-th"><img src="https://i.ytimg.com/vi/pj-5xh_bvqA/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Gratitude<small>Music video</small></span><span class="wt-d">3:13</span></button></li><li><button type="button" class="wt-row" data-yt="Nvqmp2XSvr4" data-title="Real Negus" data-sub="Music video" data-d="1:58"><span class="wt-n">05</span><span class="wt-th"><img src="https://i.ytimg.com/vi/Nvqmp2XSvr4/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Real Negus<small>Music video</small></span><span class="wt-d">1:58</span></button></li><li><button type="button" class="wt-row" data-yt="vwlpnaLAuh8" data-title="Good Freestyle" data-sub="Music video" data-d="2:22"><span class="wt-n">06</span><span class="wt-th"><img src="https://i.ytimg.com/vi/vwlpnaLAuh8/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Good Freestyle<small>Music video</small></span><span class="wt-d">2:22</span></button></li><li><button type="button" class="wt-row" data-yt="wxYcDcR-nlk" data-title="Protection" data-sub="Music video" data-d="3:19"><span class="wt-n">07</span><span class="wt-th"><img src="https://i.ytimg.com/vi/wxYcDcR-nlk/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Protection<small>Music video</small></span><span class="wt-d">3:19</span></button></li><li><button type="button" class="wt-row" data-yt="9D-Z2B5eQfQ" data-title="Kingston" data-sub="Music video" data-d="1:29"><span class="wt-n">08</span><span class="wt-th"><img src="https://i.ytimg.com/vi/9D-Z2B5eQfQ/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Kingston<small>Music video</small></span><span class="wt-d">1:29</span></button></li><li><button type="button" class="wt-row" data-yt="oOgH1dByUnU" data-title="Blue Notes" data-sub="Music video" data-d="2:21"><span class="wt-n">09</span><span class="wt-th"><img src="https://i.ytimg.com/vi/oOgH1dByUnU/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Blue Notes<small>Music video</small></span><span class="wt-d">2:21</span></button></li></ol><ol class="wt-list" id="t1" role="tabpanel" hidden><li><button type="button" class="wt-row" data-yt="p8UN2GUxA54" data-title="Fully Meech (Acoustic)" data-sub="with Sheen" data-d="3:00"><span class="wt-n">01</span><span class="wt-th"><img src="https://i.ytimg.com/vi/p8UN2GUxA54/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Fully Meech (Acoustic)<small>with Sheen</small></span><span class="wt-d">3:00</span></button></li><li><button type="button" class="wt-row" data-yt="GEI27YDfmQE" data-title="Outta’ Line" data-sub="Visualiser" data-d="2:05"><span class="wt-n">02</span><span class="wt-th"><img src="https://i.ytimg.com/vi/GEI27YDfmQE/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Outta’ Line<small>Visualiser</small></span><span class="wt-d">2:05</span></button></li></ol><ol class="wt-list" id="t2" role="tabpanel" hidden><li><button type="button" class="wt-row" data-yt="MIFgDtYw_jI" data-r="9:16" data-title="The Story Behind Fully Meech" data-sub="Pt. 6"><span class="wt-n">01</span><span class="wt-th"><img src="https://i.ytimg.com/vi/MIFgDtYw_jI/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Story Behind Fully Meech<small>Pt. 6</small></span><span class="wt-d"></span></button></li><li><button type="button" class="wt-row" data-yt="mLWLz7OVp1Q" data-r="9:16" data-title="The Story Behind Gratitude" data-sub="Pt. 5"><span class="wt-n">02</span><span class="wt-th"><img src="https://i.ytimg.com/vi/mLWLz7OVp1Q/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Story Behind Gratitude<small>Pt. 5</small></span><span class="wt-d"></span></button></li><li><button type="button" class="wt-row" data-yt="eqHOXzFe8HI" data-r="9:16" data-title="The Story Behind Protection" data-sub="Pt. 4"><span class="wt-n">03</span><span class="wt-th"><img src="https://i.ytimg.com/vi/eqHOXzFe8HI/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Story Behind Protection<small>Pt. 4</small></span><span class="wt-d"></span></button></li><li><button type="button" class="wt-row" data-yt="UGUQ5IhS770" data-r="9:16" data-title="The Story Behind Kingston" data-sub="Pt. 3"><span class="wt-n">04</span><span class="wt-th"><img src="https://i.ytimg.com/vi/UGUQ5IhS770/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Story Behind Kingston<small>Pt. 3</small></span><span class="wt-d"></span></button></li><li><button type="button" class="wt-row" data-yt="4oNycH8-y3s" data-r="9:16" data-title="The Story Behind Blue Notes" data-sub="Pt. 2"><span class="wt-n">05</span><span class="wt-th"><img src="https://i.ytimg.com/vi/4oNycH8-y3s/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Story Behind Blue Notes<small>Pt. 2</small></span><span class="wt-d"></span></button></li><li><button type="button" class="wt-row" data-yt="t5ORRDXzy2c" data-r="9:16" data-title="The Series Begins" data-sub="Pt. 1"><span class="wt-n">06</span><span class="wt-th"><img src="https://i.ytimg.com/vi/t5ORRDXzy2c/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">The Series Begins<small>Pt. 1</small></span><span class="wt-d"></span></button></li></ol><ol class="wt-list" id="t3" role="tabpanel" hidden><li><button type="button" class="wt-row" data-yt="Ozd5XmB-QVQ" data-r="9:16" data-title="Made You — Behind The Scenes" data-sub="No script · just us in the room" data-d="2:59"><span class="wt-n">01</span><span class="wt-th"><img src="https://i.ytimg.com/vi/Ozd5XmB-QVQ/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">Made You — Behind The Scenes<small>No script · just us in the room</small></span><span class="wt-d">2:59</span></button></li><li><button type="button" class="wt-row" data-yt="lVz_YBn-U6c" data-r="1:1" data-title="LOTTA 0’z — Behind The Scenes" data-sub="by Hinds" data-d="0:56"><span class="wt-n">02</span><span class="wt-th"><img src="https://i.ytimg.com/vi/lVz_YBn-U6c/mqdefault.jpg" alt="" loading="lazy"><span class="wt-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="wt-t">LOTTA 0’z — Behind The Scenes<small>by Hinds</small></span><span class="wt-d">0:56</span></button></li></ol>
-  </aside>
 </main>
-<script>
-(function(){
-  var stage=document.getElementById('stage'),img=document.getElementById('stageImg'),
-      T=document.getElementById('stageT'),S=document.getElementById('stageS'),K=document.getElementById('stageK'),
-      big=document.getElementById('stagePlay'),cur=stage.getAttribute('data-yt'),frame=null;
-  function mark(){
-    document.querySelectorAll('.wt-row').forEach(function(r){
-      var on=r.getAttribute('data-yt')===cur;r.classList.toggle('cur',on);r.classList.toggle('playing',on&&(!!frame||live));
-      if(on) r.setAttribute('aria-current','true'); else r.removeAttribute('aria-current');
-    });
-  }
-  /* Phones: one player is loaded up front and reused, because iPhones only
-     start a video from a tap when the player already exists. */
-  var keep=null,keepId=null,live=false;
-  function prep(){ if(keep||!window.WRYT) return; keep=WRYT.mount(stage,cur,{poster:img.src,custom:true,defer:true,autoMuted:true}); keepId=cur; }
-  var isTouch=window.matchMedia('(pointer:coarse)').matches;
-  /* The page opens playing its top video, muted (browsers only allow
-     muted autoplay); a gold "Tap for sound" button turns the sound on. */
-  setTimeout(function(){
-    if(frame||live||!window.WRYT) return;
-    if(isTouch){ prep(); live=true; keep.start(); stage.classList.add('on'); mark(); }
-    else { frame=WRYT.mount(stage,cur,{poster:img.currentSrc||img.src,custom:true,autoMuted:true}); stage.classList.add('on'); mark(); }
-  },900);
-  function play(){
-    if(keep){
-      if(live) return; live=true;
-      if(keepId===cur) keep.start(); else { keep.load(cur,img.src); keepId=cur; }
-      stage.classList.add('on');mark();
-      if(window.wrTrack) try{window.wrTrack('video_play',{title:T.textContent,id:cur});}catch(e){}
-      return;
-    }
-    if(frame) return;
-    frame=WRYT.mount(stage,cur,{poster:img.currentSrc||img.src,custom:true});
-    stage.classList.add('on');mark();
-    if(window.wrTrack) try{window.wrTrack('video_play',{title:T.textContent,id:cur});}catch(e){}
-  }
-  function shape(r){
-    var m=String(r||'16:9').split(':'),q=(+m[0]/+m[1])||16/9;
-    stage.style.aspectRatio=m[0]+'/'+m[1];
-    stage.classList.toggle('vert',q<1);stage.classList.toggle('narrow',q<1.5);
-    stage.style.width=q<1.5?'min(100%, calc((100svh - 170px) * '+q.toFixed(4)+'))':'';
-  }
-  function load(id,title,sub,d,autoplay,r){
-    shape(r);
-    if(frame){frame.destroy();frame=null;stage.classList.remove('on');}
-    if(keep&&live){keep.idle();live=false;stage.classList.remove('on');}
-    cur=id;stage.setAttribute('data-yt',id);
-    img.onerror=function(){img.onerror=null;img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';};
-    img.style.objectPosition='';img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
-    T.textContent=title;S.textContent=sub+(d?' \u00b7 '+d:'');K.textContent='Now playing';
-    big.setAttribute('aria-label','Play '+title);
-    try{history.replaceState(null,'','?v='+id);}catch(e){}
-    mark();
-    if(autoplay) play();
-  }
-  stage.addEventListener('click',function(e){ if(!frame&&!live) play(); });
-  document.querySelectorAll('.wt-row').forEach(function(r){
-    r.addEventListener('click',function(){
-      load(r.getAttribute('data-yt'),r.getAttribute('data-title'),r.getAttribute('data-sub'),r.getAttribute('data-d'),true,r.getAttribute('data-r'));
-      var top=stage.getBoundingClientRect().top+scrollY-90;
-      if(scrollY>top) scrollTo({top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    });
-  });
-  document.querySelectorAll('.wt-pill').forEach(function(p){
-    p.addEventListener('click',function(){
-      document.querySelectorAll('.wt-pill').forEach(function(q){q.classList.toggle('on',q===p);q.setAttribute('aria-selected',q===p?'true':'false');});
-      document.querySelectorAll('.wt-list').forEach(function(l){l.hidden=l.id!==p.getAttribute('data-tab');});
-    });
-  });
-  var q=(location.search.match(/[?&]v=([\w-]{11})/)||[])[1];
-  if(q){var r=document.querySelector('.wt-row[data-yt="'+q+'"]');
-    if(r){var l=r.closest('.wt-list');var pill=document.querySelector('.wt-pill[data-tab="'+l.id+'"]');if(pill) pill.click();
-      load(q,r.getAttribute('data-title'),r.getAttribute('data-sub'),r.getAttribute('data-d'),false,r.getAttribute('data-r'));}}
-  else{shape(stage.getAttribute('data-r'));mark();}
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script><!-- End Cloudflare Web Analytics -->
+
+<main class="page split" id="p-music">
+  <div class="feat mfeat">
+    <h1 class="title">Music</h1>
+    <div class="pic"><img class="float" id="mImg" src="/images/art-madeyou.jpg" alt=""></div>
+    <div class="meta"><div><h2 id="mT">Made You</h2><span id="mM">Single · 2:45</span></div><div class="btns"><button class="pill k" id="mPlay">▶ Play</button><a class="pill" id="mOpen" href="/madeyou">Open</a></div></div>
+  </div>
+  <div class="col">
+    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Pick one, buy direct and keep the MP3.</p></div>
+    <div class="rows scroll" id="mRows"></div>
+  </div>
+</main>
+
+<main class="page split" id="p-song">
+  <div class="feat"><a class="back" href="/music">← Back to music</a><div class="pic"><img class="float" id="sImg" src="/images/art-madeyou.jpg" alt=""></div><span></span></div>
+  <div class="info">
+    <div><span class="out" id="sTag">Single</span><h1 id="sT">Made You</h1><p class="sub" id="sA" style="margin:6px 0 0"></p></div>
+    <div class="scroll" style="padding-right:8px">
+      <div class="mob-cover"><img id="sImgM" src="/images/art-madeyou.jpg" alt=""><a class="back" href="/music">← Back to music</a></div>
+      <div class="facts" id="sFacts"></div>
+      <div class="buy" id="sBuy"></div>
+      <div class="plat" id="plat"></div>
+      <div class="lyr" id="sLyr"></div>
+    </div>
+  </div>
+</main>
+
+<main class="page split" id="p-epk">
+  <div class="feat"><a class="back" href="/epk/">← All press kits</a><div class="pic"><img id="eImg" src="/images/art-madeyou.jpg" alt=""></div><div class="buy" style="margin:0"><a class="pill k" id="eArt" href="/images/art-madeyou.jpg" download>Download artwork</a><a class="pill" href="/press">Press photos</a></div></div>
+  <div class="info">
+    <div><span class="out" id="eTag">Electronic press kit</span><h1 id="eT">Made You</h1><p class="sub" id="eA" style="margin:6px 0 0"></p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <div class="facts" id="eFacts"></div>
+      <div class="h3">About the record</div>
+      <p id="eAbout" style="margin-top:8px"></p>
+      <div class="h3">Credits</div>
+      <div class="credits" id="eCred"></div>
+      <div class="h3">Codes</div>
+      <div class="credits" id="eCodes"></div>
+      <div class="h3">Listen</div>
+      <div class="plat" id="ePlat" style="margin:8px 0 28px"></div>
+      <div class="h3">Contact</div>
+      <p style="margin-top:8px">Press, bookings, sync: <a href="mailto:whosrila@gmail.com?subject=Press%20inquiry" style="text-decoration:underline">whosrila@gmail.com</a> · Instagram <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener" style="text-decoration:underline">@whosrila</a></p>
+    </div>
+  </div>
+</main>
+
+<main class="page" id="p-kits">
+  <div><h1 class="title">Press kits</h1><p class="sub">Credits, codes, artwork and links for every release.</p></div>
+  <div class="kits scroll" id="kits"></div>
+</main>
+
+<main class="page split" id="p-watch">
+  <div class="feat">
+    <h1 class="title">Watch</h1>
+    <div class="player" id="wFeat"><img id="wImg" src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt=""><span class="pill">▶ Play</span></div>
+    <div class="wcap"><b id="wT">Made You</b><span id="wC">Music video · 2:45</span></div>
+  </div>
+  <div class="col">
+    <div class="chips" id="chips"></div>
+    <div class="vgrid scroll" id="vgrid"></div>
+  </div>
+</main>
+
+<main class="page split" id="p-shop">
+  <div class="feat">
+    <div><h1 class="title">Shop</h1><p class="sub">Real MP3s with artwork, delivered the second you pay.</p></div>
+    <div class="bundle" data-song="The Complete Digital Collection"><div class="stack" id="stack"></div><div class="row"><div><b>The complete collection</b><p>Eight singles, one download</p></div><a class="pill k" id="bundleBuy" href="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" target="_blank" rel="noopener">$14.99</a></div></div>
+    <div class="tee"><img src="/images/merch-tee-black.jpg" alt="WHOSRILA tee"><div><b>WHOSRILA Tee, Black</b><p class="sub" style="margin:2px 0 10px">Heavyweight cotton</p><span class="pill sm">Coming soon</span></div></div>
+  </div>
+  <div class="col">
+    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each</p>
+    <div class="items scroll" id="items"></div>
+  </div>
+</main>
+
+<main class="page split" id="p-press">
+  <div class="pic"><img src="/images/portrait-1.jpg" alt="WHOSRILA portrait"></div>
+  <div class="col">
+    <div class="ptext"><h1>Press</h1><p class="lede">Reggae artist out of Kingston, Jamaica.</p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. His sound moves freely between reggae, hip-hop and R&amp;B, rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
+      <div class="buy"><a class="pill k" href="/epk/madeyou/">Made You press kit</a><a class="pill" href="/epk/">All press kits</a><a class="pill" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">whosrila@gmail.com</a></div>
+      <div class="h3">Made You</div><span class="sub" style="font-size:13px">Aug 13, 2026 · Single · WRL-001-07</span>
+      <div class="credits">
+        <div><span>Director</span><b>Jesse James</b></div><div><span>Photography</span><b>Lumi Pulkkinen</b></div>
+        <div><span>Production</span><b>M1 Productions / The Innr City</b></div><div><span>Styling</span><b>Rickolette Simmonds</b></div>
+        <div><span>Artwork</span><b>Nichalos Anglin</b></div><div><span>Grip</span><b>Ojay Major</b></div>
+      </div>
+      <div class="h3">Photos</div>
+      <p class="note" style="margin:4px 0 0">Tap to download. Credit: Photo: Lumi Pulkkinen / © WHOSRILA LLC</p>
+      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2"></a><a href="/images/press-color-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/press-color-2.jpg" alt="WHOSRILA press photo 3"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 4"></a></div>
+      <div class="h3">Press list</div>
+      <form class="mail press" novalidate><label class="vh" for="m2">Work email</label><input id="m2" type="email" name="email" placeholder="Work email" autocomplete="email" required><input class="vh" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join</button></form>
+    </div>
+  </div>
+</main>
+
+<main class="page" id="p-playlists">
+  <div><h1 class="title">Playlists</h1><p class="sub">Curated by WHOSRILA on Spotify.</p></div>
+  <div class="pls">
+    <div class="pl"><div class="sq" style="background:#000">WHOSRILA</div><div><b>WHOSRILA</b><span>Every release</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener">Follow</a></div></div>
+    <div class="pl"><div class="sq" style="background:#D71920">SUN ON ICE</div><div><b>Sun on Ice</b><span>Hip-hop, R&amp;B, alt</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/5b7YFjau1djPTpmLhIQyVh" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Sun%20on%20Ice%20submission">Submit a track</a></div></div>
+    <div class="pl"><div class="sq" style="background:#1F4FE0">YAAD OF FIRE</div><div><b>Yaad of Fire</b><span>Reggae &amp; dancehall</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Yaad%20of%20Fire%20submission">Submit a track</a></div></div>
+  </div>
+</main>
+
+</div>
+
+<div class="foot">
+  <div class="legal co"><span>© 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div>
+  <div class="mini" data-song="Made You">
+    <img id="miniImg" src="/images/art-madeyou.jpg" alt="">
+    <div><b id="miniT">Made You</b><span>Preview · WHOSRILA</span></div>
+    <button class="pp" id="pp" type="button" aria-label="Play">▶</button>
+    <a class="own" id="own" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it</a>
+    <div class="line"><i id="prog"></i></div>
+  </div>
+  <div class="legal links"><nav aria-label="Social"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a></nav><nav class="small" aria-label="Legal"><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div>
+  <nav class="tabs" aria-label="App"><a href="/shop">Shop</a><a href="/watch">Watch</a><span class="slot" data-slot="m"></span><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav>
+</div>
+<audio id="aud" preload="none"></audio>
+<script src="/js/w-data.js?v=500bd1a5"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/js/ytplay.js?v=fe36193f"></script>
+<script src="/js/w.js?v=8faed56f"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/w-logo.js?v=7a976c45"></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/ytplay.js?v=42708eb2"></script>
-<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 </body>
 </html>

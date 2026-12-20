@@ -2,477 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0A0907">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WHOSRILA — Music</title>
 <meta name="description" content="Every WHOSRILA release in one place — Angels On A Sofa, Energy with KUM3RA, Made You and the whole catalogue back to For Me. Stream, watch, or own the download.">
+<link rel="canonical" href="https://whosrila.com/music">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=r8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=r8">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=r8">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r8">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WHOSRILA">
 <meta property="og:title" content="WHOSRILA — Music">
 <meta property="og:description" content="Every WHOSRILA release in one place — Angels On A Sofa, Energy with KUM3RA, Made You and the whole catalogue back to For Me. Stream, watch, or own the download.">
-<meta property="og:type" content="website">
 <meta property="og:image" content="https://whosrila.com/images/og-music.jpg">
 <meta property="og:url" content="https://whosrila.com/music">
-<meta property="og:site_name" content="WHOSRILA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WHOSRILA — Music">
 <meta name="twitter:description" content="Every WHOSRILA release in one place — Angels On A Sofa, Energy with KUM3RA, Made You and the whole catalogue back to For Me. Stream, watch, or own the download.">
 <meta name="twitter:image" content="https://whosrila.com/images/og-music.jpg">
-<link rel="stylesheet" href="/css/site.css?v=46601522">
-<!-- Menus only collapse once JS is running; without it every link stays open and reachable. -->
-<script>document.documentElement.classList.add('js');</script>
-<style>
-/* ============================================================
-   /music — the current singles on one page.
-
-   No site header: this is a link-in-bio landing page, built so both singles
-   are on screen the moment it opens. The footer links back to whosrila.com.
-
-   A portrait feathered into the top of the page, then the two
-   releases side by side, each with a Listen & buy toggle. Opening one
-   hides the other single and gives the open song the page — its card,
-   then its menu, in one centred column. Closing brings both back.
-
-   Each release keeps its own record's palette: Made You's warm black,
-   mesh red and gold on the left, Energy's #010101 and gold heart on
-   the right. The section re-declares a handful of variables and every
-   card, button and glow inside it follows.
-   ============================================================ */
-:root{
-  --ink:        #F2EFE6;
-  --paper:      #0A0806;
-  --paper-dim:  #9A8F7A;
-  --red:        #C4231A;
-  --line:       rgba(242,239,230,0.14);
-  --f-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --f-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --f-mono:    'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-body{
-  background:
-    radial-gradient(600px 620px at 16% 46%, rgba(196,35,26,0.20),  transparent 64%),
-    radial-gradient(600px 620px at 50% 46%, rgba(232,212,94,0.12), transparent 64%),
-    radial-gradient(600px 620px at 84% 46%, rgba(235,235,235,0.10), transparent 64%),
-    radial-gradient(900px 500px at 50% 0%,  rgba(232,192,121,0.08), transparent 62%),
-    linear-gradient(180deg, #120A06 0%, #0B0806 45%, #040303 100%);
-  background-repeat:no-repeat;
-}
-/* site.css lays main out as a row; this page stacks a full-bleed image above the column */
-main{ flex-direction:column; align-items:stretch; padding-top:0; }
-
-.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-  clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-
-/* ---------- Portrait: embedded, not framed ----------
-   A radial mask feathers every edge into the ground, so the photo's grey
-   studio wall reads as a soft light around the head instead of a box. */
-/* Height follows width (3:2), so the face framing holds at any screen size. The
-   photo scales with the box's width, which is why desktop narrows the frame to
-   the song column rather than just cutting the height — a 1100px-wide box could
-   not be made shorter without losing the chin. */
-.lt-hero{ position:relative; width:100%; max-width:1100px; margin:0 auto; aspect-ratio:3 / 2; }
-@media (min-width:720px){ .lt-hero{ max-width:560px; } }
-.lt-hero img{
-  /* 69% down the portrait puts the forehead near the top of the frame and the
-     chin about four-fifths down, so the whole face is inside the box */
-  /* absolute, so the photo's own 877x900 shape can't push the 3:2 frame open —
-     as a normal in-flow element it overrode aspect-ratio and made the phone
-     frame 385px tall instead of 250px */
-  position:absolute; inset:0;
-  display:block; width:100%; height:100%; object-fit:cover; object-position:50% 69%;
-  filter:contrast(1.06) brightness(0.9);
-  /* radii sized so the fade is fully transparent exactly at the box's bottom
-     (38% + 62%) and sides (50% +/- 50%), leaving no hard line where the image
-     ends; the 72% solid stop keeps the chin out of the fade */
-  -webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 38%, #000 72%, transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 62% at 50% 38%, #000 72%, transparent 100%);
-}
-@media (max-width:719px){
-  .lt-hero img{
-    -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 38%, #000 72%, transparent 100%);
-            mask-image:radial-gradient(ellipse 90% 62% at 50% 38%, #000 72%, transparent 100%);
-  }
-}
-/* ---------- Double exposure: the round logo laid over the portrait ----------
-   A red layer cut to the logo's letterforms (images/logo.png as a mask) and
-   screened onto the photo, so the face and hair still read through the
-   letters. One mask per element: the wrapper carries the photo's feathered
-   ellipse and the blend, the child carries the logo. Nesting multiplies the
-   two masks the same way everywhere — mask-composite on a single element
-   rendered as a tinted box in iOS Safari. isolation keeps the blend to the
-   photo instead of the page behind it. */
-.lt-hero{ isolation:isolate; }
-.lt-dx{
-  position:absolute; inset:0; pointer-events:none;
-  mix-blend-mode:screen; opacity:.55;
-  -webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 38%, #000 72%, transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 62% at 50% 38%, #000 72%, transparent 100%);
-}
-@media (max-width:719px){
-  .lt-dx{
-    -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 38%, #000 72%, transparent 100%);
-            mask-image:radial-gradient(ellipse 90% 62% at 50% 38%, #000 72%, transparent 100%);
-  }
-}
-.lt-dx > span{
-  position:absolute; inset:0; display:block; background:#E0463A;
-  -webkit-mask-image:url(/images/logo.png?v=e252c828); mask-image:url(/images/logo.png?v=e252c828);
-  -webkit-mask-size:auto 80%; mask-size:auto 80%;
-  -webkit-mask-position:50% 34%; mask-position:50% 34%;
-  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-}
-.lt-share{
-  position:absolute; top:14px; right:16px; width:42px; height:42px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
-  background:rgba(10,8,6,0.55); border:1px solid rgba(242,239,230,0.24); color:var(--ink);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  transition:background .18s, border-color .18s;
-}
-.lt-share:hover{ background:rgba(10,8,6,0.8); border-color:rgba(242,239,230,0.5); }
-
-.lt{ max-width:920px; padding:0 16px; }
-@media (min-width:720px){ .lt{ padding:0 24px; } }
-.lt-intro{ position:relative; text-align:center; margin:-38px 0 14px; }
-.lt-bio{ color:var(--paper-dim); font-size:15px; line-height:1.45; max-width:340px; margin:0 auto; text-wrap:balance; }
-/* "Link copied" floats in the gap instead of reserving a line of height it rarely uses */
-.lt-share-note{ position:absolute; left:0; right:0; top:100%; margin:0; font-size:12px; letter-spacing:.06em;
-  color:var(--paper-dim); pointer-events:none; }
-
-/* ---------- Release palettes ----------
-   .rel carries the default (the site's ink and gold); every release
-   overrides it with its own record's colours. */
-.rel{
-  --tx:#F2EFE6; --dim:#A39C8C; --gold:#E8C079; --ttl:#F2EFE6;
-  --card:rgba(242,239,230,0.045); --edge:rgba(242,239,230,0.20); --glow:rgba(232,192,121,0.30);
-  --on-gold:#120C05;
-}
-.rel--madeyou{
-  /* lighter than the Made You page's own #C4231A / #9A8258: at the cover's
-     exact values the title measured 2.45:1 and the small caps 4.45:1 here.
-     --dim went one step further (#AE9468 -> #B89E72) once captions sat on two
-     translucent layers, the open menu panel plus the button, and read 4.39:1. */
-  --tx:#E8C079; --dim:#B89E72; --gold:#E8C079; --ttl:#E0463A;
-  --card:rgba(232,192,121,0.055); --edge:rgba(232,192,121,0.30); --glow:rgba(232,192,121,0.32);
-  --on-gold:#120C05;
-}
-.rel--angels{
-  /* the cover's chrome lettering on black — see /angelsonsofa */
-  --tx:#EDEDED; --dim:#A3A3A3; --gold:#E6E6E6; --ttl:#F2F2F2;
-  --card:rgba(237,237,237,0.05); --edge:rgba(237,237,237,0.24); --glow:rgba(255,255,255,0.30);
-  --on-gold:#030303;
-}
-.rel--energy{
-  --tx:#F2EFE6; --dim:#8F938F; --gold:#E8D45E; --ttl:#E8D45E;
-  --card:rgba(242,239,230,0.045); --edge:rgba(242,239,230,0.22); --glow:rgba(232,212,94,0.40);
-  --on-gold:#010101;
-}
-/* The catalogue: each record's colours, pushed to contrast with the page.
-   Every pair below clears 4.5:1 (title, text, captions, and text on the
-   accent) measured against the card as it sits on the page ground. */
-.rel--wineandbubble{
-  /* the white walls, with the pink of the hair ties as the accent */
-  --tx:#F4EEE8; --dim:#BDB2AC; --gold:#F27BA5; --ttl:#F7F1EA;
-  --card:rgba(244,238,232,0.06); --edge:rgba(242,123,165,0.30); --glow:rgba(242,123,165,0.34);
-  --on-gold:#1A0710;
-}
-.rel--topform{
-  /* the sky for the title, the gold of the treetop for the accent */
-  --tx:#E4EDF0; --dim:#9DB0B8; --gold:#D9B648; --ttl:#A9C8DA;
-  --card:rgba(144,176,192,0.08); --edge:rgba(169,200,218,0.28); --glow:rgba(217,182,72,0.32);
-  --on-gold:#141006;
-}
-/* Outta' Line, Fully Meech and Gratitude are hand-lettered black on white,
-   so their cards turn to paper with black ink against the dark page. */
-.rel--outtaline{
-  --tx:#111111; --dim:#555555; --gold:#111111; --ttl:#0A0A0A;
-  --card:#F4F4F2; --edge:rgba(17,17,17,0.22); --glow:rgba(244,244,242,0.26);
-  --on-gold:#F4F4F2;
-}
-.rel--fullymeech{
-  /* a warmer paper for the acoustic one */
-  --tx:#16130E; --dim:#5A5248; --gold:#16130E; --ttl:#0E0B07;
-  --card:#F2ECE2; --edge:rgba(22,19,14,0.22); --glow:rgba(242,236,226,0.26);
-  --on-gold:#F2ECE2;
-}
-.rel--gratitude{
-  --tx:#111214; --dim:#53575C; --gold:#111214; --ttl:#0A0B0C;
-  --card:#EEF0F2; --edge:rgba(17,18,20,0.22); --glow:rgba(238,240,242,0.26);
-  --on-gold:#EEF0F2;
-}
-.rel--protection{
-  /* the neon green of the hands on black */
-  --tx:#E6F4E8; --dim:#8FAE95; --gold:#3DF06A; --ttl:#45F273;
-  --card:rgba(16,112,16,0.10); --edge:rgba(61,240,106,0.28); --glow:rgba(61,240,106,0.38);
-  --on-gold:#021006;
-}
-.rel--kingston{
-  /* the cover's red as the card itself, lettered white like the cover */
-  --tx:#FFFFFF; --dim:#FFE8E6; --gold:#FFFFFF; --ttl:#FFFFFF;
-  --card:#BE1410; --edge:rgba(255,255,255,0.34); --glow:rgba(240,16,16,0.45);
-  --on-gold:#BE1410;
-}
-.rel--bluenotes{
-  /* the periwinkle of the pattern */
-  --tx:#E9EBFF; --dim:#A3A8D6; --gold:#9EA6FF; --ttl:#B4BAFF;
-  --card:rgba(112,112,240,0.10); --edge:rgba(158,166,255,0.30); --glow:rgba(112,112,240,0.42);
-  --on-gold:#0B0B2E;
-}
-.rel--forme{
-  /* the red hearts on black */
-  --tx:#F4E9E9; --dim:#B39C9C; --gold:#FF4D5A; --ttl:#FF5A66;
-  --card:rgba(160,20,24,0.10); --edge:rgba(255,77,90,0.28); --glow:rgba(255,77,90,0.36);
-  --on-gold:#1A0003;
-}
-
-/* ---------- The grid ----------
-   The sections are display:contents so their card and menu become items of
-   one shared grid. They still exist in the DOM, so data-song still scopes
-   click tracking and the palette variables still inherit. Cards auto-place
-   newest first; closed menus are taken out of the grid entirely so they
-   never claim a cell. */
-.rels{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:12px; row-gap:12px; margin:0 0 44px; }
-.rel{ display:contents; color:var(--tx); }
-.rels:not(.has-open) .rel-menu{ display:none; }
-@media (min-width:720px){ .rels{ grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:24px; row-gap:24px; } }
-
-/* ---------- One song at a time ----------
-   Opening a song hides the other single; the grid drops to one centred
-   column holding the open card and its menu. Closing restores both side by
-   side. The view-transition names let supporting browsers morph between
-   the two layouts; elsewhere it switches instantly. */
-.rels.has-open{ grid-template-columns:minmax(0,1fr); max-width:460px; margin-left:auto; margin-right:auto; }
-.rels.has-open{ row-gap:0; }
-.rels.has-open .rel-card{ grid-column:1; grid-row:1; width:auto; justify-self:stretch; }
-.rels.has-open .rel-menu{ grid-column:1; grid-row:2; }
-.rel.is-hidden > *{ display:none; }
-/* view-transition names are set per section in JS (card-<id>, menu-<id>) */
-::view-transition-group(*){ animation-duration:.4s; animation-timing-function:cubic-bezier(.22,.61,.36,1); }
-::view-transition-old(*), ::view-transition-new(*){ animation-duration:.4s; }
-
-/* ---------- Cover card ---------- */
-.rel-card{
-  display:flex; flex-direction:column; align-self:stretch; scroll-margin-top:12px;
-  border:1px solid var(--edge); border-radius:20px; padding:8px 8px 10px;
-  background:var(--card); text-align:center; box-shadow:0 0 60px -34px var(--glow);
-  transition:border-color .2s, box-shadow .25s;
-}
-@media (min-width:720px){ .rel-card{ border-radius:28px; padding:14px 14px 16px; } }
-.rel-card.is-open{ border-color:var(--gold); box-shadow:0 0 44px -16px var(--glow); }
-.rel-cover{ position:relative; border-radius:12px; overflow:hidden; aspect-ratio:1/1; background:#000; }
-@media (min-width:720px){ .rel-cover{ border-radius:16px; } }
-.rel-cover img{ display:block; width:100%; height:100%; object-fit:cover; }
-.rel-play{
-  position:absolute; right:7px; bottom:7px; width:32px; height:32px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; border:0;
-  background:var(--gold); color:var(--on-gold);
-  box-shadow:0 6px 20px rgba(0,0,0,.55), 0 0 22px -4px var(--glow);
-  transition:transform .18s, box-shadow .2s;
-}
-.rel-play svg{ width:11px; height:11px; }   /* the play/pause markup is swapped in JS; CSS sizes both */
-@media (min-width:720px){ .rel-play{ right:10px; bottom:10px; width:40px; height:40px; } .rel-play svg{ width:14px; height:14px; } }
-.rel-play:hover{ transform:scale(1.07); }
-.rel-play.playing{ box-shadow:0 6px 20px rgba(0,0,0,.55), 0 0 0 5px rgba(255,255,255,.12), 0 0 28px var(--glow); }
-/* bold and at least 19px, so it counts as large text for contrast even on a phone */
-.rel-title{ font-size:clamp(19px, 5.4vw, 30px); font-weight:700; letter-spacing:.01em; line-height:1.05;
-  text-transform:uppercase; margin:12px 0 4px; color:var(--ttl); }
-/* sized to the card rather than the window, so one-word titles like
-   PROTECTION fit a three-across card; the vw size above is the fallback */
-.rel-card{ container-type:inline-size; }
-@supports (font-size:1cqi){ .rel-title{ font-size:clamp(19px, 12.5cqi, 30px); } }
-.rel-sub{ font-size:10px; letter-spacing:.12em; line-height:1.4; text-transform:uppercase; color:var(--dim); margin:0; text-wrap:balance; }
-@media (min-width:720px){ .rel-sub{ font-size:12px; letter-spacing:.14em; } }
-.rel-state{ font-size:11px; letter-spacing:.04em; color:var(--dim); margin:6px 0 12px; min-height:16px; }
-
-.rel-toggle{
-  margin-top:auto; display:flex; align-items:center; justify-content:center; gap:8px;
-  width:100%; min-height:44px; padding:8px 12px; border-radius:999px; cursor:pointer;
-  border:1px solid var(--gold); background:transparent; color:var(--tx);
-  font:inherit; font-size:13px; font-weight:600; letter-spacing:.03em;
-  transition:background .18s, color .18s, box-shadow .2s;
-}
-@media (min-width:720px){ .rel-toggle{ font-size:14px; min-height:48px; } }
-.rel-toggle:hover{ box-shadow:0 0 22px -6px var(--glow); }
-.rel-toggle svg{ transition:transform .3s cubic-bezier(.22,.61,.36,1); flex:0 0 auto; }
-.rel-toggle[aria-expanded="true"]{ background:var(--gold); color:var(--on-gold); }
-.rel-toggle[aria-expanded="true"] svg{ transform:rotate(180deg); }
-
-/* ---------- Collapsible menu ----------
-   Height is measured and animated in JS (the grid 0fr->1fr trick does not
-   work for items that must also span columns), then released to `none` once
-   open so a phone rotating to landscape cannot clip it. */
-.rel-menu{ align-self:start; transition:max-height .42s cubic-bezier(.4,0,.2,1), opacity .3s ease, margin-top .3s ease; }
-.js .rel-menu{ max-height:0; overflow:hidden; opacity:0; }
-.js .rel-menu.open{ opacity:1; margin-top:12px; }
-.rel-menu-inner{
-  position:relative; border:1px solid var(--edge); border-radius:24px; padding:14px 12px 18px;
-  background:var(--card); box-shadow:0 0 60px -30px var(--glow);
-}
-@media (min-width:720px){ .rel-menu-inner{ border-radius:28px; padding:16px 14px 20px; } }
-
-/* bottom of an open menu — Made You's runs long on a phone, so the way back
-   to both singles shouldn't mean scrolling up to Close */
-.rel-back{
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  width:100%; min-height:44px; margin-top:18px; padding:8px 14px; border-radius:999px; cursor:pointer;
-  background:transparent; color:var(--tx); border:1px solid var(--edge);
-  font:inherit; font-size:13px; font-weight:600; letter-spacing:.03em;
-  transition:border-color .18s, box-shadow .2s;
-}
-.rel-back:hover{ border-color:var(--gold); box-shadow:0 0 22px -6px var(--glow); }
-
-/* ---------- Buttons ---------- */
-.pills-label{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); text-align:center; margin:20px 0 10px; }
-.pills{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
-.pill{
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  width:100%; min-height:56px; padding:9px 56px; border-radius:999px; cursor:pointer;
-  border:1px solid var(--edge); background:var(--card); color:var(--tx);
-  font:inherit; text-align:center;
-  transition:border-color .18s, background .18s, box-shadow .22s, transform .16s;
-}
-.pill:hover{ border-color:var(--gold); background:rgba(242,239,230,0.075); box-shadow:0 0 28px -8px var(--glow); transform:translateY(-1px); }
-.pill-label{ display:block; font-weight:600; font-size:15px; line-height:1.25; text-wrap:balance; }
-.pill-sub{ display:block; margin-top:2px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-wrap:balance; }
-.pill-ico{
-  position:absolute; left:7px; top:50%; transform:translateY(-50%);
-  width:40px; height:40px; border-radius:50%; overflow:hidden;
-  display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.38);
-}
-.pill-ico img{ display:block; width:100%; height:100%; object-fit:cover; }
-.pill-go{ position:absolute; right:20px; top:50%; transform:translateY(-50%); display:flex; color:var(--dim); }
-.pill-dot{ width:11px; height:11px; border-radius:50%; background:currentColor; box-shadow:0 0 12px -1px currentColor, 0 0 4px currentColor; }
-
-.pill--primary{ background:#F4F4F2; border-color:#F4F4F2; color:#120C05; box-shadow:0 0 30px rgba(244,244,242,0.22); }
-.pill--primary .pill-sub{ color:rgba(18,12,5,0.70); }
-.pill--primary .pill-go{ color:#120C05; }
-.pill--primary .pill-ico{ background:#120C05; }
-.pill--primary:hover{ background:#FFFFFF; border-color:#FFFFFF; box-shadow:0 0 44px rgba(244,244,242,0.42), 0 0 8px rgba(232,192,121,0.5); }
-.pill--buy{ border-color:var(--gold); }
-.rel--energy .pill--buy{ background:var(--gold); color:var(--on-gold); }
-.rel--energy .pill--buy .pill-sub{ color:rgba(1,1,1,0.72); }
-.rel--energy .pill--buy .pill-go{ color:var(--on-gold); }
-.rel--energy .pill--buy .pill-ico{ background:rgba(1,1,1,0.85); }
-.rel--energy .pill--buy:hover{ background:#F3E389; border-color:#F3E389; }
-.rel--angels .pill--buy{ background:linear-gradient(180deg,#FFFFFF,#D2D2D2 55%,#ADADAD) #D2D2D2; color:var(--on-gold); }
-.rel--angels .pill--buy .pill-sub{ color:rgba(3,3,3,0.72); }
-.rel--angels .pill--buy .pill-go{ color:var(--on-gold); }
-.rel--angels .pill--buy .pill-ico{ background:rgba(3,3,3,0.85); }
-.rel--angels .pill--buy:hover{ background:#FFFFFF; border-color:#FFFFFF; }
-
-.dot-silver{color:#F2F2F2}.dot-direct{color:#E0463A}.dot-spotify{color:#1DB954}.dot-apple{color:#FA243C}.dot-itunes{color:#A855F7}
-.dot-ytm{color:#FF0000}.dot-tidal{color:#00D8D8}.dot-amazon{color:#25D1DA}.dot-boomplay{color:#E8112D}
-.dot-deezer{color:#A238FF}.dot-soundcloud{color:#FF5500}.dot-audiomack{color:#FFA200}.dot-pandora{color:#3668FF}
-
-.rel-more{ display:block; width:-moz-fit-content; width:fit-content; margin:18px auto 0; padding-bottom:2px;
-  font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
-  border-bottom:1px solid var(--edge); transition:color .18s, border-color .18s; }
-.rel-more:hover{ color:var(--gold); border-color:var(--gold); }
-
-/* ---------- Video pop-out (same behaviour as /madeyou) ---------- */
-.mv-lb{
-  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
-  background:rgba(6,4,2,.94); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  opacity:0; transition:opacity .3s ease; padding:24px;
-}
-.mv-lb.open{ opacity:1; }
-.mv-lb-panel{
-  position:relative; width:min(96vw, 1200px); aspect-ratio:4/3; max-height:88vh;
-  background:#000; border:1px solid rgba(232,192,121,.28); border-radius:5px; overflow:hidden;
-  box-shadow:0 0 70px rgba(232,192,121,.18);
-}
-.mv-lb-panel iframe, .mv-lb-panel > div{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-.mv-lb-close{
-  position:fixed; top:18px; right:22px; width:44px; height:44px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2;
-  background:rgba(18,12,5,.85); color:#E8C079; border:1px solid rgba(232,192,121,.4);
-  font-size:20px; line-height:1; transition:background .2s, transform .2s;
-}
-.mv-lb-close:hover{ background:#C4231A; border-color:#C4231A; color:#fff; transform:rotate(90deg); }
-
-/* ---------- Cookie consent ---------- */
-.cc{
-  position:fixed; left:16px; right:16px; bottom:16px; z-index:300;
-  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  max-width:760px; margin:0 auto; padding:16px 20px;
-  background:#141414; color:#F4F4F2; border:1px solid rgba(244,244,242,.18);
-  border-radius:6px; box-shadow:0 16px 48px rgba(0,0,0,.5);
-  opacity:0; transform:translateY(14px); transition:opacity .26s ease, transform .26s ease;
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-}
-.cc-open{ opacity:1; transform:none; }
-.cc-text{ margin:0; font-size:13.5px; line-height:1.5; flex:1 1 300px; color:rgba(244,244,242,.86); }
-.cc-text a{ color:#F2EFE6; border-bottom:1px solid #E8C079; }
-.cc-actions{ display:flex; gap:10px; flex:0 0 auto; }
-.cc-btn{
-  font-family:inherit; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
-  padding:10px 20px; border-radius:3px; cursor:pointer; border:1px solid rgba(244,244,242,.35);
-  background:transparent; color:#F4F4F2; transition:background .16s, color .16s, border-color .16s;
-}
-.cc-btn:hover{ border-color:#F4F4F2; }
-.cc-yes{ background:#F4F4F2; color:#0A0A0A; border-color:#F4F4F2; }
-.cc-yes:hover{ background:#E8C079; border-color:#E8C079; color:#120C05; }
-
-/* ---------- Back to top ---------- */
-.to-top{
-  position:fixed; right:20px; bottom:20px; z-index:120;
-  width:46px; height:46px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:rgba(12,10,8,.80); color:#F2EFE6;
-  border:1px solid rgba(242,239,230,.26);
-  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  cursor:pointer; opacity:0; transform:translateY(14px) scale(.9); pointer-events:none;
-  transition:opacity .3s ease, transform .35s cubic-bezier(.22,.61,.36,1), background .2s, border-color .2s;
-}
-.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
-.to-top:hover{ background:#E8C079; border-color:#E8C079; color:#120C05; }
-.to-top svg{ display:block; }
-@media (max-width:560px){ .to-top{ right:14px; bottom:14px; width:42px; height:42px; } }
-
-@media (prefers-reduced-motion: reduce){
-  .pill, .rel-play, .rel-card, .rel-toggle, .rel-back, .rel-toggle svg, .rel-menu, .mv-lb, .mv-lb-close, .cc{ transition:none; }
-  .pill:hover, .rel-play:hover{ transform:none; }
-  .to-top{ transition:opacity .2s ease; transform:none; }
-}
-
-/* ---------- Dark-page corrections — keep this block LAST ----------
-   site.css is written for the light pages. Each rule below renders
-   same-on-same once the ground is dark, and each has to come after
-   everything above or an earlier equal-specificity rule wins. */
-html h1, html h2, html h3, html .h1, html .h2, html .h3, html .title{ filter:none; }
-html .rel-title{ color:var(--ttl); }
-footer.mini{ color:var(--paper-dim); border-top-color:rgba(242,239,230,0.10); }
-footer.mini a:hover{ color:var(--ink); border-color:var(--ink); }
-::selection{ background:#E8C079; color:#120C05; }
-:focus-visible{ outline-color:#E8C079; }
-
-/* ===== r8: Music as a clean app-style track list ===== */
-.lt-hero{max-width:560px!important;aspect-ratio:16/10!important}
-.lt-intro{text-align:left!important;margin:8px 0 18px!important}
-.lt-bio{font:600 26px/1.15 Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#F3EEE6!important;margin:0 0 6px!important}
-.lt-bio::after{content:"Tap a song to play, buy or stream it.";display:block;font:400 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;color:#8A8174;margin-top:6px}
-.rels,.rels.has-open{grid-template-columns:minmax(0,1fr)!important;max-width:640px!important;margin:0 auto 44px!important;row-gap:8px!important}
-.rels.has-open .rel-card,.rels.has-open .rel-menu{grid-column:auto!important;grid-row:auto!important}
-.rels .rel.is-hidden > .rel-card{display:grid!important}
-.rels .rel-card{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:14px;align-items:center;
-  text-align:left!important;padding:8px 10px 8px 8px!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.06)!important;
-  background:linear-gradient(180deg,#17130F,#110E0B)!important;box-shadow:none!important;cursor:pointer}
-.rels .rel-card.is-open{border-color:rgba(201,162,74,.5)!important;background:linear-gradient(180deg,#1E1913,#130F0C)!important}
-.rels .rel-cover{grid-column:1;grid-row:1 / span 2;width:64px!important;height:64px;aspect-ratio:1!important;border-radius:12px!important}
-.rels .rel-cover img{width:100%;height:100%;object-fit:cover}
-.rels .rel-play{right:auto!important;bottom:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:30px!important;height:30px!important;opacity:.95}
-.rels .rel-title{grid-column:2;grid-row:1;align-self:end;margin:0!important;font:600 17px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left!important}
-.rels .rel-sub{grid-column:2;grid-row:2;align-self:start;margin:2px 0 0!important;font-size:13px!important;color:#8A8174!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left!important}
-.rels .rel-state{display:none!important}
-.rels .rel-toggle{grid-column:3;grid-row:1 / span 2;margin:0!important;min-height:36px!important;width:auto!important;padding:0 12px!important;border-radius:999px!important;font-size:13px!important;
-  background:transparent!important;box-shadow:inset 0 0 0 1px #3A322B!important;border:0!important;color:#F3EEE6!important}
-.rels .rel-card.is-open .rel-toggle{box-shadow:none!important;background:linear-gradient(180deg,#DDB862,#C9A24A)!important;color:#0A0907!important}
-.rels .rel-menu{margin:0 0 6px!important}
-.rels .rel-menu-inner{padding:10px 4px 4px!important}
-.rels .rel-toggle-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.rels .rel-toggle{width:38px!important;height:38px;padding:0!important;justify-content:center;display:inline-flex!important;align-items:center}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/w.css?v=20f0f461">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -586,965 +138,163 @@ footer.mini a:hover{ color:var(--ink); border-color:var(--ink); }
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/skin.css?v=7427cbee"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="top"><div class="v2w"><nav class="nav nav-l" aria-label="Main"><a href="/shop">Shop</a><a href="/watch">Watch</a></nav><a class="logo" href="/" aria-label="WHOSRILA home"><img src="/images/logo.png" alt="WHOSRILA" width="40" height="41"><span class="logo-tip">Home</span></a><nav class="nav nav-r" aria-label="Main"><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav><button id="burgerBtn" hidden></button><div id="mobileNav" hidden></div></div></header>
+<!-- built by tools/build-site.py from tools/shell-body.html: edit those, not this file -->
+<header class="bar">
+  <nav aria-label="Main"><a href="/shop">SHOP</a><a href="/watch">WATCH</a></nav>
+  <span class="slot" data-slot="d"></span>
+  <nav aria-label="Main"><a href="/press">PRESS</a><a href="/whofasound">PLAYLISTS</a></nav>
+</header>
 
-<main>
-  <!-- Name removed from view on request — kept for screen readers and search. -->
-  <h1 class="title sr-only">WHOSRILA — Music</h1>
+<div id="logo" class="still" role="link" tabindex="0" aria-label="Home" title="Home"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
 
-  <div class="lt-hero">
-    <img src="/images/portrait-1.jpg" alt="WHOSRILA" width="877" height="900" fetchpriority="high">
-    <div class="lt-dx" aria-hidden="true"><span></span></div>
-    <button class="lt-share" id="ltShare" type="button" aria-label="Share this page">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-    </button>
-  </div>
+<div class="stage">
 
-  <div class="wrap lt">
-    <div class="lt-intro">
-      <p class="lt-bio">Every release, newest first.</p>
-      <p class="lt-share-note" id="ltShareNote" aria-live="polite"></p>
-    </div>
-
-    <div class="rels">
-
-    <!-- ======================= ANGELS ON A SOFA ======================= -->
-    <!-- WHOSRILA, Pascal Pressure & Justice Case — a three-way split (tools/splits.py).
-         No video pill yet: the video is being held back. Streaming pills are added
-         before ANGELS-STREAMS-END by the angelsonsofa-links-propagation task. -->
-    <section class="rel rel--angels" id="angels" data-song="Angels On A Sofa">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-angels.jpg" alt="Angels On A Sofa cover art" width="800" height="800">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Angels On A Sofa">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/angelsonsofa.m4a" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Angels On A Sofa</h2>
-        <p class="rel-sub">Single &middot; with Pascal Pressure &amp; Justice Case</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-angels">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-angels">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <!-- Same Stripe product name both ways: fixed $2.99, or "customer chooses"
-                 with a $2.99 minimum. The download Worker matches on product name. -->
-            <a class="pill pill--primary" href="https://buy.stripe.com/aFadRa1L8aGu1yc1qm6Zy0k" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-silver"></span></span>
-              <span class="pill-label">Buy direct &mdash; $2.99</span>
-              <span class="pill-sub">Instant download &middot; almost all of it reaches us</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="pill pill--buy" href="https://buy.stripe.com/aFaaEY4Xk7ui7WAfhc6Zy0l" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-silver"></span></span>
-              <span class="pill-label">Pay what you want</span>
-              <span class="pill-sub">Same file &middot; $2.99 minimum</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/angels-on-a-sofa/6803331662?i=6803331665&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/4rIwDEJESw01SugCx0Us6i" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/angels-on-a-sofa/6803331662?i=6803331665" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://music.youtube.com/watch?v=lCR8MLpzni8" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-ytm"></span></span><span class="pill-label">YouTube Music</span></a>
-            <a class="pill" href="http://www.tidal.com/album/554481849" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://music.amazon.com/tracks/B0HG3F3ZBH" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-amazon"></span></span><span class="pill-label">Amazon Music</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila-music/angels-on-a-sofa" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/angels-on-a-sofa" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/artist/whosrila-pascal-pressure-and-justice-case/angels-on-a-sofa/ALVmz7Z3Z7JV7cP" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-            <!-- ANGELS-STREAMS-END -->
-          </div>
-
-          <a class="rel-more" href="/angelsonsofa">The full Angels On A Sofa page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= ENERGY ======================= -->
-    <!-- KUM3RA's record with WHOSRILA on it, so no direct sale — the same
-         rule as Wine and Bubble. iTunes is the only way to own it here. -->
-    <section class="rel rel--energy" id="energy" data-song="Energy">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-energy.jpg?v=0ddbff95" alt="Energy cover art" width="800" height="800">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Energy">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/energy.m4a" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Energy</h2>
-        <p class="rel-sub">Single &middot; KUM3RA &amp; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-energy">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-energy">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/energy/6795595429?i=6795595434&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/0Es28ZRcKpiixIEVtCo1YG" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/energy/6795595429?i=6795595434" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://music.youtube.com/playlist?list=OLAK5uy_kpaayYZAGYXWvyL3WnTYhAbAm4EShVEDA" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-ytm"></span></span><span class="pill-label">YouTube Music</span></a>
-            <a class="pill" href="https://listen.tidal.com/album/547190360" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://music.amazon.com/albums/B0HBYM8NSF" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-amazon"></span></span><span class="pill-label">Amazon Music</span></a>
-            <a class="pill" href="https://www.boomplay.com/albums/136760072" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-boomplay"></span></span><span class="pill-label">Boomplay</span></a>
-            <a class="pill" href="https://soundcloud.com/kum3ra/energy" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <!-- ENERGY-STREAMS-END: still to come — Deezer, Audiomack. Pandora stays last. -->
-            <a class="pill" href="https://www.pandora.com/artist/kum3ra-and-whosrila/energy/ALk63Pl932jl7f9" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/energy">The full Energy page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= MADE YOU ======================= -->
-    <!-- data-song scopes tracking: js/track.js credits every click inside
-         this section to Made You, not to the page's h1. -->
-    <section class="rel rel--madeyou" id="madeyou" data-song="Made You">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-madeyou.jpg" alt="Made You cover art" width="800" height="800">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Made You">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/madeyou.m4a" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Made You</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-madeyou">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-madeyou">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <!-- Same Stripe product both ways: fixed $2.99, or "customer chooses"
-                 with a $2.99 minimum. The download Worker matches on product name,
-                 so both release the same file. -->
-            <a class="pill pill--primary" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-direct"></span></span>
-              <span class="pill-label">Buy direct &mdash; $2.99</span>
-              <span class="pill-sub">Instant download &middot; almost all of it reaches me</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="pill pill--buy" href="https://buy.stripe.com/cNi28s89w15U4Ko3yu6Zy09" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-direct"></span></span>
-              <span class="pill-label">Pay what you want</span>
-              <span class="pill-sub">Same file &middot; $2.99 minimum</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/made-you/6780529398?i=6780529401&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Yours to keep</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Watch</p>
-          <div class="pills">
-            <button class="pill lt-video" type="button" data-yt="8wExZPatf78" data-ratio="4:3" data-title="Made You — music video">
-              <span class="pill-ico"><img src="https://i.ytimg.com/vi/8wExZPatf78/hqdefault.jpg" alt="" loading="lazy"></span>
-              <span class="pill-label">Watch the music video</span>
-              <span class="pill-sub">Official video</span>
-              <span class="pill-go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg></span>
-            </button>
-            <button class="pill lt-video" type="button" data-yt="Ozd5XmB-QVQ" data-ratio="9:16" data-title="Behind Made You">
-              <span class="pill-ico"><img src="https://i.ytimg.com/vi/Ozd5XmB-QVQ/oardefault.jpg" alt="" loading="lazy"></span>
-              <span class="pill-label">Behind the scenes</span>
-              <span class="pill-sub">No script &middot; just us in the room</span>
-              <span class="pill-go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg></span>
-            </button>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/album/1P5PPqGOfOs2ZSbwkQZQAs" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/_/6780529398?i=6780529401&amp;mt=1&amp;app=music&amp;ls=1" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://music.youtube.com/playlist?list=OLAK5uy_kDQwjaX2GbzXWG7Dw5qg0_TL0GmXL59MU" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-ytm"></span></span><span class="pill-label">YouTube Music</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/533038036" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://music.amazon.com/albums/B0H51PK61N" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-amazon"></span></span><span class="pill-label">Amazon Music</span></a>
-            <a class="pill" href="https://www.boomplay.com/albums/EQUsVdC2gJN1mBjWnxm4xdyb" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-boomplay"></span></span><span class="pill-label">Boomplay</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/made-you" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/made-you" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:207443874" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/madeyou">Lyrics, clips &amp; the full page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= WINE AND BUBBLE ======================= -->
-    <section class="rel rel--wineandbubble" id="wineandbubble" data-song="Wine and Bubble">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-winenbubble.jpg" alt="Wine and Bubble cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Wine and Bubble">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/wineandbubble.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Wine and Bubble</h2>
-        <p class="rel-sub">Jon Dela &middot; feat. Cres, Kxng Izem &amp; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-wineandbubble">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-wineandbubble">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/wine-and-bubble-feat-cres-kxng-izem-whosrila/6778977735?i=6778977749&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/55IIhqcxxAXfKvGezG34XJ" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/wine-and-bubble-feat-cres-kxng-izem-whosrila/6778977735?i=6778977749" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4075330971" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/532074219" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:207072448" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/wineandbubble">The full Wine and Bubble page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= TOP FORM ======================= -->
-    <section class="rel rel--topform" id="topform" data-song="Top Form">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-topform.jpg" alt="Top Form cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Top Form">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/topform.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Top Form</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-topform">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-topform">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/top-form/1896081568?i=6765803334&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/7rIz8h13Ka1WwnHZE5BhZb" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/top-form/1896081568?i=6765803334" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4055726641" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/520533499" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/top-form" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:160512914" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/topform">The full Top Form page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= OUTTA’ LINE ======================= -->
-    <section class="rel rel--outtaline" id="outtaline" data-song="Outta’ Line">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-outtaline.jpg" alt="Outta&#8217; Line cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Outta&#8217; Line">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/outtaline.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Outta&#8217; Line</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-outtaline">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-outtaline">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/outta-line/6764900796?i=6764900797&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/7nWKEknK9ITKpa2NHCEu1I" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/outta-line/6764900796?i=6764900797" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4152635892" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/520183428" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/outta-line" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/outta-line" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:117566872" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/outtaline">The full Outta&#8217; Line page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= FULLY MEECH ======================= -->
-    <section class="rel rel--fullymeech" id="fullymeech" data-song="Fully Meech">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-fullymeech.jpg" alt="Fully Meech cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Fully Meech">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/fullymeech.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Fully Meech</h2>
-        <p class="rel-sub">Acoustic &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-fullymeech">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-fullymeech">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/fully-meech-acoustic/1896129316?i=6765927069&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/2mBXoy2R879xCSLhpm9dkw" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/fully-meech-acoustic/1896129316?i=6765927069" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4153307382" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/fully-meech-acoustic" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:114676773" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/fullymeech">The full Fully Meech page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= GRATITUDE ======================= -->
-    <section class="rel rel--gratitude" id="gratitude" data-song="Gratitude">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-gratitude.jpg" alt="Gratitude cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Gratitude">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/gratitude.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Gratitude</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-gratitude">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-gratitude">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/gratitude/1896081645?i=6765803659&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/track/1xCvayEnjJ0aUBvAPF0UIa" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/gratitude/1896081645?i=6765803659" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4153298242" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/520531325" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/gratitude" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/gratitude" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:107681544" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/gratitude">The full Gratitude page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= PROTECTION ======================= -->
-    <section class="rel rel--protection" id="protection" data-song="Protection">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-protection.jpg" alt="Protection cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Protection">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/protection.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Protection</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-protection">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-protection">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/protection/1895478930?i=6763765299&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/album/3a9EQ9YmQYLyhRjMz8yf7g" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/protection/1895478930?i=6763765299" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/3989522381" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/518960188" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://soundcloud.com/whosrila/protection" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-soundcloud"></span></span><span class="pill-label">SoundCloud</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/protection" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:91140420" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/protection">The full Protection page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= KINGSTON ======================= -->
-    <section class="rel rel--kingston" id="kingston" data-song="Kingston">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-kng.jpg" alt="Kingston cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Kingston">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/kingston.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Kingston</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-kingston">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-kingston">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/kingston/1895390939?i=6763591791&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/album/3g1t2lsdTUo0oiuGIF3V48" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/kingston/1895390939?i=6763591791" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4150958402" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/518688293" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/kingston-1" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:119148249" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/kingston">The full Kingston page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= BLUE NOTES ======================= -->
-    <section class="rel rel--bluenotes" id="bluenotes" data-song="Blue Notes">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-bluenotes.jpg" alt="Blue Notes cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of Blue Notes">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/bluenotes.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">Blue Notes</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-bluenotes">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-bluenotes">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/blue-notes/1895341536?i=6763494871&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/album/7ALFE1GqQNxbQeKPKT36UK" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/blue-notes/1895341536?i=6763494871" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/4003826261" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/518413579" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://audiomack.com/whosrila/song/blue-notes" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-audiomack"></span></span><span class="pill-label">Audiomack</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:43667744" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/bluenotes">The full Blue Notes page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= FOR ME ======================= -->
-    <section class="rel rel--forme" id="forme" data-song="For Me">
-      <div class="rel-card">
-        <div class="rel-cover">
-          <img src="/images/art-forme.jpg" alt="For Me cover art" width="800" height="800" loading="lazy">
-          <button class="rel-play preview-btn" type="button" aria-label="Play a preview of For Me">
-            <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>
-          </button>
-          <audio src="/audio/forme.mp3" preload="none"></audio>
-        </div>
-        <h2 class="rel-title">For Me</h2>
-        <p class="rel-sub">Single &middot; WHOSRILA</p>
-        <p class="rel-state" aria-live="polite">Tap play for a preview</p>
-        <button class="rel-toggle" type="button" aria-expanded="false" aria-controls="menu-forme">
-          <span class="rel-toggle-text">Listen &amp; buy</span>
-          <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="rel-menu" id="menu-forme">
-        <div class="rel-menu-inner">
-          <div class="pills">
-            <a class="pill pill--buy" href="https://music.apple.com/us/album/for-me/1895471320?i=6763745598&amp;app=itunes" target="_blank" rel="noopener">
-              <span class="pill-ico"><span class="pill-dot dot-itunes"></span></span>
-              <span class="pill-label">Purchase on iTunes</span>
-              <span class="pill-sub">Own the song</span>
-              <span class="pill-go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.4 2 H8 V6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </div>
-
-          <p class="pills-label">Stream it</p>
-          <div class="pills">
-            <a class="pill" href="https://open.spotify.com/album/3bgLTAB3Ln2xRTyFjDzEp7" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-spotify"></span></span><span class="pill-label">Spotify</span></a>
-            <a class="pill" href="https://geo.music.apple.com/us/album/for-me/1895471320?i=6763745598" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-apple"></span></span><span class="pill-label">Apple Music</span></a>
-            <a class="pill" href="https://www.deezer.com/track/3991218491" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-deezer"></span></span><span class="pill-label">Deezer</span></a>
-            <a class="pill" href="https://listen.tidal.com/track/429603782" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-tidal"></span></span><span class="pill-label">Tidal</span></a>
-            <a class="pill" href="https://www.pandora.com/TR:69500772" target="_blank" rel="noopener"><span class="pill-ico"><span class="pill-dot dot-pandora"></span></span><span class="pill-label">Pandora</span></a>
-          </div>
-
-          <a class="rel-more" href="/forme">The full For Me page</a>
-          <button class="rel-back" type="button">
-            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 L6 1.5 L11 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Back to all releases</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
+<main class="page" id="p-home" data-song="Made You">
+  <div id="spot"></div>
+  <div class="hero">
+    <a href="/madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
+    <div class="l"><span class="out">Out now</span><h1>Made You</h1><span>New single · 2:45</span></div>
+    <div class="r">
+      <div class="row"><button class="pill k" data-play="madeyou">▶ Play</button>
+      <a class="pill" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it · $2.99</a>
+      <a class="pill" href="/watch?v=8wExZPatf78">Watch video</a></div>
+      <span class="lbl">Get new music first</span>
+      <form class="fan" novalidate><label class="vh" for="m1">Email</label><input id="m1" type="email" name="email" placeholder="Your email" autocomplete="email" required><input class="vh" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></form>
     </div>
   </div>
 </main>
 
+<main class="page split" id="p-music">
+  <div class="feat mfeat">
+    <h1 class="title">Music</h1>
+    <div class="pic"><img class="float" id="mImg" src="/images/art-madeyou.jpg" alt=""></div>
+    <div class="meta"><div><h2 id="mT">Made You</h2><span id="mM">Single · 2:45</span></div><div class="btns"><button class="pill k" id="mPlay">▶ Play</button><a class="pill" id="mOpen" href="/madeyou">Open</a></div></div>
+  </div>
+  <div class="col">
+    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Pick one, buy direct and keep the MP3.</p></div>
+    <div class="rows scroll" id="mRows"></div>
+  </div>
+</main>
 
+<main class="page split" id="p-song">
+  <div class="feat"><a class="back" href="/music">← Back to music</a><div class="pic"><img class="float" id="sImg" src="/images/art-madeyou.jpg" alt=""></div><span></span></div>
+  <div class="info">
+    <div><span class="out" id="sTag">Single</span><h1 id="sT">Made You</h1><p class="sub" id="sA" style="margin:6px 0 0"></p></div>
+    <div class="scroll" style="padding-right:8px">
+      <div class="mob-cover"><img id="sImgM" src="/images/art-madeyou.jpg" alt=""><a class="back" href="/music">← Back to music</a></div>
+      <div class="facts" id="sFacts"></div>
+      <div class="buy" id="sBuy"></div>
+      <div class="plat" id="plat"></div>
+      <div class="lyr" id="sLyr"></div>
+    </div>
+  </div>
+</main>
 
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">
-  <svg width="15" height="9" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 8.5 L8 2 L15 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
+<main class="page split" id="p-epk">
+  <div class="feat"><a class="back" href="/epk/">← All press kits</a><div class="pic"><img id="eImg" src="/images/art-madeyou.jpg" alt=""></div><div class="buy" style="margin:0"><a class="pill k" id="eArt" href="/images/art-madeyou.jpg" download>Download artwork</a><a class="pill" href="/press">Press photos</a></div></div>
+  <div class="info">
+    <div><span class="out" id="eTag">Electronic press kit</span><h1 id="eT">Made You</h1><p class="sub" id="eA" style="margin:6px 0 0"></p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <div class="facts" id="eFacts"></div>
+      <div class="h3">About the record</div>
+      <p id="eAbout" style="margin-top:8px"></p>
+      <div class="h3">Credits</div>
+      <div class="credits" id="eCred"></div>
+      <div class="h3">Codes</div>
+      <div class="credits" id="eCodes"></div>
+      <div class="h3">Listen</div>
+      <div class="plat" id="ePlat" style="margin:8px 0 28px"></div>
+      <div class="h3">Contact</div>
+      <p style="margin-top:8px">Press, bookings, sync: <a href="mailto:whosrila@gmail.com?subject=Press%20inquiry" style="text-decoration:underline">whosrila@gmail.com</a> · Instagram <a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener" style="text-decoration:underline">@whosrila</a></p>
+    </div>
+  </div>
+</main>
 
-<script>
-/* Listen & buy menus — one song at a time.
-   Opening a song hides the other single and gives the open one the page: the
-   grid drops to one centred column, the card, then its menu. Closing (the
-   toggle, or Back to both singles) brings both back side by side.
-   /music#energy (or any release's id, e.g. #madeyou, #forme) arrives with that song already open.
+<main class="page" id="p-kits">
+  <div><h1 class="title">Press kits</h1><p class="sub">Credits, codes, artwork and links for every release.</p></div>
+  <div class="kits scroll" id="kits"></div>
+</main>
 
-   Where view transitions are supported the layout change morphs; elsewhere
-   the menu height animates and the layout switches instantly. Closed menus
-   are inert and the hidden single is display:none, so neither can be tabbed
-   into. */
-(function(){
-  var grid = document.querySelector('.rels');
-  var rels = [].slice.call(document.querySelectorAll('.rel'));
-  if(!grid || !rels.length) return;
-  var reduce = false;
-  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-  var canMorph = !reduce && typeof document.startViewTransition === 'function';
+<main class="page split" id="p-watch">
+  <div class="feat">
+    <h1 class="title">Watch</h1>
+    <div class="player" id="wFeat"><img id="wImg" src="https://i.ytimg.com/vi/8wExZPatf78/maxresdefault.jpg" alt=""><span class="pill">▶ Play</span></div>
+    <div class="wcap"><b id="wT">Made You</b><span id="wC">Music video · 2:45</span></div>
+  </div>
+  <div class="col">
+    <div class="chips" id="chips"></div>
+    <div class="vgrid scroll" id="vgrid"></div>
+  </div>
+</main>
 
-  function parts(rel){
-    return { btn: rel.querySelector('.rel-toggle'), menu: rel.querySelector('.rel-menu'),
-             card: rel.querySelector('.rel-card'), text: rel.querySelector('.rel-toggle-text') };
-  }
-  function current(){
-    for(var i = 0; i < rels.length; i++) if(parts(rels[i]).menu.classList.contains('open')) return rels[i];
-    return null;
-  }
+<main class="page split" id="p-shop">
+  <div class="feat">
+    <div><h1 class="title">Shop</h1><p class="sub">Real MP3s with artwork, delivered the second you pay.</p></div>
+    <div class="bundle" data-song="The Complete Digital Collection"><div class="stack" id="stack"></div><div class="row"><div><b>The complete collection</b><p>Eight singles, one download</p></div><a class="pill k" id="bundleBuy" href="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" target="_blank" rel="noopener">$14.99</a></div></div>
+    <div class="tee"><img src="/images/merch-tee-black.jpg" alt="WHOSRILA tee"><div><b>WHOSRILA Tee, Black</b><p class="sub" style="margin:2px 0 10px">Heavyweight cotton</p><span class="pill sm">Coming soon</span></div></div>
+  </div>
+  <div class="col">
+    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each</p>
+    <div class="items scroll" id="items"></div>
+  </div>
+</main>
 
-  // Every song's state for "openRel is open" — or every release showing when null.
-  function apply(openRel){
-    rels.forEach(function(rel){
-      var p = parts(rel), isOpen = rel === openRel, hidden = !!openRel && !isOpen;
-      if(hidden){
-        var playing = rel.querySelector('.rel-play.playing');
-        if(playing) playing.click();          // never leave a hidden single playing
-      }
-      rel.classList.toggle('is-hidden', hidden);
-      p.menu.classList.toggle('open', isOpen);
-      if(isOpen) p.menu.removeAttribute('inert'); else p.menu.setAttribute('inert', '');
-      p.card.classList.toggle('is-open', isOpen);
-      p.btn.setAttribute('aria-expanded', String(isOpen));
-      if(p.text) p.text.textContent = isOpen ? 'Close' : 'Listen & buy';
-    });
-    grid.classList.toggle('has-open', !!openRel);
-  }
+<main class="page split" id="p-press">
+  <div class="pic"><img src="/images/portrait-1.jpg" alt="WHOSRILA portrait"></div>
+  <div class="col">
+    <div class="ptext"><h1>Press</h1><p class="lede">Reggae artist out of Kingston, Jamaica.</p></div>
+    <div class="scroll ptext" style="padding-right:8px">
+      <p>WHOSRILA is a Jamaican reggae crossover artist, songwriter, creative director and producer. His sound moves freely between reggae, hip-hop and R&amp;B, rooted in culture, driven by instinct. With a background in video directing, every release is a complete creative vision from concept to final cut.</p>
+      <div class="buy"><a class="pill k" href="/epk/madeyou/">Made You press kit</a><a class="pill" href="/epk/">All press kits</a><a class="pill" href="mailto:whosrila@gmail.com?subject=Press%20inquiry">whosrila@gmail.com</a></div>
+      <div class="h3">Made You</div><span class="sub" style="font-size:13px">Aug 13, 2026 · Single · WRL-001-07</span>
+      <div class="credits">
+        <div><span>Director</span><b>Jesse James</b></div><div><span>Photography</span><b>Lumi Pulkkinen</b></div>
+        <div><span>Production</span><b>M1 Productions / The Innr City</b></div><div><span>Styling</span><b>Rickolette Simmonds</b></div>
+        <div><span>Artwork</span><b>Nichalos Anglin</b></div><div><span>Grip</span><b>Ojay Major</b></div>
+      </div>
+      <div class="h3">Photos</div>
+      <p class="note" style="margin:4px 0 0">Tap to download. Credit: Photo: Lumi Pulkkinen / © WHOSRILA LLC</p>
+      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2"></a><a href="/images/press-color-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/press-color-2.jpg" alt="WHOSRILA press photo 3"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 4"></a></div>
+      <div class="h3">Press list</div>
+      <form class="mail press" novalidate><label class="vh" for="m2">Work email</label><input id="m2" type="email" name="email" placeholder="Work email" autocomplete="email" required><input class="vh" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join</button></form>
+    </div>
+  </div>
+</main>
 
-  function scrollAfter(openRel){
-    var target = openRel ? parts(openRel).card : grid;
-    // opening: bring the song to the top; closing: only if the singles are above the fold
-    if(openRel || target.getBoundingClientRect().top < 12){
-      target.scrollIntoView({ block:'start', behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }
+<main class="page" id="p-playlists">
+  <div><h1 class="title">Playlists</h1><p class="sub">Curated by WHOSRILA on Spotify.</p></div>
+  <div class="pls">
+    <div class="pl"><div class="sq" style="background:#000">WHOSRILA</div><div><b>WHOSRILA</b><span>Every release</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/29qMAb0mUXC61wnlcbrGrt" target="_blank" rel="noopener">Follow</a></div></div>
+    <div class="pl"><div class="sq" style="background:#D71920">SUN ON ICE</div><div><b>Sun on Ice</b><span>Hip-hop, R&amp;B, alt</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/5b7YFjau1djPTpmLhIQyVh" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Sun%20on%20Ice%20submission">Submit a track</a></div></div>
+    <div class="pl"><div class="sq" style="background:#1F4FE0">YAAD OF FIRE</div><div><b>Yaad of Fire</b><span>Reggae &amp; dancehall</span></div><div class="pb"><a class="pill k" href="https://open.spotify.com/playlist/3IRHT2ySloF7eRBP3y305n" target="_blank" rel="noopener">Follow</a><a class="pill" href="mailto:press@whosrila.com?subject=Yaad%20of%20Fire%20submission">Submit a track</a></div></div>
+  </div>
+</main>
 
-  function setOpen(rel, open, opts){
-    opts = opts || {};
-    var was = current(), next = open ? rel : null;
-    if(was === next) return;
-    var wasMenu = was && parts(was).menu, nextMenu = next && parts(next).menu;
-    var animate = !reduce && !opts.instant;
+</div>
 
-    if(canMorph && !opts.instant){
-      var vt = document.startViewTransition(function(){
-        if(wasMenu){ clearTimeout(wasMenu._release); wasMenu.style.maxHeight = '0px'; }
-        apply(next);
-        if(nextMenu) nextMenu.style.maxHeight = 'none';
-      });
-      if(opts.scroll !== false) vt.updateCallbackDone.then(function(){ scrollAfter(next); });
-      return;
-    }
-
-    if(wasMenu){
-      clearTimeout(wasMenu._release);
-      // from `none` back to a number first, or there is nothing to animate from
-      wasMenu.style.maxHeight = animate ? wasMenu.scrollHeight + 'px' : '0px';
-      if(animate) void wasMenu.offsetHeight;
-    }
-    apply(next);
-    if(wasMenu) wasMenu.style.maxHeight = '0px';
-    if(nextMenu){
-      if(!animate){ nextMenu.style.maxHeight = 'none'; }
-      else {
-        nextMenu.style.maxHeight = nextMenu.scrollHeight + 'px';
-        // transitionend never fires in a hidden or backgrounded tab, which would
-        // leave the menu pinned to a pixel height and clip it on rotation
-        clearTimeout(nextMenu._release);
-        nextMenu._release = setTimeout(function(){ if(nextMenu.classList.contains('open')) nextMenu.style.maxHeight = 'none'; }, 480);
-      }
-    }
-    if(opts.scroll !== false) scrollAfter(next);
-  }
-
-  rels.forEach(function(rel){
-    var p = parts(rel);
-    if(!p.btn || !p.menu) return;
-    p.card.style.viewTransitionName = 'card-' + rel.id;
-    p.menu.style.viewTransitionName = 'menu-' + rel.id;
-    p.menu.setAttribute('inert', '');
-    p.menu.addEventListener('transitionend', function(e){
-      if(e.target === p.menu && e.propertyName === 'max-height' && p.menu.classList.contains('open')) p.menu.style.maxHeight = 'none';
-    });
-    p.btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(rel, !p.menu.classList.contains('open')); });
-    p.card.addEventListener('click', function(e){ if(e.target.closest('button,a,audio')) return; setOpen(rel, !p.menu.classList.contains('open')); });
-    var back = rel.querySelector('.rel-back');
-    if(back) back.addEventListener('click', function(){
-      setOpen(rel, false);
-      try { p.btn.focus({ preventScroll:true }); } catch(e){}   // the back button itself just went inert
-    });
-  });
-
-  var id = String(location.hash || '').replace(/^#/, '');
-  var start = id && document.getElementById(id);
-  if(start && start.classList.contains('rel')) setOpen(start, true, { instant:true, scroll:false });
-})();
-</script>
-
-<script>
-/* Previews — one per release. Starting one stops the other, so the two
-   records never play over each other. The button carries .preview-btn so
-   track.js logs PreviewPlay, scoped to the section's data-song. */
-(function(){
-  var btns = [].slice.call(document.querySelectorAll('.rel-play'));
-  if(!btns.length) return;
-  var PLAY  = '<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13" fill="currentColor"/></svg>';
-  var PAUSE = '<svg width="13" height="15" viewBox="0 0 12 14" aria-hidden="true"><rect x="0" y="0" width="4" height="14" fill="currentColor"/><rect x="8" y="0" width="4" height="14" fill="currentColor"/></svg>';
-
-  function stop(b){
-    var a = b._audio; if(!a) return;
-    a.pause(); try { a.currentTime = 0; } catch(e){}
-    b.classList.remove('playing'); b.innerHTML = PLAY;
-    b.setAttribute('aria-label', b._label);
-    if(b._state) b._state.textContent = 'Tap play for a preview';
-  }
-
-  btns.forEach(function(b){
-    var rel = b.closest('.rel');
-    b._audio = rel && rel.querySelector('audio');
-    b._state = rel && rel.querySelector('.rel-state');
-    b._label = b.getAttribute('aria-label');
-    b.addEventListener('click', function(){
-      var a = b._audio; if(!a) return;
-      if(!a.paused){ stop(b); return; }
-      btns.forEach(function(o){ if(o !== b) stop(o); });
-      var p = a.play(); if(p && p.catch) p.catch(function(){ stop(b); });
-      b.classList.add('playing'); b.innerHTML = PAUSE;
-      b.setAttribute('aria-label', 'Stop preview');
-      if(b._state) b._state.textContent = 'Playing preview…';
-      a.onended = function(){ stop(b); };
-    });
-  });
-})();
-</script>
-
-<script>
-/* Video pop-out, lifted from /madeyou.
-   Captions: cc_load_policy=0 does NOT turn captions off, so the IFrame API
-   unloads the captions module on ready and again on first play.
-   Unlike /madeyou, the API script is only fetched on the first press, so
-   YouTube is not contacted at all for visitors who never watch. */
-(function(){
-  var boxes = [].slice.call(document.querySelectorAll('.lt-video'));
-  if(!boxes.length) return;
-
-  var apiReady = false, apiAsked = false, queue = [];
-  function loadApi(){
-    if(apiAsked) return; apiAsked = true;
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function(){
-      if(typeof prev === 'function'){ try { prev(); } catch(e){} }
-      apiReady = true; queue.splice(0).forEach(function(fn){ fn(); });
-    };
-    var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(t);
-  }
-  function killCaptions(p){ ['captions','cc'].forEach(function(m){ try { p.unloadModule(m); } catch(e){} }); }
-  function parseRatio(str){ var m = String(str||'').split(':'); return (m.length===2 && +m[0]>0 && +m[1]>0) ? +m[0]/+m[1] : 0; }
-
-  var lb, panel, player, opener;
-  function close(){
-    if(!lb) return;
-    lb.classList.remove('open');
-    try { if(player && player.stopVideo) player.stopVideo(); } catch(e){}
-    var gone = lb;
-    setTimeout(function(){ if(gone.parentNode) gone.parentNode.removeChild(gone); }, 300);
-    lb = panel = player = null;
-    document.documentElement.style.overflow = '';
-    if(opener){ try { opener.focus(); } catch(e){} }
-  }
-  function open(id, title, ratio){
-    lb = document.createElement('div'); lb.className = 'mv-lb';
-    lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label', title);
-    panel = document.createElement('div'); panel.className = 'mv-lb-panel';
-    if(ratio){
-      panel.style.aspectRatio = ratio.replace(':', ' / ');
-      if(parseRatio(ratio) < 1){ panel.style.width = 'auto'; panel.style.height = '88vh'; }
-    }
-    var x = document.createElement('button'); x.className = 'mv-lb-close'; x.type = 'button';
-    x.setAttribute('aria-label','Close video'); x.innerHTML = '&times;'; x.addEventListener('click', close);
-    var mount = document.createElement('div');
-    panel.appendChild(mount); lb.appendChild(panel); lb.appendChild(x); document.body.appendChild(lb);
-    document.documentElement.style.overflow = 'hidden';
-    void lb.offsetWidth; lb.classList.add('open');   // reflow, not rAF: rAF stalls in background tabs
-    x.focus();
-    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
-    function build(){
-      if(!panel) return;   // closed before the API arrived
-      player = new YT.Player(mount, {
-        videoId: id, host: 'https://www.youtube-nocookie.com',
-        playerVars: { autoplay:1, playsinline:1, rel:0, modestbranding:1, iv_load_policy:3 },
-        events: {
-          onReady: function(e){ killCaptions(e.target); e.target.playVideo(); },
-          onStateChange: function(e){ if(e.data === YT.PlayerState.PLAYING) killCaptions(e.target); }
-        }
-      });
-    }
-    apiReady ? build() : (queue.push(build), loadApi());
-  }
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-  boxes.forEach(function(box){
-    box.addEventListener('click', function(){
-      var id = box.getAttribute('data-yt'); if(!id || lb) return;
-      var title = box.getAttribute('data-title') || 'Video';
-      var scope = box.closest('[data-song]');
-      opener = box;
-      open(id, title, box.getAttribute('data-ratio'));
-      try { if(window.wrTrack) window.wrTrack('VideoPlay', { title:title, song: scope ? scope.getAttribute('data-song') : 'music' }); } catch(e){}
-    });
-  });
-})();
-</script>
-
-<script>
-/* Share — the phone's own share sheet where there is one, otherwise the link
-   goes on the clipboard. */
-(function(){
-  var b = document.getElementById('ltShare'), note = document.getElementById('ltShareNote');
-  if(!b) return;
-  var url = 'https://whosrila.com/music';
-  function say(msg){ if(!note) return; note.textContent = msg; setTimeout(function(){ note.textContent = ''; }, 2400); }
-  b.addEventListener('click', function(){
-    if(navigator.share){
-      navigator.share({ title:'WHOSRILA — Music', text:'Every WHOSRILA release in one place.', url:url }).catch(function(){});
-      return;
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){ say('Link copied'); }, function(){ say(url); });
-    } else { say(url); }
-  });
-})();
-</script>
-
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script><!-- End Cloudflare Web Analytics -->
+<div class="foot">
+  <div class="legal co"><span>© 2026 WHOSRILA LLC</span><span>WHO FA SOUND PUBLISHING</span></div>
+  <div class="mini" data-song="Made You">
+    <img id="miniImg" src="/images/art-madeyou.jpg" alt="">
+    <div><b id="miniT">Made You</b><span>Preview · WHOSRILA</span></div>
+    <button class="pp" id="pp" type="button" aria-label="Play">▶</button>
+    <a class="own" id="own" href="https://buy.stripe.com/cNi9AUfBYeWK7WA0mi6Zy08" target="_blank" rel="noopener">Own it</a>
+    <div class="line"><i id="prog"></i></div>
+  </div>
+  <div class="legal links"><nav aria-label="Social"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a></nav><nav class="small" aria-label="Legal"><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div>
+  <nav class="tabs" aria-label="App"><a href="/shop">Shop</a><a href="/watch">Watch</a><span class="slot" data-slot="m"></span><a href="/press">Press</a><a href="/whofasound">Playlists</a></nav>
+</div>
+<audio id="aud" preload="none"></audio>
+<script src="/js/w-data.js?v=500bd1a5"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/js/ytplay.js?v=fe36193f"></script>
+<script src="/js/w.js?v=8faed56f"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/w-logo.js?v=7a976c45"></script>
 <script defer src="/js/track.js?v=72ef4859"></script>
 <script defer src="/js/consent.js?v=0e636252"></script>
-
-<script>
-(function(){
-  var b = document.getElementById('toTop');
-  if(!b) return;
-  var reduce = false;
-  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-  function check(){
-    var worthIt = document.documentElement.scrollHeight > innerHeight * 1.35;
-    b.classList.toggle('show', worthIt && window.scrollY > innerHeight * 0.55);
-  }
-  check();
-  window.addEventListener('scroll', check, { passive:true });
-  b.addEventListener('click', function(){ window.scrollTo({ top:0, behavior: reduce ? 'auto' : 'smooth' }); });
-})();
-</script>
-
-
-
-<footer class="foot"><div class="wrap"><span>&copy; 2026 WHOSRILA LLC &middot; WHO FA SOUND PUBLISHING</span><nav aria-label="Social and legal"><a href="https://www.instagram.com/whosrila/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@whosrila" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@WHOSRILA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/67waF6OrNBSZ1dFnJDAxOm" target="_blank" rel="noopener">Spotify</a><a href="/epk/">Press kits</a><a href="/license">Licence</a><a href="/privacy">Privacy</a></nav></div></footer>
-<nav class="tabs" aria-label="App"><a href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a><a href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Watch</a><a class="tab-home" href="/" aria-label="Home"><img src="/images/logo.png" alt="" width="40" height="41"><span>Home</span></a><a href="/press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg>Press</a><a href="/whofasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 14v6M15 17h6"/></svg>Playlists</a></nav>
-<script defer src="/js/reveal.js?v=b87ccae2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fc16cf549f44cb4bbde3934b15904d3"}'></script>
 </body>
 </html>

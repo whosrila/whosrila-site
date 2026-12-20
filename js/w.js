@@ -1,0 +1,291 @@
+/* WHOSRILA site app.
+   Every page of the main site is the same shell (built by tools/build-site.py);
+   this file picks the page from the URL, fills it from js/w-data.js, and moves
+   between pages without a reload so the mini player and the 3D logo keep going.
+   Animation follows the web-animation-skills rules: GSAP timelines, transform and
+   opacity only, FLIP for the logo flight, exits faster than entrances, and
+   reduced motion keeps only short fades. */
+(function(){
+'use strict';
+const D=window.WR, songs=D.songs, vids=D.vids;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const mob=()=>matchMedia('(max-width:760px)').matches;
+const touch=matchMedia('(pointer:coarse)').matches;
+const track=(e,d)=>{try{window.wrTrack&&window.wrTrack(e,d||{})}catch(_){}};
+const S=k=>songs.find(s=>s.k===k);
+const ext='target="_blank" rel="noopener"';
+const year=s=>s.rel.slice(-4);
+const solo=s=>s.m==='Single'||s.m==='Acoustic';
+const who=s=>solo(s)?'WHOSRILA':s.m;
+const cell=([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+const buyOf=s=>s.buy||s.itunes;
+const priceOf=s=>s.buy?'$2.99':'iTunes';
+
+/* ---------- song + press kit pages ---------- */
+function fillSong(k){
+  const s=S(k);if(!s)return false;
+  $('#p-song').dataset.song=s.t;
+  $('#sImg').src=$('#sImgM').src=s.img;$('#sImg').alt=$('#sImgM').alt=s.t+' cover art';$('#sT').textContent=s.t;
+  $('#sTag').textContent=k==='madeyou'?'Single \u00b7 out now':(solo(s)?'Single':'Feature')+' \u00b7 '+year(s);
+  $('#sA').textContent=who(s);
+  const f=[['Released',s.rel],['Length',s.d]];
+  if(s.bpm)f.push(['Tempo',s.bpm],['Key',s.key]);
+  else f.push(['Producer',((s.cred.find(c=>/Produced/.test(c[0]))||['','Not listed'])[1]).split(',')[0]],['Label',s.label||'Self-released']);
+  $('#sFacts').innerHTML=f.map(cell).join('');
+  const v=vids.find(x=>x.id===s.yt);
+  $('#sBuy').innerHTML=`<button class="pill k" type="button" data-play="${k}">\u25b6 Play</button>`+
+    (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:''):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
+    (s.yt?(v?`<a class="pill" href="/watch?v=${s.yt}">Watch video</a>`:`<a class="pill" href="https://www.youtube.com/watch?v=${s.yt}" ${ext}>Watch video</a>`):'')+
+    `<a class="pill" href="/epk/${k}/">Press kit</a>`;
+  $('#plat').innerHTML=s.plats.map(([n,u])=>`<a href="${esc(u)}" ${ext}>${esc(n)}<span>Play \u2192</span></a>`).join('');
+  $('#sLyr').innerHTML=s.lyr.length?'<h3>Lyrics</h3>'+s.lyr.map(p=>`<p>${esc(p)}</p>`).join(''):'';
+  $('#p-song .scroll').scrollTop=0;
+  return true;
+}
+function fillEpk(k){
+  const s=S(k);if(!s)return false;
+  $('#p-epk').dataset.song=s.t;
+  $('#eImg').src=s.img;$('#eImg').alt=s.t+' cover art';$('#eT').textContent=s.t;$('#eA').textContent=who(s)+' \u00b7 '+year(s);
+  $('#eArt').href=s.img;$('#eArt').setAttribute('download','WHOSRILA-'+k+'-artwork.jpg');
+  $('#eFacts').innerHTML=[['Released',s.rel],['Length',s.d],['Label',s.label||'Self-released'],['Format',solo(s)?'Single':'Feature']].map(cell).join('');
+  $('#eAbout').textContent=s.about;
+  $('#eCred').innerHTML=s.cred.map(cell).join('');
+  const c=[['ISRC',s.isrc]];if(s.upc)c.push(['UPC',s.upc]);if(s.bpm)c.push(['Tempo',s.bpm],['Key',s.key]);c.push(['\u2117',year(s)+' '+(s.label||'WHOSRILA')]);
+  $('#eCodes').innerHTML=c.map(cell).join('');
+  $('#ePlat').innerHTML=[[`Song page`,`/${k}`]].concat(s.plats).map(([n,u])=>`<a href="${esc(u)}"${u[0]==='/'?'':' '+ext}>${esc(n)}<span>Open \u2192</span></a>`).join('');
+  $('#p-epk .scroll').scrollTop=0;
+  return true;
+}
+
+/* ---------- music list ---------- */
+let selK='madeyou';
+function drawRows(){
+  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button><a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
+}
+drawRows();
+$('#mRows').addEventListener('click',e=>{
+  const r=e.target.closest('.song');if(!r||e.target.closest('a,button'))return;
+  if(r.dataset.k===selK&&!mob()){nav('/'+selK);return}
+  selK=r.dataset.k;const s=S(selK);
+  $('#mImg').src=s.img;$('#mOpen').href='/'+selK;$('#mT').textContent=s.t;$('#mM').textContent=s.m+' \u00b7 '+s.d;
+  drawRows();
+  if(mob())nav('/'+selK);
+});
+$('#mPlay').addEventListener('click',()=>play(selK));
+
+/* ---------- shop ---------- */
+const forSale=songs.filter(s=>s.buy);
+$('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span><a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a></div></div>`).join('');
+
+/* ---------- press kits ---------- */
+$('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');
+
+/* ---------- watch ---------- */
+const cats=['All','Music videos','Visualisers','Stories','BTS'];
+let cat='All',selV=vids[0].id,frame=null,keep=null,keepId=null,live=false,autoT=0;
+const wf=$('#wFeat'),wi=$('#wImg');
+function drawV(){
+  $('#chips').innerHTML=cats.map(c=>`<button class="pill sm${c===cat?' on':''}" type="button" data-c="${c}">${c}</button>`).join('');
+  $('#vgrid').innerHTML=vids.filter(v=>cat==='All'||v.c===cat).map(v=>`<a data-v="${v.id}" class="${v.id===selV?'sel':''}" href="/watch?v=${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><b>${esc(v.t)}</b><span>${esc(v.c)}${v.d?' \u00b7 '+v.d:''}</span></a>`).join('');
+}
+function shape(r){
+  const m=String(r||'16:9').split(':'),q=(+m[0]/+m[1])||16/9;
+  wf.style.aspectRatio=m[0]+'/'+m[1];
+  wf.style.width=q<1.5?`min(100%, calc((100vh - var(--hb) - var(--fb) - 190px) * ${q.toFixed(4)}))`:'';
+}
+function stopVideo(){
+  clearTimeout(autoT);
+  if(frame){frame.destroy();frame=null}
+  if(keep){keep.destroy();keep=null;keepId=null}
+  live=false;wf.classList.remove('on');
+}
+function selectVideo(id){
+  const v=vids.find(x=>x.id===id)||vids[0];
+  stopVideo();selV=v.id;shape(v.r);
+  wi.onerror=()=>{wi.onerror=null;wi.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'};
+  wi.src='https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg';
+  $('#wT').textContent=v.t;$('#wC').textContent=v.s+(v.d?' \u00b7 '+v.d:'');
+  drawV();
+}
+function playVideo(muted){
+  if(!window.WRYT||live||frame)return;
+  aud.pause();
+  if(touch){
+    if(!keep){keep=WRYT.mount(wf,selV,{poster:wi.src,custom:true,defer:true,autoMuted:true});keepId=selV}
+    if(keepId===selV)keep.start();else{keep.load(selV,wi.src);keepId=selV}
+    live=true;
+  }else frame=WRYT.mount(wf,selV,{poster:wi.currentSrc||wi.src,custom:true,autoMuted:!!muted});
+  wf.classList.add('on');
+  track('VideoPlay',{title:$('#wT').textContent,id:selV});
+}
+drawV();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawV();$('#vgrid').scrollTop=0}});
+$('#vgrid').addEventListener('click',e=>{const a=e.target.closest('[data-v]');if(!a)return;e.preventDefault();e.stopPropagation();
+  selectVideo(a.dataset.v);try{history.replaceState(history.state,'','/watch?v='+selV)}catch(_){}
+  if(touch){keep=WRYT.mount(wf,selV,{poster:wi.src,custom:true,defer:true,autoMuted:true});keepId=selV}
+  playVideo(false)});
+wf.addEventListener('click',()=>{if(!live&&!frame)playVideo(false)});
+function enterWatch(){
+  const q=(location.search.match(/[?&]v=([\w-]{11})/)||[])[1];
+  selectVideo(q&&vids.some(v=>v.id===q)?q:selV);
+  if(touch&&window.WRYT){keep=WRYT.mount(wf,selV,{poster:wi.src,custom:true,defer:true,autoMuted:true});keepId=selV}
+  // opens playing the top video, muted (browsers only allow muted autoplay); "Tap for sound" turns it up
+  autoT=setTimeout(()=>{if(cur==='watch')playVideo(true)},900);
+}
+
+/* ---------- mini player: real previews ---------- */
+const aud=$('#aud');let nowK='madeyou';
+function setMini(s){$('#miniImg').src=s.img;$('#miniT').textContent=s.t;$('.mini').dataset.song=s.t;
+  const o=$('#own');o.href=buyOf(s);o.textContent=s.buy?'Own it':'iTunes'}
+function play(k){
+  const s=S(k);if(!s)return;
+  if(k===nowK&&aud.src&&!aud.paused){aud.pause();return}
+  if(k!==nowK||!aud.src){nowK=k;setMini(s);aud.src=s.audio;}
+  stopVideo();
+  aud.play().catch(()=>{});
+  track('PreviewPlay',{song:s.t});
+}
+const ppSync=()=>{const on=!aud.paused;$('#pp').textContent=on?'\u275a\u275a':'\u25b6';$('#pp').setAttribute('aria-label',on?'Pause':'Play');
+  $$('[data-play]').forEach(b=>{if(b.dataset.play===nowK&&b.textContent.includes('Play'))b.textContent=on?'\u275a\u275a Pause':'\u25b6 Play'})};
+aud.addEventListener('play',ppSync);aud.addEventListener('pause',ppSync);aud.addEventListener('ended',ppSync);
+aud.addEventListener('timeupdate',()=>{if(aud.duration)$('#prog').style.width=(aud.currentTime/aud.duration*100)+'%'});
+$('#pp').addEventListener('click',()=>{if(!aud.src)play(nowK);else if(aud.paused){stopVideo();aud.play().catch(()=>{})}else aud.pause()});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.preventDefault();play(p.dataset.play)}});
+
+/* ---------- sign-up forms ---------- */
+function wire(form,url,build,ok){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const trap=form.querySelector('[name="bot-field"],[name="botcheck"]');
+    const inp=form.querySelector('input[type=email]'),btn=form.querySelector('button');
+    if(trap&&trap.value)return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())){inp.focus();inp.setCustomValidity('Enter a valid email');inp.reportValidity();inp.setCustomValidity('');return}
+    btn.disabled=true;const was=btn.textContent;btn.textContent='\u2026';
+    fetch(url,{method:'POST',body:build(inp.value.trim()),headers:{Accept:'application/json'}})
+      .then(r=>r.json()).then(j=>{if(!ok(j))throw 0;
+        const d=document.createElement('p');d.className='done';d.textContent='You\u2019re in. Thank you.';form.replaceWith(d);
+        track(form.classList.contains('press')?'press_signup':'Signup',{})})
+      .catch(()=>{btn.disabled=false;btn.textContent=was;inp.setCustomValidity('That didn\u2019t go through. Try again in a moment.');inp.reportValidity();inp.setCustomValidity('')});
+  });
+}
+wire($('form.fan'),'https://app.kit.com/forms/9777004/subscriptions',em=>{const d=new FormData();d.append('email_address',em);return d},
+  j=>j&&(j.success===true||!!j.subscription||j.status==='success'));
+wire($('form.press'),'https://api.web3forms.com/submit',em=>{const d=new FormData();d.append('access_key','71705d41-553f-47fe-a068-61822ae89277');d.append('subject','Press list signup \u2014 WHOSRILA');d.append('email',em);return d},
+  j=>j&&j.success===true);
+
+/* ---------- router: real URLs, no reloads ---------- */
+const SITE='WHOSRILA';
+function route(path){
+  const p=path.replace(/\/index\.html$/,'').replace(/\/+$/,'').replace(/^\/+/,'').toLowerCase();
+  if(p==='')return['home'];
+  if(p==='music')return['music'];
+  if(p==='watch')return['watch'];
+  if(p==='shop')return['shop'];
+  if(p==='press')return['press'];
+  if(p==='whofasound'||p==='playlists')return['playlists'];
+  if(p==='epk')return['kits'];
+  let m=p.match(/^epk\/([a-z]+)$/);if(m&&S(m[1]))return['epk',m[1]];
+  if(S(p))return['song',p];
+  return null;
+}
+const TITLES={home:'WHOSRILA \u2014 Reggae artist from Kingston, Jamaica',music:'Music \u2014 '+SITE,watch:'Watch \u2014 '+SITE,shop:'Shop \u2014 '+SITE,press:'Press \u2014 '+SITE,playlists:'Playlists \u2014 '+SITE,kits:'Press kits \u2014 '+SITE};
+const logo=$('#logo');
+const pages=['home','music','song','epk','kits','watch','shop','press','playlists'];
+let cur=null,tl=null,curFull=null;
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const slot=()=>$(mob()?'[data-slot="m"]':'[data-slot="d"]');
+const G=window.gsap;
+function snap(el){
+  if(window.cursorMode)return;
+  const r=el.getBoundingClientRect();
+  Object.assign(logo.style,{width:r.width+'px',left:r.left+'px',top:r.top+'px'});
+  if(G)G.set(logo,{x:0,y:0,scale:1});
+}
+function flipTo(el,t,at){
+  if(window.cursorMode)return;
+  const f=logo.getBoundingClientRect();snap(el);const l=logo.getBoundingClientRect();
+  if(!G||RM.matches||!l.width)return;
+  t.fromTo(logo,{x:f.left-l.left,y:f.top-l.top,scale:f.width/l.width,transformOrigin:'0 0'},{x:0,y:0,scale:1,duration:.65,ease:'power3.inOut'},at);
+}
+const PARTS='.title,.sub,.out,.pic,.meta,.player,.wcap,.chips,.bundle,.tee,.facts,.buy,.lede,.hero .l,.hero .cover,.hero .r>*,.song,.vgrid a,.item,.pl,.ptext>p,.back';
+const parts=pg=>[...pg.querySelectorAll(PARTS)].filter(e=>e.offsetParent!==null).slice(0,16);
+function showPage(h){
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+  const key={song:'/music',epk:'/press',kits:'/press',playlists:'/whofasound'}[h]||'/'+h;
+  $$('.bar nav a,.tabs a').forEach(a=>{const on=a.getAttribute('href')===key;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+}
+function go(first){
+  const r=route(location.pathname)||['home'];let [h,arg]=r;
+  if(h==='song')fillSong(arg);
+  if(h==='epk')fillEpk(arg);
+  document.title=h==='song'?S(arg).t+' \u2014 '+SITE:h==='epk'?S(arg).t+' press kit \u2014 '+SITE:TITLES[h];
+  const key=h+(arg||'')+(h==='watch'?location.search:'');if(key===curFull)return;curFull=key;
+  if(cur==='watch'&&h!=='watch')stopVideo();
+  if(h==='watch')enterWatch();
+  if(h===cur){const pg=$('#p-'+h);if(G&&!first)G.fromTo(parts(pg),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.4,stagger:.03,ease:'power3.out',clearProps:'transform,opacity,visibility'});return}
+  const from=cur,old=from&&$('#p-'+from),pg=$('#p-'+h);
+  if(tl)tl.progress(1).kill();
+  if(!G||first){cur=h;showPage(h);pg.style.opacity=1;snap(h==='home'?$('#spot'):slot());return}
+  if(from==='home'||h==='home')window.logoSpin&&window.logoSpin(h==='home'?1:-1);
+  const rm=RM.matches;
+  tl=G.timeline();
+  tl.to(parts(old),{autoAlpha:0,y:rm?0:-10,duration:rm?.12:.2,ease:'power2.in',stagger:rm?0:.015});
+  if(from==='home')flipTo(slot(),tl,'<');
+  tl.add(()=>{cur=h;showPage(h);G.set(pg,{opacity:1});G.set(parts(pg),{autoAlpha:0,y:rm?0:18});G.set(parts(old),{clearProps:'all'})});
+  if(h==='home')tl.add(()=>{flipTo($('#spot'),G.timeline(),0)});
+  else tl.add(()=>snap(slot()));
+  tl.add(()=>G.to(parts(pg),{autoAlpha:1,y:0,duration:rm?.15:.55,ease:'power3.out',stagger:rm?0:.045,clearProps:'transform,opacity,visibility'}),h==='home'?'+=0.25':'>');
+}
+function nav(url){
+  const u=new URL(url,location.href);
+  if(u.origin!==location.origin||!route(u.pathname)){location.href=u.href;return}
+  if(u.pathname+u.search!==location.pathname+location.search)history.pushState(null,'',u.pathname+u.search);
+  go();
+}
+window.wrGo=nav;
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
+  const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||!route(u.pathname)||u.hash)return;
+  e.preventDefault();nav(u.href);
+});
+addEventListener('popstate',()=>go());
+logo.addEventListener('click',()=>{if(window.logoDragged)return;if(cur==='home')window.logoSpin&&window.logoSpin(1);else nav('/')});
+addEventListener('resize',()=>{if(cur)snap(cur==='home'&&!window.cursorMode?$('#spot'):slot())});
+
+/* ---------- 3D cursor: after the Home intro, the gold logo follows the mouse everywhere ---------- */
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const dot=document.createElement('i');dot.id='dot';document.body.appendChild(dot);
+const tStart=performance.now();let xTo,yTo,lx=0;const CS=40;
+function enterCursor(e){
+  if(window.cursorMode||!G||!fine.matches||RM.matches)return;
+  window.cursorMode=true;document.documentElement.classList.add('cur');
+  const r=logo.getBoundingClientRect();
+  G.killTweensOf(logo);
+  Object.assign(logo.style,{left:'0px',top:'0px'});
+  G.set(logo,{x:r.left,y:r.top,scale:1,transformOrigin:'50% 50%'});
+  G.to(logo,{width:CS,duration:.7,ease:'power3.inOut'});
+  xTo=G.quickTo(logo,'x',{duration:.45,ease:'power3'});yTo=G.quickTo(logo,'y',{duration:.45,ease:'power3'});
+  xTo(e.clientX-CS/2);yTo(e.clientY-CS/2);
+  window.logoSpin&&window.logoSpin(1);
+  const ds=$('[data-slot="d"]');if(ds){ds.classList.add('txt');ds.innerHTML='<a href="/">HOME</a>'}
+  G.to('#spot',{width:0,height:0,marginBottom:0,duration:.7,ease:'power3.inOut'});
+}
+addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  if(!window.cursorMode){if(performance.now()-tStart>(cur==='home'?1400:300))enterCursor(e);return}
+  xTo(e.clientX-CS/2);yTo(e.clientY-CS/2);
+  dot.style.transform=`translate(${e.clientX-3}px,${e.clientY-3}px)`;
+  window.curVel=(window.curVel||0)+(e.clientX-lx)*.6;lx=e.clientX;
+  const hot=e.target.closest&&e.target.closest('a,button,input,label,.song,[data-v],[data-c],.player');
+  G.to(logo,{scale:hot?1.35:1,duration:.25,ease:'power3.out',overwrite:'auto'});
+});
+document.addEventListener('pointerleave',()=>{if(window.cursorMode)G.to([logo,dot],{autoAlpha:0,duration:.2})});
+document.addEventListener('pointerenter',()=>{if(window.cursorMode)G.to([logo,dot],{autoAlpha:1,duration:.2})});
+addEventListener('pointerdown',()=>{if(window.cursorMode){window.logoSpin&&window.logoSpin(1);G.fromTo(logo,{scale:.85},{scale:1,duration:.4,ease:'back.out(3)'})}});
+setMini(S('madeyou'));
+go(true);
+})();
