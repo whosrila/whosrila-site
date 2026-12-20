@@ -15,14 +15,14 @@
   var WORKER='https://whosrila-downloads.whosrila.workers.dev', KEY='wr_cart';
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
-  function money(n){return '$'+n.toFixed(2)}
+  function money(n){return '$'+(n%1?n.toFixed(2):String(n))}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function track(e,d){try{window.wrTrack&&window.wrTrack(e,d||{})}catch(_){}}
   var items=load();
 
   var dim=document.createElement('div');dim.className='wc-dim';
   var pan=document.createElement('aside');pan.className='wc-pan';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Cart');pan.setAttribute('aria-hidden','true');
-  pan.innerHTML='<div class="wc-hd"><h2>Cart</h2><button class="wc-x" type="button" aria-label="Close cart">\u00d7</button></div>'+
+  pan.innerHTML='<div class="wc-hd"><h2>Cart<small class="wc-sub">Pay what you want on any song</small></h2><button class="wc-x" type="button" aria-label="Close cart">\u00d7</button></div>'+
     '<ul class="wc-ls scroll"></ul>'+
     '<div class="wc-ft"><div class="wc-tot"><span>Total</span><span class="wc-t">$0.00</span></div>'+
     '<button class="wc-go pill k" type="button">Checkout</button>'+
@@ -56,9 +56,14 @@
     T.textContent=money(items.reduce(function(s,i){return s+amt(i)},0));
     GO.disabled=!items.length;
     L.innerHTML=items.length?items.map(function(i){
-      return '<li><img src="'+esc(i.img)+'" alt=""><span class="wc-nm">'+esc(i.name)+'<small>Pay what you want \u00b7 min '+money(+i.price)+'</small></span>'+
-        '<label class="wc-amt"><span>$</span><input type="number" inputmode="decimal" min="'+i.price+'" max="500" step="0.01" value="'+amt(i).toFixed(2)+'" data-amt="'+esc(i.id)+'" aria-label="Amount for '+esc(i.name)+', minimum '+money(+i.price)+'"></label>'+
-        '<button class="wc-rm" type="button" data-rm="'+esc(i.id)+'" aria-label="Remove '+esc(i.name)+'">\u00d7</button></li>'}).join('')
+      var a=amt(i),id=esc(i.id),chips=[+i.price,5,10,20].filter(function(v,k){return k===0||v>i.price});
+      return '<li><img src="'+esc(i.img)+'" alt=""><span class="wc-nm">'+esc(i.name)+'</span>'+
+        '<button class="wc-rm" type="button" data-rm="'+id+'" aria-label="Remove '+esc(i.name)+'">\u00d7</button>'+
+        '<div class="wc-set"><span class="wc-lb">Set your price <small>min '+money(+i.price)+'</small></span>'+
+        '<span class="wc-ctl"><button type="button" class="wc-st" data-step="-1" data-for="'+id+'" aria-label="Lower price"'+(a<=i.price?' disabled':'')+'>\u2212</button>'+
+        '<label class="wc-amt"><span>$</span><input type="number" inputmode="decimal" min="'+i.price+'" max="500" step="0.01" value="'+a.toFixed(2)+'" data-amt="'+id+'" aria-label="Your price for '+esc(i.name)+', minimum '+money(+i.price)+'"></label>'+
+        '<button type="button" class="wc-st" data-step="1" data-for="'+id+'" aria-label="Raise price">+</button></span>'+
+        '<span class="wc-chips">'+chips.map(function(v){return '<button type="button" class="wc-chip'+(Math.abs(a-v)<.001?' on':'')+'" data-set="'+v+'" data-for="'+id+'">'+money(v)+'</button>'}).join('')+'</span></div></li>'}).join('')
       :'<li class="wc-em">Your cart is empty. Add songs from Music or Shop.</li>';
     document.querySelectorAll('[data-cart-add]').forEach(function(b){
       var inCart=has(b.getAttribute('data-id'));
@@ -83,6 +88,12 @@
       return;
     }
     if(e.target.closest('[data-cart-open]')){e.preventDefault();open();return}
+    var st=e.target.closest('[data-step],[data-set]');
+    if(st&&pan.contains(st)){var it=items.filter(function(i){return i.id===st.getAttribute('data-for')})[0];if(it){
+      var v=st.hasAttribute('data-set')?+st.getAttribute('data-set'):Math.floor(amt(it)+ +st.getAttribute('data-step')+1e-9);
+      if(st.hasAttribute('data-step')&&+st.getAttribute('data-step')<0&&amt(it)%1>0)v=Math.floor(amt(it));
+      if(v<it.price)v=it.price;if(v>500)v=500;it.amount=v;save();render();
+      var f=pan.querySelector('[data-amt="'+it.id.replace(/"/g,'\\"')+'"]');if(f){var l=f.closest('.wc-amt');l.classList.remove('pop');void l.offsetWidth;l.classList.add('pop')}}return}
     var rm=e.target.closest('[data-rm]');
     if(rm){var rid=rm.getAttribute('data-rm');items=items.filter(function(i){return i.id!==rid});save();render()}
   },true);
@@ -91,7 +102,7 @@
     var it=items.filter(function(i){return i.id===f.getAttribute('data-amt')})[0];if(!it)return;
     var v=Math.round(parseFloat(f.value)*100)/100;
     if(!(v>=it.price))v=it.price;if(v>500)v=500;
-    it.amount=v;f.value=v.toFixed(2);save();
+    it.amount=v;f.value=v.toFixed(2);save();render();
     T.textContent=money(items.reduce(function(s,i){return s+amt(i)},0));
   });
   pan.addEventListener('input',function(e){

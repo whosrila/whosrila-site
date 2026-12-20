@@ -367,3 +367,17 @@ html.has-cart .cartbtn b,html.has-cart .wc-fab b{background:var(--y);color:#000}
 .wc-fly{position:fixed;z-index:400;object-fit:cover;pointer-events:none;will-change:transform,opacity;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 html.cur #logo{z-index:500}
 .ripple{z-index:450}
+
+/* cart: set your price */
+.wc-ls li{grid-template-columns:52px minmax(0,1fr) auto!important;row-gap:10px}
+.wc-set{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--y);padding:10px 12px;border:1.5px solid #000}
+.wc-lb{font-weight:700;font-size:13px;margin-right:auto}.wc-lb small{font-weight:500;font-size:11px;margin-left:4px}
+.wc-ctl{display:inline-flex;align-items:center;gap:6px}
+.wc-st{width:32px;height:32px;border-radius:50%;border:1.5px solid #000;background:#fff;font:700 16px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .12s}
+.wc-st:hover{background:#000;color:#fff}.wc-st:active{transform:scale(.9)}.wc-st:disabled{opacity:.35;pointer-events:none}
+.wc-set .wc-amt{background:#fff}.wc-set .wc-amt:hover,.wc-set .wc-amt:focus-within{box-shadow:0 0 0 3px #000}
+.wc-amt.pop{animation:wcpop .25s cubic-bezier(.34,1.56,.64,1)}@keyframes wcpop{50%{transform:scale(1.12)}}
+.wc-chips{display:flex;gap:6px;width:100%}
+.wc-chip{flex:1;min-height:28px;border-radius:99px;border:1.5px solid #000;background:#fff;font:700 12px Inter,sans-serif;cursor:pointer}
+.wc-chip:hover{background:#000;color:#fff}.wc-chip.on{background:#000;color:var(--y)}
+.wc-sub{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:4px;color:var(--mute)}
