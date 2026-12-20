@@ -86,6 +86,7 @@ def page(route, facts, body):
 <script src="/js/w-cart.js?v={ver('js/w-cart.js')}"></script>
 <script src="/js/w.js?v={v['js/w.js']}"></script>
 <script src="/js/w-click.js?v={ver('js/w-click.js')}"></script>
+<script src="/js/w-sfx.js?v={ver('js/w-sfx.js')}"></script>
 <script src="/js/w-hover.js?v={ver('js/w-hover.js')}"></script>
 <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}}}</script>
 <script type="module" src="/js/w-logo.js?v={v['js/w-logo.js']}"></script>

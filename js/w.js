@@ -283,21 +283,23 @@ function enterCursor(e){
   G.killTweensOf(logo);
   if(!started){Object.assign(logo.style,{left:'0px',top:'0px'});G.set(logo,{x:r.left,y:r.top,scale:1,transformOrigin:'50% 50%'});started=true;
     G.to('#spot',{width:0,height:0,marginBottom:0,duration:.7,ease:'power3.inOut'})}
-  G.to(logo,{width:CS,duration:.5,ease:'power3.inOut'});
+  G.to(logo,{width:CS,duration:wasDocked?1:.5,ease:'power3.inOut'});
   xTo=G.quickTo(logo,'x',{duration:.45,ease:'power3'});yTo=G.quickTo(logo,'y',{duration:.45,ease:'power3'});
   xTo(e.clientX-CS/2);yTo(e.clientY-CS/2);
-  if(wasDocked)G.fromTo(logo,{scale:1.3},{scale:1,duration:.45,ease:'back.out(3)'});   // pops out of the slot
+  if(wasDocked){G.fromTo(logo,{scale:1.3},{scale:1,duration:.95,ease:'back.out(2.4)'});window.wrSfx&&wrSfx('out')}   // pops out of the slot
   window.logoSpin&&window.logoSpin(1);
 }
 function dock(){
   if(!started)return;
   const s=sock();if(!s||!s.offsetParent)return;
+  const already=window.logoDocked;
   window.cursorMode=false;window.logoDocked=true;dockedAt=performance.now();
   document.documentElement.classList.remove('cur');document.documentElement.classList.add('docked');
   const r=s.getBoundingClientRect();
   G.killTweensOf(logo);
   // pops into its logo-shaped slot: overshoots a touch, then sits flush
-  G.to(logo,{x:r.left,y:r.top,width:r.width,scale:1,duration:RM.matches?0:.55,ease:'back.out(1.6)'});
+  G.to(logo,{x:r.left,y:r.top,width:r.width,scale:1,duration:RM.matches?0:1.05,ease:'back.out(1.6)'});
+  if(!already&&window.wrSfx)wrSfx('in');
   window.glowBoost=1.8;
 }
 window.wrDock=dock;
@@ -307,7 +309,7 @@ addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse')return;
   if(!window.cursorMode){
     if(dockedAt){const r=sock().getBoundingClientRect();
-      if(performance.now()-dockedAt>700&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))>90)enterCursor(e);return}
+      if(performance.now()-dockedAt>1100&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))>90)enterCursor(e);return}
     if(performance.now()-tStart>(cur==='home'?1400:300))enterCursor(e);return}
   const field=e.target.closest&&e.target.closest('input,textarea');
   const off=field?24:0;
