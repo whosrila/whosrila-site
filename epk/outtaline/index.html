@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://whosrila.com/images/art-outtaline.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/w.css?v=8d6213e1">
+<link rel="stylesheet" href="/css/w.css?v=b992b9b2">
 
 </head>
 <body>
@@ -37,6 +37,7 @@
   <button class="cartbtn" type="button" data-cart-open aria-label="Open cart">CART <b class="wc-n">0</b></button>
 </header>
 
+<div class="mbar"><button class="cartbtn" type="button" data-cart-open>CART <b class="wc-n">0</b></button></div>
 <div id="logo" class="still" role="link" tabindex="0" aria-label="Home" title="Home"><img class="fb" src="/images/logo-3d.svg" alt=""></div>
 
 <div class="stage">
@@ -44,7 +45,7 @@
 <main class="page" id="p-home" data-song="Made You">
   <div id="spot"></div>
   <div class="hero">
-    <a href="/madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
+    <a href="/madeyou" class="cv" data-prev="madeyou"><img class="cover float" src="/images/art-madeyou.jpg" alt="Made You cover art"></a>
     <div class="l"><span class="out">Out now</span><h1>Made You</h1><span>New single · 2:45</span></div>
     <div class="r">
       <div class="row"><button class="pill k" data-play="madeyou">▶ Play</button>
@@ -63,7 +64,7 @@
     <div class="meta"><div><h2 id="mT">Made You</h2><span id="mM">Single · 2:45</span></div><div class="btns"><button class="pill k" id="mPlay">▶ Play</button><a class="pill" id="mOpen" href="/madeyou">Open</a></div></div>
   </div>
   <div class="col">
-    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Pick one, buy direct and keep the MP3.</p></div>
+    <div><h1 class="title mob">Music</h1><p class="sub" style="margin:0">12 songs. Tap any artwork to hear a preview.</p></div>
     <div class="rows scroll" id="mRows"></div>
   </div>
 </main>
@@ -120,13 +121,14 @@
 </main>
 
 <main class="page split" id="p-shop">
+  <button class="totop" type="button" aria-label="Back to top">↑</button>
   <div class="feat">
     <div><h1 class="title">Shop</h1><p class="sub">Real MP3s with artwork, delivered the second you pay.</p></div>
     <div class="bundle" data-song="The Complete Digital Collection"><div class="stack" id="stack"></div><div class="row"><div><b>The complete collection</b><p>Eight singles, one download</p></div><button class="pill k" type="button" data-cart-add data-id="WHOSRILA - Complete Digital Collection" data-name="The complete collection" data-price="14.99" data-img="/images/artist-landscape-1.jpg" data-link="https://buy.stripe.com/3cIaEY2Pc7uigt6b0W6Zy00" data-label="Add · $14.99">Add · $14.99</button></div></div>
     <div class="tee"><img src="/images/merch-tee-black.jpg" alt="WHOSRILA tee"><div><b>WHOSRILA Tee, Black</b><p class="sub" style="margin:2px 0 10px">Heavyweight cotton</p><span class="pill sm">Coming soon</span></div></div>
   </div>
   <div class="col">
-    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each</p>
+    <p class="sub" style="margin:0;font-weight:600;color:#000">Songs · $2.99 each <span class="hint">· Tap artwork to preview</span></p>
     <div class="items scroll" id="items"></div>
   </div>
 </main>
@@ -146,7 +148,7 @@
       </div>
       <div class="h3">Photos</div>
       <p class="note" style="margin:4px 0 0">Tap to download. Credit: Photo: Lumi Pulkkinen / © WHOSRILA LLC</p>
-      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2"></a><a href="/images/press-color-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/press-color-2.jpg" alt="WHOSRILA press photo 3"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 4"></a></div>
+      <div class="photos"><a href="/images/portrait-1.jpg" download="WHOSRILA-press-1.jpg"><img src="/images/portrait-1.jpg" alt="WHOSRILA press photo 1" loading="lazy"></a><a href="/images/portrait-3.jpg" download="WHOSRILA-press-2.jpg"><img src="/images/portrait-3.jpg" alt="WHOSRILA press photo 2" loading="lazy"></a><a href="/images/portrait-2.jpg" download="WHOSRILA-press-3.jpg"><img src="/images/portrait-2.jpg" alt="WHOSRILA press photo 3" loading="lazy"></a><a href="/images/press-color-1.jpg" download="WHOSRILA-press-4.jpg"><img src="/images/press-color-1.jpg" alt="WHOSRILA press photo 4" loading="lazy"></a></div>
       <div class="h3">Press list</div>
       <form class="mail press" novalidate><label class="vh" for="m2">Work email</label><input id="m2" type="email" name="email" placeholder="Work email" autocomplete="email" required><input class="vh" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join</button></form>
     </div>
@@ -181,7 +183,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/js/ytplay.js?v=fe36193f"></script>
 <script src="/js/w-cart.js?v=a5ee8386"></script>
-<script src="/js/w.js?v=b443c4e5"></script>
+<script src="/js/w.js?v=99a1683d"></script>
 <script src="/js/w-click.js?v=622a5ca0"></script>
 <script src="/js/w-sfx.js?v=7c91c584"></script>
 <script src="/js/w-hover.js?v=482e6031"></script>

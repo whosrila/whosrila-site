@@ -66,11 +66,12 @@ function fillEpk(k){
 /* ---------- music list ---------- */
 let selK='madeyou';
 function drawRows(){
-  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?buySet(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
+  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><span class="cv" data-prev="${s.k}"><img src="${s.img}" alt="" loading="lazy"></span><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?buySet(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
 }
 drawRows();cartSync();
 $('#mRows').addEventListener('click',e=>{
   const r=e.target.closest('.song');if(!r||e.target.closest('a,button'))return;
+  if(e.target.closest('[data-prev]')){nav('/'+r.dataset.k);return}
   if(r.dataset.k===selK&&!mob()){nav('/'+selK);return}
   selK=r.dataset.k;const s=S(selK);
   $('#mImg').src=s.img;$('#mOpen').href='/'+selK;$('#mT').textContent=s.t;$('#mM').textContent=s.m+' \u00b7 '+s.d;
@@ -82,7 +83,7 @@ $('#mPlay').addEventListener('click',()=>play(selK));
 /* ---------- shop ---------- */
 const forSale=songs.filter(s=>s.buy);
 $('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
-$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}" class="cv" data-prev="${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
 
 /* ---------- press kits ---------- */
 $('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');
@@ -99,7 +100,7 @@ function shape(r){
   const m=String(r||'16:9').split(':'),q=(+m[0]/+m[1])||16/9;
   wf.style.aspectRatio=m[0]+'/'+m[1];
   // as big as fits: full column width, unless the height would push the caption off screen
-  wf.style.width=`min(100%, calc((100vh - var(--hb) - var(--fb) - ${mob()?'400px':'240px'}) * ${q.toFixed(4)}))`;
+  wf.style.width=mob()?`min(100%, calc(58vh * ${q.toFixed(4)}))`:`min(100%, calc((100vh - var(--hb) - var(--fb) - 240px) * ${q.toFixed(4)}))`;
 }
 function stopVideo(){
   clearTimeout(autoT);
@@ -163,7 +164,16 @@ const ppSync=()=>{const on=!aud.paused;$('#pp').textContent=on?'\u275a\u275a':'\
 aud.addEventListener('play',ppSync);aud.addEventListener('pause',ppSync);aud.addEventListener('ended',ppSync);
 aud.addEventListener('timeupdate',()=>{if(aud.duration)$('#prog').style.width=(aud.currentTime/aud.duration*100)+'%'});
 $('#pp').addEventListener('click',()=>{if(!aud.src)play(nowK);else if(aud.paused){stopVideo();aud.play().catch(()=>{})}else aud.pause()});
-document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.preventDefault();play(p.dataset.play)}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){e.preventDefault();play(p.dataset.play);return}
+  const v=e.target.closest('[data-prev]');if(v){const k=v.dataset.prev;if(!(k===nowK&&aud.src&&!aud.paused))play(k)}});
+// player only shows while a song is playing
+let hideT;const playing=on=>{clearTimeout(hideT);if(on)document.documentElement.classList.add('playing');else hideT=setTimeout(()=>document.documentElement.classList.remove('playing'),1200)};
+aud.addEventListener('play',()=>playing(true));aud.addEventListener('pause',()=>playing(false));aud.addEventListener('ended',()=>playing(false));
+// back to top (shop)
+(()=>{const b=$('.totop');if(!b)return;const pg=$('#p-shop');
+  const sc=()=>{const els=[pg,...pg.querySelectorAll('.scroll,#items')];return els.find(x=>x.scrollTop>0)||els.find(x=>x.scrollHeight>x.clientHeight+4)||pg};
+  pg.addEventListener('scroll',()=>{const x=sc();b.classList.toggle('on',x.scrollTop>240)},true);
+  b.addEventListener('click',()=>{pg.querySelectorAll('*').forEach(x=>{if(x.scrollTop>0)x.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})});pg.scrollTo({top:0,behavior:'smooth'})});})();
 
 /* ---------- sign-up forms ---------- */
 function wire(form,url,build,ok){
