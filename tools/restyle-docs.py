@@ -8,6 +8,8 @@ shared bar/footer, and add the 3D logo cursor. Page content and scripts stay.
 import hashlib, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['privacy', 'license', 'download']
+# own layouts kept: only the theme, header, footer and cursor change
+LEGACY = ['404.html', 'listen', 'bombsaway', 'manifesting', 'TheeFarmersDailyEPK']
 
 def ver(p):
     return hashlib.sha1(open(os.path.join(ROOT, p), 'rb').read()).hexdigest()[:8]
@@ -30,15 +32,21 @@ def chrome(cur):
             '<a href="/press">Press</a><a href="/whofasound">Playlists</a></nav></div>\n')
     return head, foot
 
-for name in PAGES:
-    p = os.path.join(ROOT, name, 'index.html')
+for name in PAGES + LEGACY:
+    legacy = name in LEGACY
+    p = os.path.join(ROOT, name if name.endswith('.html') else os.path.join(name, 'index.html'))
     t = open(p, encoding='utf-8').read()
-    t = re.sub(r'<style>.*?</style>\s*', '', t, flags=re.S)
-    t = re.sub(r'<link rel="stylesheet" href="/css/(skin|w-doc)\.css[^"]*">\s*', '', t)
+    if not legacy:
+        t = re.sub(r'<style>.*?</style>\s*', '', t, flags=re.S)
+        t = re.sub(r'<link rel="stylesheet" href="/css/skin\.css[^"]*">\s*', '', t)
+    t = re.sub(r'<link rel="stylesheet" href="/css/(w-doc|w-legacy)\.css[^"]*">\s*', '', t)
     t = re.sub(r'<script defer src="/js/reveal\.js[^"]*"></script>\s*', '', t)
     t = re.sub(r'<!-- w-cursor -->.*?<!-- /w-cursor -->\s*', '', t, flags=re.S)
-    t = t.replace('</head>', '<link rel="stylesheet" href="/css/w-doc.css?v=%s">\n</head>' % ver('css/w-doc.css'), 1)
-    head, foot = chrome(name)
+    links = '<link rel="stylesheet" href="/css/w-doc.css?v=%s">\n' % ver('css/w-doc.css')
+    if legacy:
+        links += '<link rel="stylesheet" href="/css/w-legacy.css?v=%s">\n' % ver('css/w-legacy.css')
+    t = t.replace('</head>', links + '</head>', 1)
+    head, foot = chrome(name.replace('.html', ''))
     # old or new header
     t = re.sub(r'<header class="(top|bar)">.*?</header>\s*(<div id="logo".*?</div>\s*)?', head, t, count=1, flags=re.S)
     t, n = re.subn(r'<footer class="foot">.*?</footer>\s*<nav class="tabs".*?</nav>\s*', foot, t, count=1, flags=re.S)

@@ -1,0 +1,24 @@
+/* Pages with their own layouts (listen, upcoming singles, the Farmers Daily EPK, 404):
+   their own styles stay, this turns the old dark theme into the white flat one.
+   Loaded after css/skin.css and css/w-doc.css. */
+html:root:root{
+  --ink:#fff;--ink-2:#F4F4F4;--paper:#000;--paper-2:#333;--paper-dim:#767676;--line:#000;
+  --red:#000;--cyan:#000;--gold:#FFD60A;--buy:#000;--on-gold:#fff;
+  --v2-bg:#fff;--v2-card:#fff;--v2-line:#000;--v2-line2:#000;--v2-ink:#000;--v2-ink2:#333;--v2-muted:#767676;
+  --v2-gold:#000;--v2-gold-hi:#000;--v2-grad:#000;--ink-soft:#767676;color-scheme:light
+}
+html body:not(#x){background:#fff!important;color:#000!important;overflow:auto}
+html body:not(#x){padding:calc(var(--hb) + 32px) 0 calc(var(--fb) + 40px)!important}
+body main:not(#x){position:static;padding:8px max(24px,3vw) 0;overflow:visible}
+body ::selection{background:#FFD60A;color:#000}
+body .stamp{color:#000}
+body .hero{background:none}
+body img{max-width:100%}
+/* old dark cards, buttons and players become flat white with a black line */
+html body .lrow:not(#x),html body .lrow-primary:not(#x),html body .platform-link:not(#x),html body .lead:not(#x),html body .copybox:not(#x),html body .embed-wrap:not(#x),html body .cc:not(#x),html body [class*="preview-player"]:not(#x),html body .song-media:not(#x){background:#fff!important;border:1.5px solid #000!important;color:#000!important;box-shadow:none!important}
+html body .lrow-primary:not(#x){background:#FFD60A!important}
+html body .pill:not(.pill--primary):not(#x),html body .sp-back:not(#x){background:#fff!important;border:1.5px solid #000!important;color:#000!important;box-shadow:none!important}
+html body .lrow:not(#x) *,html body .platform-link:not(#x) *{color:#000!important}
+html body .preview-btn:not(#x),html body .cc-yes:not(#x){background:#000!important;color:#fff!important;border-color:#000!important}
+html body .foot:not(#x),html body .foot .tabs:not(#x){background:#fff!important;color:#000!important;box-shadow:none!important;backdrop-filter:none!important}
+html body .tabs a:not(#x){color:#000!important}

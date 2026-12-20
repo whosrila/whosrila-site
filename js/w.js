@@ -22,6 +22,9 @@ const cell=([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
 const buyOf=s=>s.buy||s.itunes;
 const priceOf=s=>s.buy?'$2.99':'iTunes';
 const addBtn=(s,label,cls)=>`<button class="${cls}" type="button" data-cart-add data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}" data-label="${esc(label)}">${esc(label)}</button>`;
+const pwBtn=(s,cls)=>`<button class="${cls} pw" type="button" data-cart-add data-pwyw="1" data-id="${esc(s.pid)}" data-name="${esc(s.t)}" data-price="2.99" data-img="${s.img}" data-link="${esc(s.buy)}">Pay what you want<i class="pwm"> \u00b7 min $2.99</i></button>`;
+// the price button; hovering it shows a second one to pay what you want
+const buySet=(s,label,cls)=>`<span class="buyset">${addBtn(s,label,cls)}${pwBtn(s,'pill sm')}</span>`;
 const cartSync=()=>{window.WRCart&&window.WRCart.render()};
 
 /* ---------- song + press kit pages ---------- */
@@ -37,7 +40,7 @@ function fillSong(k){
   $('#sFacts').innerHTML=f.map(cell).join('');
   const v=vids.find(x=>x.id===s.yt);
   $('#sBuy').innerHTML=`<button class="pill k" type="button" data-play="${k}">\u25b6 Play</button>`+
-    (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pid?addBtn(s,'Add to cart','pill'):'')+(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:''):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
+    (s.buy?`<a class="pill k" href="${esc(s.buy)}" ${ext}>Buy direct \u00b7 $2.99</a>`+(s.pid?addBtn(s,'Add to cart','pill')+pwBtn(s,'pill'):(s.pwyw?`<a class="pill" href="${esc(s.pwyw)}" ${ext}>Pay what you want</a>`:'')):`<a class="pill k" href="${esc(s.itunes)}" ${ext}>Buy on iTunes</a>`)+
     (s.yt?(v?`<a class="pill" href="/watch?v=${s.yt}">Watch video</a>`:`<a class="pill" href="https://www.youtube.com/watch?v=${s.yt}" ${ext}>Watch video</a>`):'')+
     `<a class="pill" href="/epk/${k}/">Press kit</a>`;
   $('#plat').innerHTML=s.plats.map(([n,u])=>`<a href="${esc(u)}" ${ext}>${esc(n)}<span>Play \u2192</span></a>`).join('');
@@ -63,7 +66,7 @@ function fillEpk(k){
 /* ---------- music list ---------- */
 let selK='madeyou';
 function drawRows(){
-  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?addBtn(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
+  $('#mRows').innerHTML=songs.map(s=>`<div class="song${s.k===selK?' sel':''}" data-k="${s.k}" data-song="${esc(s.t)}"><img src="${s.img}" alt="" loading="lazy"><span><span class="n">${esc(s.t)}</span><span class="m">${esc(s.m)}</span></span><span class="t">${s.d}</span><span class="acts"><button class="pill sm play" type="button" data-play="${s.k}" aria-label="Play ${esc(s.t)}">\u25b6</button>${s.pid?buySet(s,'+ Cart','pill sm'):''}<a class="pill sm k" href="${esc(buyOf(s))}" ${ext}>${priceOf(s)}</a></span></div>`).join('');
 }
 drawRows();cartSync();
 $('#mRows').addEventListener('click',e=>{
@@ -79,7 +82,7 @@ $('#mPlay').addEventListener('click',()=>play(selK));
 /* ---------- shop ---------- */
 const forSale=songs.filter(s=>s.buy);
 $('#stack').innerHTML=forSale.slice(0,7).map(s=>`<img src="${s.img}" alt="" loading="lazy">`).join('');
-$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?addBtn(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
+$('#items').innerHTML=forSale.map(s=>`<div class="item" data-song="${esc(s.t)}"><a href="/${s.k}"><img src="${s.img}" alt="${esc(s.t)} cover art" loading="lazy"></a><b>${esc(s.t)}</b><div class="row"><span>MP3 \u00b7 ${s.d}</span>${s.pid?buySet(s,'Add \u00b7 $2.99','pill sm k'):`<a class="pill sm k" href="${esc(s.buy)}" ${ext}>$2.99</a>`}</div></div>`).join('');
 
 /* ---------- press kits ---------- */
 $('#kits').innerHTML=songs.map(s=>`<a href="/epk/${s.k}/"><img src="${s.img}" alt="" loading="lazy"><b>${esc(s.t)}</b><span>${esc(who(s))} \u00b7 ${year(s)}</span></a>`).join('');
