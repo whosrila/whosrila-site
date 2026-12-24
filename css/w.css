@@ -63,7 +63,8 @@ html.cur #logo{pointer-events:none;z-index:100}
 #logo.gl .fb{visibility:hidden}
 
 /* stage */
-.stage{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb)}
+.stage{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb);overflow:hidden;touch-action:pan-y}
+.page.peek{pointer-events:none}
 .page{position:absolute;inset:0;display:none;padding:28px max(24px,3vw)}
 .page.on{display:grid}
 .title{font-size:clamp(40px,5.5vw,76px);font-weight:900}
@@ -95,7 +96,8 @@ html.cur #logo{pointer-events:none;z-index:100}
  .mini{width:100%}
  .tabs{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:64px;border-top:1px solid #000;width:calc(100% + 20px);margin:0 -10px;font-size:12px;font-weight:600;text-align:center}
  .tabs a.on{text-decoration:underline;text-underline-offset:4px}
- .tabs .slot{width:34px;height:34px}
+ .tabs .slot{width:30px;height:auto;aspect-ratio:786/800;display:block;margin:auto;background:#E4E4E4;-webkit-mask:url(/images/logo-3d.svg) center/contain no-repeat;mask:url(/images/logo-3d.svg) center/contain no-repeat}
+ html.float #logo{pointer-events:none}
 }
 
 /* ---------- HOME ---------- */

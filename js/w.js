@@ -224,14 +224,14 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)');
 const slot=()=>$(mob()?'[data-slot="m"]':'[data-slot="d"]');
 const G=window.gsap;
 function snap(el){
-  if(window.cursorMode)return;
+  if(window.cursorMode||window.floatMode)return;
   if(typeof started!=='undefined'&&started){if(el===slot())dock();return}
   const r=el.getBoundingClientRect();
   Object.assign(logo.style,{width:r.width+'px',left:r.left+'px',top:r.top+'px'});
   if(G)G.set(logo,{x:0,y:0,scale:1});
 }
 function flipTo(el,t,at){
-  if(window.cursorMode)return;
+  if(window.cursorMode||window.floatMode)return;
   if(typeof started!=='undefined'&&started)return;
   const f=logo.getBoundingClientRect();snap(el);const l=logo.getBoundingClientRect();
   if(!G||RM.matches||!l.width)return;
@@ -264,6 +264,17 @@ function go(first){
   if(!G||first){cur=h;showPage(h);pg.style.opacity=1;snap(slot());return}
   if(from==='home'||h==='home')window.logoSpin&&window.logoSpin(h==='home'?1:-1);
   const rm=RM.matches;
+  // side scroll: the old page slides out one way while the next tab slides in from the other side
+  const d=slide.d,dx=slide.dx;slide.d=0;slide.dx=0;
+  if(d&&old&&old!==pg&&!rm){
+    const W=$('.stage').clientWidth;
+    cur=h;showPage(h);old.classList.add('on');$$('.page.peek').forEach(p=>{if(p!==pg)p.classList.remove('peek','on')});pg.classList.remove('peek');
+    G.set(pg,{opacity:1,x:dx+d*W});
+    tl=G.timeline({onComplete:()=>{old.classList.remove('on');G.set([old,pg],{clearProps:'transform,opacity'});if(!window.floatMode)snap(slot())}});
+    tl.to(old,{x:-d*W,duration:.5,ease:'power3.inOut'},0).to(pg,{x:0,duration:.5,ease:'power3.inOut'},0);
+    window.logoSpin&&window.logoSpin(d);
+    return;
+  }
   tl=G.timeline();
   tl.to(parts(old),{autoAlpha:0,y:rm?0:-10,duration:rm?.12:.2,ease:'power2.in',stagger:rm?0:.015});
   tl.add(()=>{cur=h;showPage(h);G.set(pg,{opacity:1});G.set(parts(pg),{autoAlpha:0,y:rm?0:18});G.set(parts(old),{clearProps:'all'})});
@@ -277,6 +288,61 @@ function nav(url){
   go();
 }
 window.wrGo=nav;
+
+/* ---------- side scroll between tabs ----------
+   The tabs sit in a row in menu order. Swipe left/right on a phone (the page follows
+   your finger and the next tab peeks in), two-finger swipe on a trackpad, or the
+   arrow keys on desktop. Inner pages (music, songs, press kits) count as their tab. */
+const TABS=['shop','watch','home','press','playlists'];
+const TURL={shop:'/shop',watch:'/watch',home:'/',press:'/press',playlists:'/whofasound'};
+const tabOf=h=>({music:'home',song:'home',epk:'press',kits:'press'})[h]||h;
+const slide={d:0,dx:0};
+const nextTab=d=>{const i=TABS.indexOf(tabOf(cur));return i<0?null:TABS[i+d]||null};
+function step(d,dx){const n=nextTab(d);if(!n)return false;slide.d=d;slide.dx=dx||0;nav(TURL[n]);return true}
+window.wrStep=step;
+// leave sideways scrollers, fields and players alone
+const NOSWIPE='input,textarea,select,iframe,.chips,.vbox,.mini,.player,[data-noswipe]';
+const sideScroller=t=>{for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}return false};
+const stage=$('.stage');
+let sw=null;
+stage.addEventListener('touchstart',e=>{
+  sw=null;if(e.touches.length!==1||!G||(tl&&tl.isActive()))return;
+  const t=e.target;if(t.closest(NOSWIPE)||sideScroller(t))return;
+  const p=e.touches[0];sw={x:p.clientX,y:p.clientY,t:performance.now(),dx:0,lock:null,peek:null};
+},{passive:true});
+stage.addEventListener('touchmove',e=>{
+  if(!sw)return;const p=e.touches[0],dx=p.clientX-sw.x,dy=p.clientY-sw.y;
+  if(sw.lock===null){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sw.lock=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
+  if(sw.lock!=='x'){sw=null;return}
+  e.preventDefault();
+  const d=dx<0?1:-1,n=nextTab(d),W=stage.clientWidth,pg=$('#p-'+cur);
+  if(sw.peek&&sw.peek.d!==d){G.set(sw.peek.el,{clearProps:'transform'});sw.peek.el.classList.remove('on','peek');sw.peek=null}
+  if(n&&!sw.peek){const el=$('#p-'+n);el.classList.add('on','peek');G.set(el,{opacity:1});sw.peek={d,el}}
+  sw.dx=n?dx:dx*.25;   // rubber band at the first and last tab
+  G.set(pg,{x:sw.dx});if(sw.peek)G.set(sw.peek.el,{x:sw.dx+d*W});
+},{passive:false});
+function swEnd(){
+  if(!sw||sw.lock!=='x'){sw=null;return}
+  const s=sw;sw=null;const W=stage.clientWidth,v=s.dx/Math.max(1,performance.now()-s.t),d=s.dx<0?1:-1;
+  if(s.peek&&(Math.abs(s.dx)>W*.22||Math.abs(v)>.45)){step(d,s.dx);return}
+  const pg=$('#p-'+cur);
+  G.to(pg,{x:0,duration:.35,ease:'power3.out',clearProps:'transform'});
+  if(s.peek){const el=s.peek.el;G.to(el,{x:d*W,duration:.35,ease:'power3.out',onComplete:()=>{if(el.id!=='p-'+cur){el.classList.remove('on','peek');G.set(el,{clearProps:'transform'})}}})}
+}
+stage.addEventListener('touchend',swEnd);stage.addEventListener('touchcancel',swEnd);
+// trackpad: one sideways swipe moves one tab (the momentum after it is ignored)
+let wx=0,wLock=0,wQuiet;
+addEventListener('wheel',e=>{
+  clearTimeout(wQuiet);wQuiet=setTimeout(()=>{wx=0;wLock=0},300);
+  if(wLock||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.2)return;
+  if(e.target.closest&&(e.target.closest(NOSWIPE)||sideScroller(e.target)))return;
+  wx+=e.deltaX;if(Math.abs(wx)>60){wLock=1;wx=0;step(e.deltaX>0?1:-1)}
+},{passive:true});
+addEventListener('keydown',e=>{
+  if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+  if(step(e.key==='ArrowRight'?1:-1))e.preventDefault();
+});
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
@@ -344,8 +410,40 @@ document.addEventListener('pointerleave',()=>{if(window.cursorMode)G.to(logo,{au
 document.addEventListener('pointerenter',()=>{if(window.cursorMode)G.to(logo,{autoAlpha:1,duration:.2})});
 addEventListener('pointerdown',()=>{if(window.cursorMode){window.logoSpin&&window.logoSpin(1);G.fromTo(logo,{scale:.85},{scale:1,duration:.4,ease:'back.out(3)'})}});
 
+/* ---------- phone: the logo floats ----------
+   On phones the gold logo drifts around the whole screen and keeps drifting
+   while you move between pages (it lives outside the pages, so nothing resets it).
+   It lets taps pass through; the logo-shaped Home slot in the tab bar calls it:
+   it flies into the slot for a moment, then floats off again. */
+const FS=56;let fx=0,fy=0,fvx=34,fvy=26,fOn=false,fHome=0,fLast=0;
+function floatTick(now){
+  const on=mob()&&!window.cursorMode&&!RM.matches&&!!G;
+  const dt=Math.min(.05,(now-(fLast||now))/1000);fLast=now;
+  if(on!==fOn){fOn=on;window.floatMode=on;document.documentElement.classList.toggle('float',on);
+    if(on){const r=$('[data-slot="m"]').getBoundingClientRect();Object.assign(logo.style,{left:'0px',top:'0px',width:FS+'px'});
+      fx=r.left+r.width/2-FS/2;fy=r.top+r.height/2-FS/2;fvy=-Math.abs(fvy);G.set(logo,{x:fx,y:fy,scale:1})}
+    else{logo.style.width='';G.set(logo,{x:0,y:0});snap(slot())}}
+  if(on){
+    const hb=$('.mbar').offsetHeight||0,fb=$('.foot').getBoundingClientRect().top,W=document.documentElement.clientWidth;
+    if(now<fHome){const r=$('[data-slot="m"]').getBoundingClientRect(),k=1-Math.exp(-9*dt);
+      fx+=(r.left+r.width/2-FS/2-fx)*k;fy+=(r.top+r.height/2-FS/2-fy)*k}
+    else{
+      fx+=fvx*dt;fy+=fvy*dt;
+      const x1=W-FS-6,y0=hb+6,y1=fb-FS-6;
+      if(fx<6){fx=6;fvx=Math.abs(fvx)}
+      if(fx>x1){fx=x1;fvx=-Math.abs(fvx)}
+      if(fy<y0)fvy=Math.abs(fvy);
+      if(fy>y1)fvy=-Math.abs(fvy);
+    }
+    G.set(logo,{x:fx,y:fy+Math.sin(now/900)*4});
+  }
+  requestAnimationFrame(floatTick);
+}
+document.addEventListener('click',e=>{if(window.floatMode&&e.target.closest('[data-slot="m"]')){fHome=performance.now()+1600;window.logoSpin&&window.logoSpin(1)}});
+
 setMini(S('madeyou'));
 go(true);
+requestAnimationFrame(floatTick);
 // desktop: the logo starts sitting in its slot in the menu and pops out as soon as the mouse moves over the page
 if(G&&fine.matches&&!RM.matches){
   const r=logo.getBoundingClientRect();Object.assign(logo.style,{left:'0px',top:'0px'});G.set(logo,{x:r.left,y:r.top,transformOrigin:'50% 50%'});
