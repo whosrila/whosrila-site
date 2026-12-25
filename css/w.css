@@ -487,3 +487,28 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
 .cvp:hover{transform:scale(1.12)}.cvp:active{transform:scale(.92)}
 .song .cvp{width:20px;height:20px;font-size:8px;right:-4px;bottom:-4px;border-width:1px}
 .hero .cvp{width:48px;height:48px;font-size:16px;right:14px;bottom:14px}
+/* first-visit walkthrough (js/w-tour.js) */
+.tour{position:fixed;left:28px;bottom:calc(var(--fb) + 20px);z-index:300;width:min(360px,calc(100% - 24px));background:#fff;border:1.5px solid #000;border-radius:18px 18px 18px 4px;padding:12px 14px 10px;box-shadow:0 14px 40px rgba(0,0,0,.18);font-family:Inter,sans-serif;color:#000}
+.tr-dots{display:flex;gap:6px;margin-bottom:8px}
+.tr-dots i{width:8px;height:8px;border-radius:99px;background:#E4E4E4;transition:width .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.tr-dots i.seen{background:#000}
+.tr-dots i.on{width:22px;background:var(--y);box-shadow:inset 0 0 0 1.5px #000}
+.tr-t{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.tr-p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#333}
+.tr-hint{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;font-weight:600}
+.tr-hint[hidden]{display:none}
+.tr-track{position:relative;flex:none;width:52px;height:22px;border-radius:99px;background:#F1F1F1;overflow:hidden}
+.tr-vtrack{position:relative;flex:none;width:22px;height:34px;border-radius:99px;background:#F1F1F1;overflow:hidden;margin-left:15px;margin-right:15px}
+.tr-fing{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--y);border:1.5px solid #000;top:3px;left:3px}
+.tr-track .tr-fing{animation:trL 1.6s cubic-bezier(.5,0,.3,1) infinite}
+.tr-swipe[data-d="-1"] .tr-fing{animation-name:trR}
+.tr-vtrack .tr-fing{animation:trU 1.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes trL{0%{transform:translateX(30px);opacity:0}15%{opacity:1}70%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes trR{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(30px);opacity:1}100%{transform:translateX(30px);opacity:0}}
+@keyframes trU{0%{transform:translateY(12px);opacity:0}15%{opacity:1}70%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.tr-btns{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tr-skip{border:0;background:none;font:600 13px Inter,sans-serif;color:var(--mute);cursor:pointer;padding:8px 4px}
+.tr-skip:hover{color:#000}
+.tour .tr-next{min-width:84px;min-height:36px;font-size:13px}
+@media(max-width:760px){.tour{left:50%;translate:-50% 0;bottom:calc(var(--fb) + 12px);border-radius:16px 16px 4px 16px}}
+@media(prefers-reduced-motion:reduce){.tr-fing{animation:none!important}}
