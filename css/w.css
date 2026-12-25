@@ -497,18 +497,20 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
 .tr-p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#333}
 .tr-hint{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;font-weight:600}
 .tr-hint[hidden]{display:none}
-.tr-track{position:relative;flex:none;width:52px;height:22px;border-radius:99px;background:#F1F1F1;overflow:hidden}
-.tr-vtrack{position:relative;flex:none;width:22px;height:34px;border-radius:99px;background:#F1F1F1;overflow:hidden;margin-left:15px;margin-right:15px}
-.tr-fing{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--y);border:1.5px solid #000;top:3px;left:3px}
-.tr-track .tr-fing{animation:trL 1.6s cubic-bezier(.5,0,.3,1) infinite}
-.tr-swipe[data-d="-1"] .tr-fing{animation-name:trR}
-.tr-vtrack .tr-fing{animation:trU 1.6s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes trL{0%{transform:translateX(30px);opacity:0}15%{opacity:1}70%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
-@keyframes trR{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(30px);opacity:1}100%{transform:translateX(30px);opacity:0}}
-@keyframes trU{0%{transform:translateY(12px);opacity:0}15%{opacity:1}70%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.tr-g{position:relative;flex:none;width:64px;height:40px}
+.tr-swipe[data-d="-1"] .tr-g{transform:scaleX(-1)}
+.tr-hand{position:absolute;left:0;top:0;width:30px;height:30px;transform-origin:8px 3px;animation:trHand 1.8s cubic-bezier(.45,0,.25,1) infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.tr-trail{position:absolute;left:12px;right:22px;top:7px;height:4px;border-radius:99px;background:var(--y);transform-origin:right center;transform:scaleX(0);animation:trTrail 1.8s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes trHand{0%{transform:translate(32px,8px) scale(1.15);opacity:0}12%{transform:translate(32px,8px) scale(1.15);opacity:1}24%{transform:translate(32px,6px) scale(1)}66%{transform:translate(2px,6px) scale(1) rotate(-8deg)}80%{transform:translate(0,8px) scale(1.15) rotate(-8deg);opacity:1}100%{transform:translate(0,8px) scale(1.15) rotate(-8deg);opacity:0}}
+@keyframes trTrail{0%,24%{transform:scaleX(0);opacity:1}66%{transform:scaleX(1);opacity:1}92%,100%{transform:scaleX(1);opacity:0}}
+.tr-gv{width:64px;height:46px}
+.tr-gv .tr-hand{left:17px;animation-name:trHandV}
+.tr-gv .tr-trail{left:25px;right:auto;top:4px;bottom:27px;width:4px;height:auto;transform-origin:center bottom;transform:scaleY(0);animation-name:trTrailV}
+@keyframes trHandV{0%{transform:translateY(18px) scale(1.15);opacity:0}12%{transform:translateY(18px) scale(1.15);opacity:1}24%{transform:translateY(16px) scale(1)}66%{transform:translateY(1px) scale(1)}80%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(0) scale(1.15);opacity:0}}
+@keyframes trTrailV{0%,24%{transform:scaleY(0);opacity:1}66%{transform:scaleY(1);opacity:1}92%,100%{transform:scaleY(1);opacity:0}}
 .tr-btns{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .tr-skip{border:0;background:none;font:600 13px Inter,sans-serif;color:var(--mute);cursor:pointer;padding:8px 4px}
 .tr-skip:hover{color:#000}
 .tour .tr-next{min-width:84px;min-height:36px;font-size:13px}
 @media(max-width:760px){.tour{left:50%;translate:-50% 0;bottom:calc(var(--fb) + 12px);border-radius:16px 16px 4px 16px}}
-@media(prefers-reduced-motion:reduce){.tr-fing{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tr-hand,.tr-trail{animation:none!important}.tr-hand{transform:translate(20px,6px)}}
