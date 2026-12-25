@@ -419,7 +419,7 @@ const FS=56;let fx=0,fy=0,fvx=34,fvy=26,fOn=false,fHome=0,fLast=0;
 function floatTick(now){
   const on=mob()&&!window.cursorMode&&!RM.matches&&!!G;
   const dt=Math.min(.05,(now-(fLast||now))/1000);fLast=now;
-  if(on!==fOn){fOn=on;window.floatMode=on;document.documentElement.classList.toggle('float',on);
+  if(on!==fOn){fOn=on;window.floatMode=on;document.documentElement.classList.toggle('logo-float',on);
     if(on){const r=$('[data-slot="m"]').getBoundingClientRect();Object.assign(logo.style,{left:'0px',top:'0px',width:FS+'px'});
       fx=r.left+r.width/2-FS/2;fy=r.top+r.height/2-FS/2;fvy=-Math.abs(fvy);G.set(logo,{x:fx,y:fy,scale:1})}
     else{logo.style.width='';G.set(logo,{x:0,y:0});snap(slot())}}
