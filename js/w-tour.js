@@ -87,13 +87,10 @@ function show(t){
     card.querySelector('.tr-sw').textContent=touch?(d>0?'Swipe left for the next page':'Swipe right for the next page'):(d>0?'Press \u2192 or swipe the trackpad':'Press \u2190 or swipe the trackpad');}
   // scroll hint, once the page has drawn
   const sc=card.querySelector('.tr-scroll');sc.hidden=true;clearTimeout(scrollT);
-  scrollT=setTimeout(()=>{const el=scroller();if(!el||!on||cur!==t)return;sc.hidden=false;if(G&&!RM)G.fromTo(sc,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.35,ease:'power3.out'});
-    // show it scrolls: slide the list down a little and back
-    if(!RM&&el.scrollTop<8){const st=el===document.scrollingElement?window:el;st.scrollTo({top:90,behavior:'smooth'});setTimeout(()=>st.scrollTo({top:0,behavior:'smooth'}),850)}},700);
+  // (the hand shows the scroll; the page itself is never scrolled for you, so nothing ends up out of view)
+  scrollT=setTimeout(()=>{const el=scroller();if(!el||!on||cur!==t)return;sc.hidden=false;if(G&&!RM)G.fromTo(sc,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.35,ease:'power3.out'})},700);
   if(G&&!RM)G.fromTo(card.querySelectorAll('.tr-t,.tr-p,.tr-hint:not([hidden])'),{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.4,stagger:.05,ease:'power3.out'});
   // first stop: nudge the page sideways so the next tab peeks in
-  if(!nudged&&!done&&G&&!RM){nudged=true;const pg=document.getElementById('p-'+window.wrPage),d=dirTo(left()[0]);
-    if(pg)G.timeline({delay:.9}).to(pg,{x:-d*46,duration:.45,ease:'power2.out'}).to(pg,{x:0,duration:.55,ease:'back.out(2)',clearProps:'transform'})}
 }
 
 function start(){

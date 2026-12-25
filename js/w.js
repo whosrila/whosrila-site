@@ -269,10 +269,14 @@ function go(first){
   const d=slide.d,dx=slide.dx;slide.d=0;slide.dx=0;
   if(d&&old&&old!==pg&&!rm){
     const W=$('.stage').clientWidth;
+    G.killTweensOf($$('.page'));
     cur=h;showPage(h);old.classList.add('on');$$('.page.peek').forEach(p=>{if(p!==pg)p.classList.remove('peek','on')});pg.classList.remove('peek');
     G.set(pg,{opacity:1,x:dx+d*W});
-    tl=G.timeline({onComplete:()=>{old.classList.remove('on');G.set([old,pg],{clearProps:'transform,opacity'});if(!window.floatMode)snap(slot())}});
-    tl.to(old,{x:-d*W,duration:.5,ease:'power3.inOut'},0).to(pg,{x:0,duration:.5,ease:'power3.inOut'},0);
+    const done=()=>{old.classList.remove('on');G.set([old,pg],{clearProps:'transform,opacity'});$$('.page:not(.on)').forEach(p=>{p.classList.remove('peek');p.style.transform=''});if(!window.floatMode)snap(slot())};
+    // after a finger drag the page is already moving, so it just carries on; from a key or trackpad it eases in and out
+    const ease=dx?'power3.out':'power2.inOut',dur=dx?.38:.42;
+    tl=G.timeline({onComplete:done,onInterrupt:done});
+    tl.to(old,{x:-d*W,duration:dur,ease},0).to(pg,{x:0,duration:dur,ease},0);
     window.logoSpin&&window.logoSpin(d);
     return;
   }
@@ -302,21 +306,22 @@ const nextTab=d=>{const i=TABS.indexOf(tabOf(cur));return i<0?null:TABS[i+d]||nu
 function step(d,dx){const n=nextTab(d);if(!n)return false;slide.d=d;slide.dx=dx||0;nav(TURL[n]);return true}
 window.wrStep=step;
 // leave sideways scrollers, fields and players alone
-const NOSWIPE='input,textarea,select,iframe,.chips,.vbox,.mini,.player,[data-noswipe]';
+const NOSWIPE='input,textarea,select,iframe,.chips,.vbox,.mini,.wc-pan,.mbar,.tabs,[data-noswipe]';
 const sideScroller=t=>{for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}return false};
 const stage=$('.stage');
 let sw=null;
-stage.addEventListener('touchstart',e=>{
-  sw=null;if(e.touches.length!==1||!G||(tl&&tl.isActive()))return;
+document.addEventListener('touchstart',e=>{
+  sw=null;if(e.touches.length!==1||!G||(tl&&tl.isActive())||!!document.querySelector('.wc-pan.on'))return;
   const t=e.target;if(t.closest(NOSWIPE)||sideScroller(t))return;
   const p=e.touches[0];sw={x:p.clientX,y:p.clientY,t:performance.now(),dx:0,lock:null,peek:null};
 },{passive:true});
-stage.addEventListener('touchmove',e=>{
+document.addEventListener('touchmove',e=>{
   if(!sw)return;const p=e.touches[0],dx=p.clientX-sw.x,dy=p.clientY-sw.y;
   if(sw.lock===null){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sw.lock=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
   if(sw.lock!=='x'){sw=null;return}
   e.preventDefault();
   const d=dx<0?1:-1,n=nextTab(d),W=stage.clientWidth,pg=$('#p-'+cur);
+  if(!sw.started){sw.started=1;G.killTweensOf($$('.page'));$$('.page').forEach(p=>{if(!p.classList.contains('on')||p.classList.contains('peek')){p.classList.remove('peek');if(p.id!=='p-'+cur)p.classList.remove('on')}p.style.transform=''})}
   if(sw.peek&&sw.peek.d!==d){G.set(sw.peek.el,{clearProps:'transform'});sw.peek.el.classList.remove('on','peek');sw.peek=null}
   if(n&&!sw.peek){const el=$('#p-'+n);el.classList.add('on','peek');G.set(el,{opacity:1});sw.peek={d,el}}
   sw.dx=n?dx:dx*.25;   // rubber band at the first and last tab
@@ -330,7 +335,7 @@ function swEnd(){
   G.to(pg,{x:0,duration:.35,ease:'power3.out',clearProps:'transform'});
   if(s.peek){const el=s.peek.el;G.to(el,{x:d*W,duration:.35,ease:'power3.out',onComplete:()=>{if(el.id!=='p-'+cur){el.classList.remove('on','peek');G.set(el,{clearProps:'transform'})}}})}
 }
-stage.addEventListener('touchend',swEnd);stage.addEventListener('touchcancel',swEnd);
+document.addEventListener('touchend',swEnd);document.addEventListener('touchcancel',swEnd);
 // trackpad: one sideways swipe moves one tab (the momentum after it is ignored)
 let wx=0,wLock=0,wQuiet;
 addEventListener('wheel',e=>{
