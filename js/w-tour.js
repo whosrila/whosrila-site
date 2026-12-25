@@ -36,13 +36,19 @@ const left=()=>ORDER.filter(t=>!seen.has(t));
 // which way the next unseen tab is: 1 = swipe left (it is to the right), -1 = swipe right
 function dirTo(t){const a=TABS.indexOf(cur),b=TABS.indexOf(t);return b>a?1:-1}
 
+// a pointing hand: yellow, black outline, same look as the play buttons
+const HAND='<svg class="tr-hand" viewBox="0 0 24 24" aria-hidden="true">'+
+  '<g fill="#FFD60A"><rect x="6" y="2" width="4" height="13" rx="2"/><rect x="10" y="7" width="4" height="8" rx="2"/><rect x="14" y="8" width="4" height="7" rx="2"/><rect x="18" y="9" width="4" height="6" rx="2"/>'+
+  '<path d="M6 12h16v2a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14z"/></g>'+
+  '<g fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g></svg>';
+
 function build(){
   card=document.createElement('div');
   card.className='tour';card.setAttribute('role','dialog');card.setAttribute('aria-live','polite');card.setAttribute('aria-label','Site walkthrough');
   card.innerHTML='<div class="tr-dots">'+ORDER.map(t=>'<i data-t="'+t+'"></i>').join('')+'</div>'+
     '<b class="tr-t"></b><p class="tr-p"></p>'+
-    '<div class="tr-hint tr-swipe"><span class="tr-track"><span class="tr-fing"></span></span><span class="tr-sw"></span></div>'+
-    '<div class="tr-hint tr-scroll" hidden><span class="tr-vtrack"><span class="tr-fing"></span></span><span>Scroll down for more</span></div>'+
+    '<div class="tr-hint tr-swipe"><span class="tr-g"><i class="tr-trail"></i>'+HAND+'</span><span class="tr-sw"></span></div>'+
+    '<div class="tr-hint tr-scroll" hidden><span class="tr-g tr-gv"><i class="tr-trail"></i>'+HAND+'</span><span>Scroll down for more</span></div>'+
     '<div class="tr-btns"><button type="button" class="tr-skip">Skip</button><button type="button" class="pill k tr-next">Next</button></div>';
   document.body.appendChild(card);
   card.querySelector('.tr-skip').addEventListener('click',()=>end('skip'));
