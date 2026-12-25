@@ -243,6 +243,7 @@ function showPage(h){
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
   const key={song:'/music',epk:'/press',kits:'/press',playlists:'/whofasound'}[h]||'/'+h;
   $$('.bar nav a,.tabs a').forEach(a=>{const on=a.getAttribute('href')===key;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  window.wrPage=h;dispatchEvent(new CustomEvent('wr:page',{detail:h}));
 }
 let backTo=null;
 function go(first){
