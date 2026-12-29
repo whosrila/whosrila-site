@@ -424,6 +424,8 @@ document.addEventListener('pointerenter',()=>{if(window.cursorMode)G.to(logo,{au
    It lets taps pass through; the logo-shaped Home slot in the tab bar calls it:
    it flies into the slot for a moment, then floats off again. */
 const FS=56;let fx=0,fy=0,fvx=34,fvy=26,fOn=false,fHome=0,fLast=0;
+// a tap sends the floating logo drifting toward it (same speed, new direction)
+window.floatToward=(x,y)=>{const dx=x-(fx+FS/2),dy=y-(fy+FS/2),d=Math.hypot(dx,dy);if(d<20)return;const v=Math.hypot(fvx,fvy)||42;fvx=dx/d*v;fvy=dy/d*v};
 function floatTick(now){
   const on=mob()&&!window.cursorMode&&!RM.matches&&!!G;
   const dt=Math.min(.05,(now-(fLast||now))/1000);fLast=now;
