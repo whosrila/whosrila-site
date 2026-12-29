@@ -51,7 +51,7 @@ h1,h2,h3{margin:0;letter-spacing:-.045em;line-height:.95}
 /* the one logo that travels */
 #logo{position:fixed;z-index:40;left:0;top:0;width:40px;aspect-ratio:786/800;cursor:pointer;will-change:transform}
 #logo.still{transition:none}
-html.cur,html.cur *{cursor:none!important}
+html.cur,html.cur *,html.nocur,html.nocur *{cursor:none!important}
 html.cur #logo{pointer-events:none;z-index:100}
 /* glow: the 3D halo is drawn in WebGL (js/w-logo.js); this adds a soft silhouette shadow */
 #logo{--glow:rgba(255,190,40,.8)}
@@ -291,7 +291,7 @@ html.cur #logo{pointer-events:none;z-index:100}
 .hero form:hover,.mail:hover{box-shadow:0 0 0 4px var(--y)}
 .hero form:focus-within,.mail:focus-within{box-shadow:0 0 0 4px var(--y);transform:scale(1.03)}
 .hero form input:focus,.mail input:focus{outline:none}
-html.cur input,html.cur textarea{cursor:text!important}
+html.cur input,html.cur textarea,html.nocur input,html.nocur textarea{cursor:text!important}
 .tilt{transform-style:preserve-3d;will-change:transform}
 /* watch: numbered video list */
 #p-watch{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
@@ -514,3 +514,6 @@ html.has-cart .wc-fab,.wc-fab{display:none!important}
 .tour .tr-next{min-width:84px;min-height:36px;font-size:13px}
 @media(max-width:760px){.tour{left:50%;translate:-50% 0;bottom:calc(var(--fb) + 12px);border-radius:16px 16px 4px 16px}}
 @media(prefers-reduced-motion:reduce){.tr-hand,.tr-trail{animation:none!important}.tr-hand{transform:translate(20px,6px)}}
+
+/* click echo: an outline of the logo exactly as it was turned at the moment of the click */
+.echo{position:fixed;left:0;top:0;pointer-events:none;z-index:450;will-change:transform,opacity;filter:drop-shadow(0 0 6px rgba(255,184,30,.8)) drop-shadow(0 0 14px rgba(255,170,20,.45))}
