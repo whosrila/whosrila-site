@@ -2,7 +2,10 @@
    press  = the logo squashes down and you hear a soft tap,
    release = it jumps up and lands with a bounce,
    and an echo shaped like the logo, turned exactly the way the logo was at
-   that moment, grows out of it and fades. Phones / no 3D logo get the gold ring.
+   that moment, grows out of it and fades.
+   Phones: a real tap (not a swipe or scroll) gets the same sound and logo-shaped
+   echo at the finger, the floating logo hops and drifts toward the tap.
+   No 3D logo = the gold ring.
    Transform and opacity only; reduced motion gets a short fade. */
 (function(){
   var rm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -15,7 +18,7 @@
     else{G.fromTo(r,{scale:.15},{scale:1.6,duration:.7,ease:'power2.out'});G.fromTo(r,{opacity:1},{opacity:0,duration:.7,ease:'power2.in',onComplete:function(){r.remove()}})}
   }
   // outline of the logo as it looks right now: silhouette grown by a few px, minus the silhouette itself
-  function echo(G){
+  function echo(G,x,y){
     var src=window.logoSnap&&window.logoSnap();if(!src||!src.width)return false;
     var box=src.getBoundingClientRect();if(!box.width)return false;
     var S=3,P=10,w=Math.round(box.width*S)+P*2,h=Math.round(box.height*S)+P*2;
@@ -29,15 +32,36 @@
     if(!any)return false;
     c.className='echo';c.setAttribute('aria-hidden','true');
     var cw=w/S,ch=h/S;c.style.width=cw+'px';c.style.height=ch+'px';
-    c.style.left=(box.left+box.width/2-cw/2)+'px';c.style.top=(box.top+box.height/2-ch/2)+'px';
+    if(x==null){x=box.left+box.width/2;y=box.top+box.height/2}
+    c.style.left=(x-cw/2)+'px';c.style.top=(y-ch/2)+'px';
     document.body.appendChild(c);
     if(!G||rm.matches){(G?G.fromTo(c,{opacity:.8},{opacity:0,duration:.3,onComplete:function(){c.remove()}}):setTimeout(function(){c.remove()},400));return true}
     G.fromTo(c,{scale:.9},{scale:2.4,duration:.85,ease:'power2.out'});
     G.fromTo(c,{opacity:1},{opacity:0,duration:.85,ease:'power2.in',onComplete:function(){c.remove()}});
     return true;
   }
+  // phones: only a quick tap that didn't move counts (swipes and scrolls stay quiet and smooth)
+  var tap=null;
+  addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&e.isPrimary)tap={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
+  addEventListener('pointermove',function(e){if(tap&&e.pointerType==='touch'&&Math.abs(e.clientX-tap.x)+Math.abs(e.clientY-tap.y)>12)tap=null},{passive:true});
+  addEventListener('pointercancel',function(){tap=null},{passive:true});
+  addEventListener('pointerup',function(e){
+    if(e.pointerType!=='touch'||!tap)return;var t=tap;tap=null;
+    if(performance.now()-t.t>450||Math.abs(e.clientX-t.x)+Math.abs(e.clientY-t.y)>12)return;
+    var G=window.gsap;window.glowBoost=2.4;
+    window.wrSfx&&wrSfx('tap');
+    var fl=window.floatMode&&logo;
+    if(!(fl&&echo(G,t.x,t.y)))ring(t.x,t.y,G);
+    if(!fl||!G||rm.matches)return;
+    window.floatToward&&window.floatToward(t.x,t.y);
+    window.logoSpin&&window.logoSpin(1);
+    var cv=logo.querySelector('canvas');
+    G.timeline({overwrite:'auto'}).to(logo,{scale:.72,duration:.1,ease:'power3.out'}).to(logo,{scale:1,duration:.6,ease:'elastic.out(1,.45)'});
+    if(cv){G.killTweensOf(cv,'y');G.timeline().to(cv,{y:-22,duration:.18,delay:.08,ease:'power2.out'}).to(cv,{y:0,duration:.45,ease:'bounce.out'})}
+    setTimeout(function(){window.wrSfx&&wrSfx('hop')},90);
+  },{passive:true});
   addEventListener('pointerdown',function(e){
-    if(e.button!==0)return;
+    if(e.button!==0||e.pointerType==='touch')return;
     window.glowBoost=2.4;
     var G=window.gsap,cur=window.cursorMode&&e.pointerType==='mouse'&&logo;
     if(!cur){ring(e.clientX,e.clientY,G);return}

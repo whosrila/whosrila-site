@@ -7,6 +7,7 @@
   function unlock(){ok=true;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}}
   addEventListener('pointerdown',unlock,{capture:true,passive:true});
   addEventListener('keydown',unlock,{capture:true});
+  addEventListener('touchend',unlock,{capture:true,passive:true});   // iPhone only allows sound from a finished touch
   function tone(t0,f0,f1,dur,vol,type){
     var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';
     o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
