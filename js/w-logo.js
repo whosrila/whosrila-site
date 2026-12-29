@@ -11,8 +11,9 @@ try{
   const svg=await (await fetch('/images/logo-3d.svg')).text();
   const data=new SVGLoader().parse(svg);
   const shapes=data.paths.flatMap(p=>SVGLoader.createShapes(p));
-  // soft, pillowy extrusion: deep round bevel, dense curves so edges stay smooth
-  const geo=new THREE.ExtrudeGeometry(shapes,{depth:22,curveSegments:32,bevelEnabled:true,bevelThickness:24,bevelSize:8,bevelOffset:-1,bevelSegments:22});
+  // soft, pillowy extrusion with a deep round bevel. Kept light (~85k triangles for both halves, was 1.1M):
+  // the logo is never shown bigger than ~60px, and the dense version made every swipe and scroll stutter on phones
+  const geo=new THREE.ExtrudeGeometry(shapes,{depth:22,curveSegments:8,bevelEnabled:true,bevelThickness:24,bevelSize:8,bevelOffset:-1,bevelSegments:6});
   // flip SVG's y-down with a ROTATION (a negative scale turns faces inside out = the "caved in" look)
   geo.center(); geo.rotateX(Math.PI);
   geo.computeBoundingBox(); const half=geo.boundingBox.max.z-geo.boundingBox.min.z;
