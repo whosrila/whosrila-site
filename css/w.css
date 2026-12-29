@@ -64,6 +64,7 @@ html.cur #logo{pointer-events:none;z-index:100}
 
 /* stage */
 .stage{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb);overflow:hidden;touch-action:pan-y}
+.tour{touch-action:pan-y}
 .page.peek{pointer-events:none}
 .page{position:absolute;inset:0;display:none;padding:28px max(24px,3vw)}
 .page.on{display:grid}
