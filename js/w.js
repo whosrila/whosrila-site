@@ -447,6 +447,10 @@ function floatTick(now){
 }
 document.addEventListener('click',e=>{if(window.floatMode&&e.target.closest('[data-slot="m"]')){fHome=performance.now()+1600;window.logoSpin&&window.logoSpin(1)}});
 
+// decode every page's pictures ahead of time, so a page sliding in doesn't stall on its images
+const warm=()=>$$('.page img').forEach(i=>{if(i.decode&&i.complete&&i.naturalWidth)i.decode().catch(()=>{})});
+addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(warm,{timeout:2500}));
+
 setMini(S('madeyou'));
 go(true);
 requestAnimationFrame(floatTick);
