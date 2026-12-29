@@ -402,19 +402,21 @@ addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse')return;
   if(!window.cursorMode){
     if(dockedAt){const r=sock().getBoundingClientRect();
-      if(performance.now()-dockedAt>1100&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))>90)enterCursor(e);return}
+      const dd=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)),age=performance.now()-dockedAt;
+      if((age>1100&&dd>90)||(age>350&&dd>160))enterCursor(e);return}
     if(performance.now()-tStart>(cur==='home'?1400:300))enterCursor(e);return}
   const field=e.target.closest&&e.target.closest('input,textarea');
   const off=field?24:0;
   xTo(e.clientX-CS/2+off);yTo(e.clientY-CS/2+off);
   window.curVel=(window.curVel||0)+(e.clientX-lx)*.6;lx=e.clientX;
   const hot=e.target.closest&&e.target.closest('a,button,label,.song,.vrow,[data-c],.player,.tilt');
-  G.to(logo,{scale:field?.6:hot?1.35:1,duration:.25,ease:'power3.out',overwrite:'auto'});
+  window.curScale=field?.6:hot?1.35:1;
+  if(!window.curPress)G.to(logo,{scale:window.curScale,duration:.25,ease:'power3.out',overwrite:'auto'});
   if(!!field!==typing){typing=!!field;window.glowBoost=typing?1.6:1}
 });
 document.addEventListener('pointerleave',()=>{if(window.cursorMode)G.to(logo,{autoAlpha:0,duration:.2})});
 document.addEventListener('pointerenter',()=>{if(window.cursorMode)G.to(logo,{autoAlpha:1,duration:.2})});
-addEventListener('pointerdown',()=>{if(window.cursorMode){window.logoSpin&&window.logoSpin(1);G.fromTo(logo,{scale:.85},{scale:1,duration:.4,ease:'back.out(3)'})}});
+// press/release bounce, sound and the logo-shaped echo live in js/w-click.js
 
 /* ---------- phone: the logo floats ----------
    On phones the gold logo drifts around the whole screen and keeps drifting
@@ -456,6 +458,7 @@ go(true);
 requestAnimationFrame(floatTick);
 // desktop: the logo starts sitting in its slot in the menu and pops out as soon as the mouse moves over the page
 if(G&&fine.matches&&!RM.matches){
+  document.documentElement.classList.add('nocur');   // only the 3D logo is the pointer, never the black arrow (also while it sits docked)
   const r=logo.getBoundingClientRect();Object.assign(logo.style,{left:'0px',top:'0px'});G.set(logo,{x:r.left,y:r.top,transformOrigin:'50% 50%'});
   started=true;dock();dockedAt=performance.now()-1000;
 }

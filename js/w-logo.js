@@ -60,6 +60,8 @@ ren.setPixelRatio(Math.min(devicePixelRatio,2));
   box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   box.style.touchAction='none';
   const still=matchMedia('(prefers-reduced-motion:reduce)');
+  // a frame of the logo exactly as it is turned right now (used by the click echo in js/w-click.js)
+  window.logoSnap=()=>{ren.render(scene,cam);return ren.domElement};
   const clock=new THREE.Clock();
   ren.setAnimationLoop(()=>{
     const cw=Math.round(box.clientWidth*1.5);

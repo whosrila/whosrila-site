@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bar a:hover{border-color:#000}
 .bar .home{width:40px;aspect-ratio:786/800;margin:0 36px;padding:0;border:0!important;display:block;background:#E4E4E4;-webkit-mask:url(/images/logo-3d.svg) center/contain no-repeat;mask:url(/images/logo-3d.svg) center/contain no-repeat;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
 .bar .home:hover{background:var(--y);transform:scale(1.1)}
-html.cur input,html.cur textarea{cursor:text!important}
+html.cur input,html.cur textarea,html.nocur input,html.nocur textarea{cursor:text!important}
 @media(max-width:760px){.bar{display:none}}
 main{position:fixed;left:0;right:0;top:var(--hb);bottom:var(--fb);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 transparent;padding:48px max(24px,3vw) 64px}
 main>.wrap{max-width:720px;margin:0 auto}
@@ -75,5 +75,8 @@ button:not(.pill),.btn{border:1.5px solid #000;background:#000;color:#fff;border
 #logo.gl .fb{visibility:hidden}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
 html.cur #logo{opacity:1}
-html.cur,html.cur *{cursor:none!important}
+html.cur,html.cur *,html.nocur,html.nocur *{cursor:none!important}
 html.cur .ripple{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid #FFB81E;box-shadow:0 0 18px rgba(255,184,30,.6),inset 0 0 12px rgba(255,184,30,.4);pointer-events:none;z-index:99;will-change:transform,opacity}
+
+/* click echo: an outline of the logo exactly as it was turned at the moment of the click */
+.echo{position:fixed;left:0;top:0;pointer-events:none;z-index:450;will-change:transform,opacity;filter:drop-shadow(0 0 6px rgba(255,184,30,.8)) drop-shadow(0 0 14px rgba(255,170,20,.45))}
